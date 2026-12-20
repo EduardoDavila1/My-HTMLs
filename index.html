@@ -452,6 +452,31 @@
             grid.innerHTML = '<p>Escaneando módulos...</p>';
             document.body.classList.add('entering-category');
             const folder = allFiles.find(f => f.type === 'dir' && f.name === categoryName);
+            title.dataset.category = categoryName;
+            if (categoryName === 'tools') {
+                const featured = 'IX-Trezzor.html';
+                const renderTools = names => {
+                    if (title.dataset.category !== 'tools') return;
+                    grid.replaceChildren();
+                    for (const name of new Set([featured, ...names])) {
+                        const link = document.createElement('a');
+                        link.className = 'project-btn';
+                        link.href = 'tools/' + encodeURIComponent(name);
+                        link.textContent = name === featured ? 'IX-Trezzor' : name.replace(/\.html$/i, '').replace(/[-_]/g, ' ');
+                        grid.appendChild(link);
+                    }
+                };
+                renderTools(['Alpha Check.html', 'Ed.HTML', 'ffmpg.html', 'formato.html', 'PerlaNegra.html', 'WM.html']);
+                if (folder) {
+                    try {
+                        const response = await fetch(folder.url);
+                        if (response.ok) renderTools((await response.json())
+                            .filter(f => f.type === 'file' && /\.html$/i.test(f.name) && !repoData.ignoreFiles.includes(f.name.toLowerCase()))
+                            .map(f => f.name));
+                    } catch { /* Keep local links available offline. */ }
+                }
+                return;
+            }
             if (categoryName === 'Extras') {
                 try {
                     const htmlFiles = allFiles.filter(file =>
@@ -503,6 +528,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', fetchRepoContents);
+        if (location.hash === '#tools') enterCategory('tools', 'fa-tools');
     </script>
 </body>
 
