@@ -1,0 +1,41 @@
+/* Acciones comunes, sin sustituir la dirección visual de cada pieza. */
+.project-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .4rem 1.25rem;
+    position: relative;
+    z-index: 10;
+    margin: 1.6rem auto .5rem;
+    max-width: 100%;
+    font: 600 .92rem/1.5 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: center;
+}
+.project-actions a {
+    display: inline-block;
+    color: var(--project-link, #eaf0ff);
+    text-decoration: underline;
+    text-underline-offset: .28em;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    padding: .65rem .15rem;
+}
+.project-actions a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.project-actions a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.project-actions .project-contact {
+    background: var(--project-link, #eaf0ff);
+    color: var(--project-on-link, #101321);
+    padding: .76rem 1.15rem;
+    border-radius: .45rem;
+    text-decoration: none;
+}
+.project-actions .project-contact:focus-visible { outline-color: var(--project-link, #eaf0ff); }
+@media (max-width: 480px) {
+    .project-actions { gap: .35rem 1rem; font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    main, #main-content, #videoWrapper, #content-card, #parallax-content { transform: none !important; }
+}

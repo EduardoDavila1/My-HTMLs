@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Young Wonder - Un Sueño Espacial</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <title>Young Wonder · Videoclip animado | Ed Studios</title>
+    <meta name="description" content="Un viaje animado entre los sueños de infancia y el espacio. Mira Young Wonder y descubre más proyectos de animación de Ed Studios.">
+    <link rel="canonical" href="https://edstudiosanimation.com/Music%20Videos/YoungWonder.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Young Wonder · Videoclip animado | Ed Studios">
+    <meta property="og:description" content="Un viaje animado entre los sueños de infancia y el espacio. Mira Young Wonder y descubre más proyectos de animación de Ed Studios.">
+    <meta property="og:url" content="https://edstudiosanimation.com/Music%20Videos/YoungWonder.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/wonder.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Young Wonder · Videoclip animado | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="../site/fonts/fredokaone-quicksand-b797c3.css" rel="stylesheet">
+    <script src="../site/vendor/three-128.min.js"></script>
+    <script src="../site/background.js"></script>
     
     <style>
         /* Reseteo y estilos base */
@@ -49,7 +63,7 @@
         h1 {
             font-family: 'Fredoka One', cursive;
             font-size: 3.5rem;
-            color: #ffb7b2; /* Rosa pastel */
+            color: #b73565;
             text-shadow: 3px 3px 0px #fff, 6px 6px 0px #b5ead7;
             margin-bottom: 10px;
             letter-spacing: 2px;
@@ -58,7 +72,7 @@
 
         p.subtitle {
             font-size: 1.5rem;
-            color: #ff9a9e;
+            color: #a33c5d;
             background: rgba(255, 255, 255, 0.7);
             padding: 10px 25px;
             border-radius: 30px;
@@ -155,6 +169,11 @@
         }
 
     </style>
+    <link rel="stylesheet" href="../site/portfolio.css">
+    <style>
+        body { --project-link: #792f63; --project-on-link: #fff; }
+        @media (max-width: 490px) { h1 { font-size: clamp(2rem,10vw,3rem); } p.subtitle { font-size: 1.18rem; margin-bottom: 32px; } }
+    </style>
 </head>
 <body>
 
@@ -191,90 +210,98 @@
                 </div>
             </div>
         </div>
+        <nav class="project-actions" aria-label="Opciones del proyecto">
+            <a href="https://www.youtube.com/watch?v=FMapLgPUpPk" target="_blank" rel="noopener">Ver en YouTube</a>
+            <a href="the_gods_within_ourselves.html">Siguiente · Sireno Music →</a>
+            <a class="project-contact" href="mailto:edstudioscontact@gmail.com?subject=Consulta%20de%20producci%C3%B3n%20%C2%B7%20Young%20Wonder">Quiero un videoclip</a>
+        </nav>
     </main>
 
     <script>
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0xd4f0f0, 0.0015);
+        const renderer = window.createBackdrop?.({ alpha: true, antialias: true });
+        if (renderer) {
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0xd4f0f0, 0.0015);
 
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 400;
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 400;
 
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setClearColor(0xd4f0f0, 1); 
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
-
-        const particlesGeometry = new THREE.BufferGeometry();
-        const particlesCount = 800; 
-        
-        const posArray = new Float32Array(particlesCount * 3);
-        const colorsArray = new Float32Array(particlesCount * 3);
-
-        const palette = [
-            new THREE.Color(0xffb7b2), 
-            new THREE.Color(0xffdac1), 
-            new THREE.Color(0xe2f0cb), 
-            new THREE.Color(0xc7ceea),
-            new THREE.Color(0xfff5ba)
-        ];
-
-        for(let i = 0; i < particlesCount; i++) {
-            posArray[i * 3] = (Math.random() - 0.5) * 1500;     
-            posArray[i * 3 + 1] = (Math.random() - 0.5) * 1500; 
-            posArray[i * 3 + 2] = (Math.random() - 0.5) * 1000; 
-
-            const randomColor = palette[Math.floor(Math.random() * palette.length)];
-            colorsArray[i * 3] = randomColor.r;
-            colorsArray[i * 3 + 1] = randomColor.g;
-            colorsArray[i * 3 + 2] = randomColor.b;
-        }
-
-        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
-
-        const particlesMaterial = new THREE.PointsMaterial({
-            size: 8,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.8,
-            blending: THREE.NormalBlending
-        });
-
-        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
-        scene.add(particlesMesh);
-
-        let mouseX = 0;
-        let mouseY = 0;
-
-        document.addEventListener('mousemove', (event) => {
-            mouseX = (event.clientX / window.innerWidth) - 0.5;
-            mouseY = (event.clientY / window.innerHeight) - 0.5;
-        });
-
-        const clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-            const elapsedTime = clock.getElapsedTime();
-
-            particlesMesh.rotation.y = elapsedTime * 0.05;
-            particlesMesh.rotation.x = elapsedTime * 0.02;
-
-            camera.position.x += (mouseX * 100 - camera.position.x) * 0.05;
-            camera.position.y += (-mouseY * 100 - camera.position.y) * 0.05;
-            camera.lookAt(scene.position);
-
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+            renderer.setClearColor(0xd4f0f0, 1);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 800;
+
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorsArray = new Float32Array(particlesCount * 3);
+
+            const palette = [
+                new THREE.Color(0xffb7b2),
+                new THREE.Color(0xffdac1),
+                new THREE.Color(0xe2f0cb),
+                new THREE.Color(0xc7ceea),
+                new THREE.Color(0xfff5ba)
+            ];
+
+            for(let i = 0; i < particlesCount; i++) {
+                posArray[i * 3] = (Math.random() - 0.5) * 1500;
+                posArray[i * 3 + 1] = (Math.random() - 0.5) * 1500;
+                posArray[i * 3 + 2] = (Math.random() - 0.5) * 1000;
+
+                const randomColor = palette[Math.floor(Math.random() * palette.length)];
+                colorsArray[i * 3] = randomColor.r;
+                colorsArray[i * 3 + 1] = randomColor.g;
+                colorsArray[i * 3 + 2] = randomColor.b;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 8,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.NormalBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) - 0.5;
+                mouseY = (event.clientY / window.innerHeight) - 0.5;
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                particlesMesh.rotation.y = elapsedTime * 0.05;
+                particlesMesh.rotation.x = elapsedTime * 0.02;
+
+                camera.position.x += (mouseX * 100 - camera.position.x) * 0.05;
+                camera.position.y += (-mouseY * 100 - camera.position.y) * 0.05;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
     </script>
 </body>
 </html>

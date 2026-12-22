@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Especificación Técnica de Assets</title>
+    <title>Lottie y WebP animado · Comparativa | Ed Studios</title>
+    <meta name="description" content="Compara opciones de animación para aplicaciones móviles y revisa qué probar en cada dispositivo antes de elegir un formato.">
+    <link rel="canonical" href="https://edstudiosanimation.com/tools/formato.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Lottie y WebP animado · Comparativa | Ed Studios">
+    <meta property="og:description" content="Compara opciones de animación para aplicaciones móviles y revisa qué probar en cada dispositivo antes de elegir un formato.">
+    <meta property="og:url" content="https://edstudiosanimation.com/tools/formato.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/format.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lottie y WebP animado · Comparativa | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --bg-body: #121212;
@@ -164,6 +177,17 @@
             .summary { flex-direction: column; gap: 20px; text-align: left; }
             .tech-item { text-align: left; display: flex; align-items: center; gap: 15px; }
         }
+        .container, .card, .tech-item { min-width: 0; }
+        .stat-row, .tech-item { flex-wrap: wrap; gap: 8px; }
+        .stat-value, .code-label, .tag { overflow-wrap: anywhere; white-space: normal; }
+        pre { overflow-x: auto; }
+        @media(max-width: 420px) {
+            .card, .summary, .code-block { padding: 16px; }
+            h1 { font-size: 1.55rem; }
+        }
+        @media(prefers-reduced-motion: reduce) {
+            .anim { opacity: 1; animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -184,7 +208,7 @@
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Uso CPU</span>
-                    <span class="stat-value">Alto (Main Thread)</span>
+                    <span class="stat-value">Depende de la composición</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Eficiencia</span>
@@ -196,23 +220,23 @@
                 <div class="card-header">WebP Animado</div>
                 <div class="stat-row">
                     <span class="stat-label">Método</span>
-                    <span class="stat-value">Nativo (Hardware)</span>
+                    <span class="stat-value">Decodificador WebP</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Uso CPU</span>
-                    <span class="stat-value">Bajo (GPU Assisted)</span>
+                    <span class="stat-value">Depende del reproductor</span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">Compatibilidad</span>
-                    <span class="stat-value">Android 4+ / iOS 14+</span>
+                    <span class="stat-value">Verificar en cada versión</span>
                 </div>
             </div>
         </div>
 
         <div class="summary anim d-2">
             <div class="tech-item">
-                <span class="tech-val" style="color: var(--accent-green)">~30%</span>
-                <span class="tech-desc">Reducción de Peso vs PNG</span>
+                <span class="tech-val" style="color: var(--accent-green)">Variable</span>
+                <span class="tech-desc">Ahorro frente a PNG según el contenido</span>
             </div>
             <div class="tech-item">
                 <span class="tech-val">24-bit</span>
@@ -220,15 +244,15 @@
             </div>
             <div class="tech-item">
                 <span class="tech-val">Nativo</span>
-                <span class="tech-desc">Sin dependencias externas</span>
+                <span class="tech-desc">Si el sistema admite WebP animado</span>
             </div>
         </div>
 
         <div class="code-block anim d-3">
-            <div class="code-label">IMPLEMENTACIÓN (GLIDE / PICASSO)</div>
-            <pre>
+            <div class="code-label">EJEMPLO CON GLIDE</div>
+            <pre tabindex="0">
 <span class="cm">// No requiere parsers de Lottie.</span>
-<span class="cm">// Se maneja como drawable estándar.</span>
+<span class="cm">// Comprueba la animación y el canal alfa en cada dispositivo.</span>
 
 <span class="kw">Glide</span>.<span class="fn">with</span>(<span class="kw">this</span>)
      .<span class="fn">load</span>(R.drawable.<span class="st">asset_animado_webp</span>)

@@ -3,11 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ACTIVO SMMS</title>
+    <title>Activo SMMS · Motion graphics e IA | Ed Studios</title>
+    <meta name="description" content="Conoce la producción para Activo SMMS, un proyecto que combina gráficos en movimiento y secuencias creadas con IA generativa.">
+    <link rel="canonical" href="https://edstudiosanimation.com/IA/Activo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Activo SMMS · Motion graphics e IA | Ed Studios">
+    <meta property="og:description" content="Conoce la producción para Activo SMMS, un proyecto que combina gráficos en movimiento y secuencias creadas con IA generativa.">
+    <meta property="og:url" content="https://edstudiosanimation.com/IA/Activo.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/activo.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Activo SMMS · Motion graphics e IA | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;700&display=swap" rel="stylesheet">
+    <link href="../site/fonts/roboto-d677ab.css" rel="stylesheet">
     
     <style>
         :root {
@@ -125,7 +136,7 @@
         }
         
         .text-content em {
-            color: var(--brand-main-blue);
+            color: #345d8c;
             font-style: normal;
             font-weight: 700;
         }
@@ -177,6 +188,11 @@
         ::-webkit-scrollbar-thumb { background: var(--brand-main-blue); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--brand-main-purple); }
     </style>
+    <link rel="stylesheet" href="../site/portfolio.css">
+    <style>
+        body { --project-link: #422278; --project-on-link: #fff; }
+        .content-wrapper { flex-direction: column; }
+    </style>
 </head>
 <body>
 
@@ -187,7 +203,7 @@
             
             <div class="video-container">
                 <!-- URL corregida: youtube-nocookie.com sin parámetros extra (como ?si=...) para forzar el funcionamiento -->
-                <iframe src="https://www.youtube-nocookie.com/embed/ls9oipLnQTU" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/ls9oipLnQTU" title="Activo SMMS, video con IA y motion graphics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
 
             <div class="text-content">
@@ -196,10 +212,10 @@
                     Este proyecto audiovisual fue desarrollado para <strong>ACTIVO</strong>, una plataforma de software diseñada para la automatización de procesos y la gestión inteligente de mantenimiento empresarial.
                 </p>
                 <p>
-                    Para lograr una estética de vanguardia acorde al perfil tecnológico del cliente, el flujo de trabajo integró IA Generativa mediante modelos de difusión de imagen y video.
+                    Usé modelos de difusión para generar imágenes y secuencias de video con IA.
                 </p>
                 <p>
-                    La sinergia entre las técnicas de <em>motion graphics</em> tradicionales y la síntesis generada por IA permitió no solo acelerar el proceso creativo, sino alcanzar una gran riqueza visual llena de detalles.
+                    Combiné esas imágenes con <em>motion graphics</em> para presentar las funciones de la plataforma en movimiento.
                 </p>
             </div>
         </section>
@@ -210,167 +226,176 @@
             <h1>IA para empresas</h1>
             <h2>INNOVACIÓN Y AUTOMATIZACIÓN</h2>
         </div>
+        <nav class="project-actions" aria-label="Opciones del proyecto">
+            <a href="https://www.youtube.com/watch?v=ls9oipLnQTU" target="_blank" rel="noopener">Ver en YouTube</a>
+            <a href="../Music%20Videos/YoungWonder.html">Siguiente · Young Wonder →</a>
+            <a class="project-contact" href="mailto:edstudioscontact@gmail.com?subject=Consulta%20de%20producci%C3%B3n%20%C2%B7%20Activo%20SMMS">Consultar un proyecto</a>
+        </nav>
     </main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../site/vendor/three-128.min.js"></script>
+    <script src="../site/background.js"></script>
     <script>
-        const container = document.getElementById('canvas-container');
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0xf8f9fc, 0.0007); 
+        const renderer = window.createBackdrop?.({ alpha: true, antialias: true });
+        if (renderer) {
+            const container = document.getElementById('canvas-container');
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0xf8f9fc, 0.0007);
 
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 3000);
-        camera.position.z = 800;
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 3000);
+            camera.position.z = 800;
 
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
-        container.appendChild(renderer.domElement);
-
-        const geometry = new THREE.BufferGeometry();
-        const particlesCount = 12000; 
-        
-        const posArray = new Float32Array(particlesCount * 3);
-        const colorsArray = new Float32Array(particlesCount * 3);
-        const sizesArray = new Float32Array(particlesCount);
-
-        const colorMainBlue = new THREE.Color(0x8DB4D9);
-        const colorMainPurple = new THREE.Color(0x7C569F);
-        const colorDarkPurple = new THREE.Color(0x2C1864);
-        const colorIndigo = new THREE.Color(0x66729D);
-
-        for(let i = 0; i < particlesCount * 3; i+=3) {
-            posArray[i] = (Math.random() - 0.5) * 3000;
-            posArray[i+1] = (Math.random() - 0.5) * 3000;
-            posArray[i+2] = (Math.random() - 0.5) * 3000;
-
-            const mixRatio = Math.random();
-            let finalColor;
-            if (mixRatio < 0.3) finalColor = colorMainBlue;
-            else if (mixRatio < 0.6) finalColor = colorMainPurple;
-            else if (mixRatio < 0.8) finalColor = colorIndigo;
-            else finalColor = colorDarkPurple;
-
-            colorsArray[i] = finalColor.r;
-            colorsArray[i+1] = finalColor.g;
-            colorsArray[i+2] = finalColor.b;
-            
-            sizesArray[i/3] = Math.random() * 2.5;
-        }
-
-        geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-        geometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
-        geometry.setAttribute('size', new THREE.BufferAttribute(sizesArray, 1));
-
-        const createSoftParticle = () => {
-            const canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            const context = canvas.getContext('2d');
-            
-            const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
-            gradient.addColorStop(0, 'rgba(255,255,255,1)');
-            gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
-            gradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
-            gradient.addColorStop(1, 'rgba(255,255,255,0)');
-            
-            context.fillStyle = gradient;
-            context.beginPath();
-            context.arc(32, 32, 32, 0, Math.PI * 2);
-            context.fill();
-            
-            return new THREE.CanvasTexture(canvas);
-        };
-
-        const particleTexture = createSoftParticle();
-
-        const material = new THREE.PointsMaterial({
-            size: 8,
-            map: particleTexture,
-            transparent: true,
-            opacity: 0.7,
-            vertexColors: true,
-            blending: THREE.NormalBlending, 
-            depthWrite: false
-        });
-
-        const particlesMesh = new THREE.Points(geometry, material);
-        scene.add(particlesMesh);
-
-        const lightGeo = new THREE.BufferGeometry();
-        const lightCount = 30;
-        const lightPos = new Float32Array(lightCount * 3);
-        const lightColors = new Float32Array(lightCount * 3);
-
-        for(let i=0; i < lightCount * 3; i+=3){
-            lightPos[i] = (Math.random() - 0.5) * 1500;
-            lightPos[i+1] = (Math.random() - 0.5) * 1500;
-            lightPos[i+2] = (Math.random() - 0.5) * 1000 - 500;
-
-            const c = Math.random() > 0.5 ? colorMainBlue : colorMainPurple;
-            lightColors[i] = c.r; lightColors[i+1] = c.g; lightColors[i+2] = c.b;
-        }
-        lightGeo.setAttribute('position', new THREE.BufferAttribute(lightPos, 3));
-        lightGeo.setAttribute('color', new THREE.BufferAttribute(lightColors, 3));
-        
-        const lightMat = new THREE.PointsMaterial({
-            size: 500,
-            map: particleTexture,
-            transparent: true,
-            opacity: 0.12,
-            vertexColors: true,
-            blending: THREE.NormalBlending,
-            depthWrite: false
-        });
-        const lightMesh = new THREE.Points(lightGeo, lightMat);
-        scene.add(lightMesh);
-
-        const card = document.getElementById('content-card');
-        
-        let mouseX = 0;
-        let mouseY = 0;
-        let targetX = 0;
-        let targetY = 0;
-
-        const windowHalfX = window.innerWidth / 2;
-        const windowHalfY = window.innerHeight / 2;
-
-        document.addEventListener('mousemove', (event) => {
-            mouseX = (event.clientX - windowHalfX);
-            mouseY = (event.clientY - windowHalfY);
-        });
-
-        const clock = new THREE.Clock();
-
-        function animate() {
-            requestAnimationFrame(animate);
-            const elapsedTime = clock.getElapsedTime();
-
-            particlesMesh.rotation.y = elapsedTime * 0.02;
-            particlesMesh.rotation.x = elapsedTime * 0.005;
-
-            lightMesh.rotation.y = -elapsedTime * 0.01;
-            lightMesh.rotation.z = elapsedTime * 0.005;
-            
-            targetX = mouseX * 0.5;
-            targetY = mouseY * 0.5;
-            camera.position.x += (targetX - camera.position.x) * 0.02;
-            camera.position.y += (-targetY - camera.position.y) * 0.02;
-            camera.lookAt(scene.position);
-
-            const cardX = (mouseX * 0.01).toFixed(2);
-            const cardY = (mouseY * 0.01).toFixed(2);
-            card.style.transform = `translate3d(${cardX}px, ${cardY}px, 0)`;
-
-            renderer.render(scene, camera);
-        }
-
-        animate();
-
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            const geometry = new THREE.BufferGeometry();
+            const particlesCount = 12000;
+
+            const posArray = new Float32Array(particlesCount * 3);
+            const colorsArray = new Float32Array(particlesCount * 3);
+            const sizesArray = new Float32Array(particlesCount);
+
+            const colorMainBlue = new THREE.Color(0x8DB4D9);
+            const colorMainPurple = new THREE.Color(0x7C569F);
+            const colorDarkPurple = new THREE.Color(0x2C1864);
+            const colorIndigo = new THREE.Color(0x66729D);
+
+            for(let i = 0; i < particlesCount * 3; i+=3) {
+                posArray[i] = (Math.random() - 0.5) * 3000;
+                posArray[i+1] = (Math.random() - 0.5) * 3000;
+                posArray[i+2] = (Math.random() - 0.5) * 3000;
+
+                const mixRatio = Math.random();
+                let finalColor;
+                if (mixRatio < 0.3) finalColor = colorMainBlue;
+                else if (mixRatio < 0.6) finalColor = colorMainPurple;
+                else if (mixRatio < 0.8) finalColor = colorIndigo;
+                else finalColor = colorDarkPurple;
+
+                colorsArray[i] = finalColor.r;
+                colorsArray[i+1] = finalColor.g;
+                colorsArray[i+2] = finalColor.b;
+
+                sizesArray[i/3] = Math.random() * 2.5;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colorsArray, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizesArray, 1));
+
+            const createSoftParticle = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 64;
+                canvas.height = 64;
+                const context = canvas.getContext('2d');
+
+                const gradient = context.createRadialGradient(32, 32, 0, 32, 32, 32);
+                gradient.addColorStop(0, 'rgba(255,255,255,1)');
+                gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
+                gradient.addColorStop(0.5, 'rgba(255,255,255,0.2)');
+                gradient.addColorStop(1, 'rgba(255,255,255,0)');
+
+                context.fillStyle = gradient;
+                context.beginPath();
+                context.arc(32, 32, 32, 0, Math.PI * 2);
+                context.fill();
+
+                return new THREE.CanvasTexture(canvas);
+            };
+
+            const particleTexture = createSoftParticle();
+
+            const material = new THREE.PointsMaterial({
+                size: 8,
+                map: particleTexture,
+                transparent: true,
+                opacity: 0.7,
+                vertexColors: true,
+                blending: THREE.NormalBlending,
+                depthWrite: false
+            });
+
+            const particlesMesh = new THREE.Points(geometry, material);
+            scene.add(particlesMesh);
+
+            const lightGeo = new THREE.BufferGeometry();
+            const lightCount = 30;
+            const lightPos = new Float32Array(lightCount * 3);
+            const lightColors = new Float32Array(lightCount * 3);
+
+            for(let i=0; i < lightCount * 3; i+=3){
+                lightPos[i] = (Math.random() - 0.5) * 1500;
+                lightPos[i+1] = (Math.random() - 0.5) * 1500;
+                lightPos[i+2] = (Math.random() - 0.5) * 1000 - 500;
+
+                const c = Math.random() > 0.5 ? colorMainBlue : colorMainPurple;
+                lightColors[i] = c.r; lightColors[i+1] = c.g; lightColors[i+2] = c.b;
+            }
+            lightGeo.setAttribute('position', new THREE.BufferAttribute(lightPos, 3));
+            lightGeo.setAttribute('color', new THREE.BufferAttribute(lightColors, 3));
+
+            const lightMat = new THREE.PointsMaterial({
+                size: 500,
+                map: particleTexture,
+                transparent: true,
+                opacity: 0.12,
+                vertexColors: true,
+                blending: THREE.NormalBlending,
+                depthWrite: false
+            });
+            const lightMesh = new THREE.Points(lightGeo, lightMat);
+            scene.add(lightMesh);
+
+            const card = document.getElementById('content-card');
+
+            let mouseX = 0;
+            let mouseY = 0;
+            let targetX = 0;
+            let targetY = 0;
+
+            const windowHalfX = window.innerWidth / 2;
+            const windowHalfY = window.innerHeight / 2;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX - windowHalfX);
+                mouseY = (event.clientY - windowHalfY);
+            });
+
+            const clock = new THREE.Clock();
+
+            function animate() {
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
+                const elapsedTime = clock.getElapsedTime();
+
+                particlesMesh.rotation.y = elapsedTime * 0.02;
+                particlesMesh.rotation.x = elapsedTime * 0.005;
+
+                lightMesh.rotation.y = -elapsedTime * 0.01;
+                lightMesh.rotation.z = elapsedTime * 0.005;
+
+                targetX = mouseX * 0.5;
+                targetY = mouseY * 0.5;
+                camera.position.x += (targetX - camera.position.x) * 0.02;
+                camera.position.y += (-targetY - camera.position.y) * 0.02;
+                camera.lookAt(scene.position);
+
+                const cardX = (mouseX * 0.01).toFixed(2);
+                const cardY = (mouseY * 0.01).toFixed(2);
+                card.style.transform = `translate3d(${cardX}px, ${cardY}px, 0)`;
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
     </script>
 </body>
 </html>

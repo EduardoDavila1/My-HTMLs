@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instrucciones de Integración - GAIA Universe</title>
+    <title>Cómo integrar G.A.I.A. Universe | Ed Studios</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -22,9 +22,9 @@
             border-radius: 5px;
         }
         h1 {
-            color: #ff006e;
+            color: #ff609e;
             margin-bottom: 20px;
-            text-shadow: 0 0 10px #ff006e;
+            text-shadow: 0 0 10px #ff609e;
         }
         h2 {
             color: #00d4ff;
@@ -53,7 +53,7 @@
         }
         .step {
             background: rgba(0, 212, 255, 0.05);
-            border-left: 4px solid #ff006e;
+            border-left: 4px solid #ff609e;
             padding: 15px;
             margin: 15px 0;
         }
@@ -64,7 +64,7 @@
             color: #ffbe0b;
         }
         .error {
-            color: #ff006e;
+            color: #ff609e;
         }
         ul, ol {
             margin-left: 20px;
@@ -75,152 +75,60 @@
         }
         a {
             color: #00d4ff;
-            text-decoration: none;
+            text-decoration: underline;
         }
         a:hover {
             text-decoration: underline;
             color: #00ff88;
         }
+        body { overflow-wrap: anywhere; }
+        .container { padding: clamp(16px, 4vw, 36px); }
+        h1 { font-size: clamp(1.35rem,5vw,2rem); }
+        h2 { font-size: clamp(1.2rem,4vw,1.55rem); }
+        p { margin-bottom: 1rem; }
+        a:focus-visible, pre:focus-visible { outline: 2px solid #ffbe0b; outline-offset: 4px; }
+        pre { white-space: pre-wrap; }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
+    <meta name="description" content="Rutas y ejemplos para enlazar la biblioteca, la historia en video y la cronología de G.A.I.A. Universe.">
+    <link rel="icon" href="../favicon.ico">
 </head>
 <body>
-    <div class="container">
-        <h1>⚙️ INSTRUCCIONES DE INTEGRACIÓN - GAIA UNIVERSE</h1>
-        
-        <h2>📋 Contenido del Paquete</h2>
+    <main class="container">
+        <h1>Cómo integrar G.A.I.A. Universe</h1>
+        <p>La <a href="Gaiaa.html">biblioteca de G.A.I.A.</a> reúne la historia, los personajes, la cronología y la música en una sola página. Puedes enlazarla desde otra web o mostrarla en un marco.</p>
+        <h2>Enlaces directos</h2>
         <ul>
-            <li><code>index.html</code> - Aplicación principal compilada</li>
-            <li><code>assets/</code> - Carpeta con CSS y JavaScript</li>
-            <li><code>data.json</code> - Base de datos en JSON (opcional)</li>
-            <li><code>README.md</code> - Documentación</li>
-            <li><code>INTEGRACION.html</code> - Este archivo</li>
+            <li><a href="Gaiaa.html#historia">Historia</a></li>
+            <li><a href="Gaiaa.html#video-historia">Video, capítulos y transcripción</a></li>
+            <li><a href="Gaiaa.html#personajes">Personajes</a></li>
+            <li><a href="Gaiaa.html#ubicaciones">Ubicaciones</a></li>
+            <li><a href="Gaiaa.html#timeline">Cronología</a></li>
+            <li><a href="Gaiaa.html#musica">Música</a></li>
         </ul>
-
-        <h2>🚀 Opción 1: Integración Directa (Más Fácil)</h2>
-        <div class="step">
-            <h3>Paso 1: Preparar carpeta en tu servidor</h3>
-            <pre>mkdir -p /var/www/html/gaia
-cd /var/www/html/gaia</pre>
-        </div>
-
-        <div class="step">
-            <h3>Paso 2: Copiar archivos</h3>
-            <pre>cp -r /ruta/a/gaia-export/* /var/www/html/gaia/</pre>
-        </div>
-
-        <div class="step">
-            <h3>Paso 3: Configurar permisos</h3>
-            <pre>chmod -R 755 /var/www/html/gaia/
-chmod -R 644 /var/www/html/gaia/*</pre>
-        </div>
-
-        <div class="step">
-            <h3>Paso 4: Acceder desde navegador</h3>
-            <pre>https://tudominio.com/gaia/</pre>
-        </div>
-
-        <h2>🎬 Opción 2: Integración como iframe</h2>
-        <p>Si deseas embeber GAIA en una página existente:</p>
-        <pre>&lt;iframe 
-    src="https://tudominio.com/gaia/" 
-    style="width: 100%; height: 100vh; border: none;"
-    title="GAIA Universe"&gt;
+        <h2>Enlace desde otra web</h2>
+        <p>Copia el ejemplo en tu página. El enlace abre la biblioteca en la sección de video.</p>
+        <pre tabindex="0">&lt;a href="https://edstudiosanimation.com/gaia/Gaiaa.html#video-historia"&gt;
+    Ver la historia de G.A.I.A.
+&lt;/a&gt;</pre>
+        <h2>Biblioteca dentro de tu página</h2>
+        <p>El marco ocupa el ancho disponible y carga la biblioteca al acercarse a la pantalla. El visitante puede activar el sonido cuando quiera.</p>
+        <pre tabindex="0">&lt;iframe
+    src="https://edstudiosanimation.com/gaia/Gaiaa.html"
+    title="Biblioteca de G.A.I.A. Universe"
+    loading="lazy"
+    style="width:100%;height:85vh;border:0"
+    allowfullscreen&gt;
 &lt;/iframe&gt;</pre>
-
-        <h2>📦 Opción 3: Integración Modular</h2>
-        <h3>Solo Terminal GaiOs</h3>
-        <pre>&lt;iframe src="https://tudominio.com/gaia/" ...&gt;&lt;/iframe&gt;</pre>
-
-        <h3>Solo Biblioteca de los Antiguos</h3>
-        <pre>&lt;iframe src="https://tudominio.com/gaia/#/biblioteca" ...&gt;&lt;/iframe&gt;</pre>
-
-        <h2>⚙️ Configuración Avanzada</h2>
-
-        <h3>Nginx</h3>
-        <pre>server {
-    listen 80;
-    server_name tudominio.com;
-    
-    location /gaia/ {
-        alias /var/www/html/gaia/;
-        try_files $uri $uri/ /index.html;
-    }
-}</pre>
-
-        <h3>Apache</h3>
-        <pre>&lt;Directory /var/www/html/gaia&gt;
-    RewriteEngine On
-    RewriteBase /gaia/
-    RewriteRule ^index\.html$ - [L]
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /gaia/index.html [L]
-&lt;/Directory&gt;</pre>
-
-        <h2>🔍 Verificación</h2>
-        <div class="step">
-            <p><span class="success">✓</span> Verifica que los archivos estén en su lugar:</p>
-            <pre>ls -la /var/www/html/gaia/
-# Debe mostrar: index.html, assets/, data.json, README.md</pre>
-        </div>
-
-        <div class="step">
-            <p><span class="success">✓</span> Verifica que el servidor sirva archivos estáticos:</p>
-            <pre>curl -I https://tudominio.com/gaia/index.html
-# Debe retornar: HTTP/2 200 OK</pre>
-        </div>
-
-        <div class="step">
-            <p><span class="success">✓</span> Abre en navegador y verifica que funcione:</p>
-            <pre>https://tudominio.com/gaia/</pre>
-        </div>
-
-        <h2>🐛 Solución de Problemas</h2>
-
-        <h3 class="error">Error 404 - Archivos no encontrados</h3>
-        <ul>
-            <li>Verifica que los archivos estén en la carpeta correcta</li>
-            <li>Revisa los permisos: <code>chmod 755</code> para carpetas, <code>644</code> para archivos</li>
-            <li>Asegúrate de que el servidor web tiene acceso de lectura</li>
-        </ul>
-
-        <h3 class="error">Error CORS - Acceso bloqueado</h3>
-        <ul>
-            <li>Si integras como iframe desde otro dominio, puede haber restricciones CORS</li>
-            <li>Solución: Sirve desde el mismo dominio o configura CORS en el servidor</li>
-        </ul>
-
-        <h3 class="error">Estilos no cargan correctamente</h3>
-        <ul>
-            <li>Verifica que la carpeta <code>assets/</code> esté presente</li>
-            <li>Revisa la consola del navegador (F12) para ver errores de carga</li>
-            <li>Asegúrate de que los archivos CSS y JS tengan permisos de lectura</li>
-        </ul>
-
-        <h2>📝 Personalización</h2>
-        <p>Para modificar datos del lore sin recompilar:</p>
+        <p>Debajo del marco, incluye un enlace a la biblioteca para quien prefiera abrirla a pantalla completa.</p>
+        <h2>Cómo comprobar la integración</h2>
         <ol>
-            <li>Edita el archivo <code>data.json</code></li>
-            <li>Recarga la página en el navegador</li>
-            <li>Los cambios se aplicarán automáticamente</li>
+            <li>Abre el enlace en una ventana nueva. Debe aparecer la sección elegida.</li>
+            <li>Prueba el menú y la navegación con el teclado en el marco.</li>
+            <li>Abre la transcripción y elige un capítulo. Comprueba la reproducción y activa los subtítulos en español.</li>
+            <li>Si un navegador impide cargar el marco, usa el enlace directo.</li>
         </ol>
-
-        <h2>🔐 Seguridad</h2>
-        <ul>
-            <li>Este paquete es completamente estático - no hay riesgo de inyección SQL</li>
-            <li>No almacena datos en servidor - todo es cliente-side</li>
-            <li>Recomendado servir con HTTPS para máxima seguridad</li>
-        </ul>
-
-        <h2>📞 Soporte</h2>
-        <p>Para reportar errores o solicitar cambios, contacta al Doctor.</p>
-
-        <hr style="border: 1px solid #00d4ff; margin: 30px 0;">
-        <p style="text-align: center; color: #888;">
-            <span class="success">G.A.I.A. en línea</span> | 
-            Versión 1.0 | 
-            Febrero 2026
-        </p>
-    </div>
+        <p class="step"><a href="Gaiaa.html">Abrir la biblioteca</a> · <a href="../index.html">Volver a Ed’s Hub</a></p>
+    </main>
 </body>
 </html>

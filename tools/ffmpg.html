@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FFmpeg: WebM a WebP Workflow</title>
+    <title>De WebM a WebP con FFmpeg | Ed Studios</title>
+    <meta name="description" content="Copia comandos de FFmpeg para convertir videos WebM en animaciones WebP, ajustar la calidad y revisar la transparencia.">
+    <link rel="canonical" href="https://edstudiosanimation.com/tools/ffmpg.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="De WebM a WebP con FFmpeg | Ed Studios">
+    <meta property="og:description" content="Copia comandos de FFmpeg para convertir videos WebM en animaciones WebP, ajustar la calidad y revisar la transparencia.">
+    <meta property="og:url" content="https://edstudiosanimation.com/tools/ffmpg.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/ffmpeg.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="De WebM a WebP con FFmpeg | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --bg-body: #0d1117;
@@ -113,7 +126,7 @@
         .cmd { color: #fff; }
         .arg { color: #79c0ff; }
         .val { color: #a5d6ff; }
-        .comment { color: #6e7681; display: block; margin-bottom: 5px; font-style: italic;}
+        .comment { color: #9ca8b8; display: block; margin-bottom: 5px; font-style: italic;}
 
         /* --- Parameter Explanation --- */
         .params-grid {
@@ -137,6 +150,19 @@
             margin-right: 5px;
         }
 
+        .copy { background: #172b40; color: #bddfff; border: 1px solid #5689b7; border-radius: 6px; padding: 10px 16px; cursor: pointer; font: inherit; }
+        .copy:focus-visible { outline: 3px solid #96dcff; outline-offset: 3px; }
+        .copy-status { display: block; margin: 6px 0 12px; color: #b1e1c6; }
+        .terminal { overflow-wrap: anywhere; line-height: 1.55; }
+        .container, .params-grid, .param-item { min-width: 0; }
+        @media(max-width: 540px) {
+            body { padding: 24px 14px; }
+            .command-card { padding: 16px; }
+            .card-title { flex-wrap: wrap; gap: 10px; }
+        }
+        @media(prefers-reduced-motion: reduce) {
+            .anim { animation: none; opacity: 1; }
+        }
     </style>
 </head>
 <body>
@@ -144,8 +170,8 @@
     <div class="container">
         
         <header class="anim">
-            <h1>FFmpeg Master Commands</h1>
-            <div class="subtitle">Conversión de WebM a WebP conservando Alpha y Optimizando</div>
+            <h1>De WebM a WebP con FFmpeg</h1>
+            <div class="subtitle">Estos ejemplos usan un WebM con VP9 y transparencia. Cambia input.webm por el nombre de tu archivo. Para VP8, sustituye libvpx-vp9 por libvpx.</div>
         </header>
 
         <div class="command-card anim d-1">
@@ -155,13 +181,13 @@
             </div>
             
             <div class="terminal">
-                <span class="comment"># Mantiene transparencia, loop infinito y reduce peso</span>
-                <span class="cmd">ffmpeg</span> -i input.webm <span class="arg">-c:v</span> <span class="val">libwebp</span> <span class="arg">-lossless</span> <span class="val">0</span> <span class="arg">-q:v</span> <span class="val">75</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> <span class="arg">-vsync</span> <span class="val">0</span> output.webp
+                <span class="comment"># Compresión con pérdida y repetición continua</span>
+                <span class="cmd">ffmpeg</span> -c:v libvpx-vp9 -i input.webm <span class="arg">-c:v</span> <span class="val">libwebp</span> <span class="arg">-lossless</span> <span class="val">0</span> <span class="arg">-q:v</span> <span class="val">75</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> <span class="arg">-fps_mode</span> <span class="val">passthrough</span> output.webp
             </div>
 
             <div class="params-grid">
                 <div class="param-item"><span class="param-key">-lossless 0</span> Compresión con pérdida (necesaria para bajar peso).</div>
-                <div class="param-item"><span class="param-key">-q:v 75</span> Calidad al 75%. (Bajar a 60 si pesa mucho).</div>
+                <div class="param-item"><span class="param-key">-q:v 75</span> Ajuste de calidad. Prueba con 60 si pesa demasiado.</div>
                 <div class="param-item"><span class="param-key">-loop 0</span> Animación infinita.</div>
                 <div class="param-item"><span class="param-key">-an</span> Elimina el audio (ahorra bytes).</div>
             </div>
@@ -169,17 +195,17 @@
 
         <div class="command-card anim d-2">
             <div class="card-title">
-                Opción B: Lossless (Calidad Perfecta)
+                Opción B · Sin pérdida
                 <span class="badge">High Quality</span>
             </div>
             
             <div class="terminal">
                 <span class="comment"># Sin pérdida visual. Archivo más pesado.</span>
-                <span class="cmd">ffmpeg</span> -i input.webm <span class="arg">-c:v</span> <span class="val">libwebp</span> <span class="arg">-lossless</span> <span class="val">1</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> output_hd.webp
+                <span class="cmd">ffmpeg</span> -c:v libvpx-vp9 -i input.webm <span class="arg">-c:v</span> <span class="val">libwebp</span> <span class="arg">-lossless</span> <span class="val">1</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> output_hd.webp
             </div>
 
             <div class="params-grid">
-                <div class="param-item"><span class="param-key">-lossless 1</span> Modo matemáticamente sin pérdida.</div>
+                <div class="param-item"><span class="param-key">-lossless 1</span> Activa la compresión WebP sin pérdida.</div>
             </div>
         </div>
 
@@ -190,15 +216,40 @@
             </div>
             
             <div class="terminal">
-                <span class="comment"># Fuerza el formato de píxel RGBA para asegurar transparencia</span>
-                <span class="cmd">ffmpeg</span> -i input.webm <span class="arg">-vcodec</span> <span class="val">libwebp</span> <span class="arg">-pix_fmt</span> <span class="val">bgra</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> output_fix.webp
+                <span class="comment"># Decodifica el canal alfa del VP9 antes de convertir</span>
+                <span class="cmd">ffmpeg</span> -c:v libvpx-vp9 -i input.webm <span class="arg">-vcodec</span> <span class="val">libwebp</span> <span class="arg">-pix_fmt</span> <span class="val">bgra</span> <span class="arg">-loop</span> <span class="val">0</span> <span class="arg">-an</span> output_fix.webp
             </div>
              <div class="params-grid">
-                <div class="param-item"><span class="param-key">-pix_fmt bgra</span> Fuerza el canal Alpha explícito.</div>
+                <div class="param-item"><span class="param-key">-pix_fmt bgra</span> Conserva el canal alfa si está presente. No elimina un fondo negro grabado en los píxeles.</div>
             </div>
         </div>
 
     </div>
 
+    <script>
+        for (const terminal of document.querySelectorAll('.terminal')) {
+            const button = document.createElement('button');
+            button.className = 'copy';
+            button.textContent = 'Copiar comando';
+            const feedback = document.createElement('span');
+            feedback.setAttribute('role', 'status');
+            feedback.className = 'copy-status';
+            terminal.after(button, feedback);
+            button.addEventListener('click', async () => {
+                const range = document.createRange();
+                range.selectNodeContents(terminal);
+                range.setStartBefore(terminal.querySelector('.cmd'));
+                try {
+                    await navigator.clipboard.writeText(range.toString().trim());
+                    feedback.textContent = 'Comando copiado.';
+                } catch {
+                    const selection = getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    feedback.textContent = 'Copia el comando seleccionado.';
+                }
+            });
+        }
+    </script>
 </body>
 </html>

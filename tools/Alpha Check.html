@@ -3,12 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universal Asset Checker... except mov </title>
+    <title>Alpha Check · Visor de transparencias | Ed Studios</title>
+    <meta name="description" content="Abre una imagen o un video en tu navegador y comprueba la transparencia sobre seis fondos. Puedes arrastrar el archivo o elegirlo desde el móvil.">
+    <link rel="canonical" href="https://edstudiosanimation.com/tools/Alpha%20Check.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Alpha Check · Visor de transparencias | Ed Studios">
+    <meta property="og:description" content="Abre una imagen o un video en tu navegador y comprueba la transparencia sobre seis fondos. Puedes arrastrar el archivo o elegirlo desde el móvil.">
+    <meta property="og:url" content="https://edstudiosanimation.com/tools/Alpha%20Check.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/alpha.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alpha Check · Visor de transparencias | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --bg-app: #0f172a;
             --text-main: #f1f5f9;
-            --text-muted: #64748b;
+            --text-muted: #c0ccdc;
             --accent: #6366f1; /* Indigo */
             --accent-glow: rgba(99, 102, 241, 0.2);
             --border: #334155;
@@ -25,15 +38,19 @@
             background: var(--bg-app);
             color: var(--text-main);
             height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            overflow: auto;
         }
 
         /* --- Top Bar --- */
         header {
-            height: 60px;
-            padding: 0 25px;
+            min-height: 60px;
+            flex: none;
+            padding: 10px 24px;
+            gap: 12px;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -62,7 +79,7 @@
             border: 1px solid var(--border);
         }
 
-        .controls { display: flex; gap: 6px; background: #1e293b; padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
+        .controls { display: flex; flex-wrap: wrap; gap: 6px; background: #1e293b; padding: 4px; border-radius: 8px; border: 1px solid var(--border); }
 
         button {
             border: none;
@@ -77,11 +94,15 @@
         }
 
         button:hover { color: var(--text-main); }
-        button.active { background: var(--border); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        button.active { background: var(--border); color: #fff; box-shadow: inset 0 0 0 1px #adbaff; }
+        button:focus-visible { outline: 3px solid #a1ecff; outline-offset: 1px; }
+        #choose { min-height: 42px; padding-inline: 18px; color: white; background: #4c46cc; font-size: .9rem; }
+        #choose:hover { background: #5b55de; }
 
         /* --- Main Stage --- */
         main {
             flex: 1;
+            min-height: 300px;
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -124,6 +145,7 @@
 
         /* Content */
         #media-img, #media-vid {
+            position: absolute;
             max-width: 90%;
             max-height: 90%;
             object-fit: contain;
@@ -136,7 +158,10 @@
         .empty-state {
             text-align: center;
             pointer-events: none;
-            opacity: 0.6;
+            margin: 12px;
+            padding: 20px;
+            background: #0f172afa;
+            border-radius: 14px;
             transition: opacity 0.2s;
         }
         .empty-icon { font-size: 3rem; margin-bottom: 15px; display: block; filter: drop-shadow(0 0 20px var(--accent-glow)); }
@@ -168,7 +193,22 @@
             pointer-events: none;
         }
         .meta-tag.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .meta-type { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.5px;}
+        .meta-tag { max-width: 95%; width: max-content; white-space: nowrap; }
+        #meta-name { overflow: hidden; text-overflow: ellipsis; }
+        #meta-dims { color: var(--text-muted); border-left: 1px solid #64748b; padding-left: 10px; }
+        .meta-type { color: #b7baff; font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.5px; }
+        @media(max-width: 920px) {
+            header { padding: 12px; gap: 10px; }
+            .controls { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            button { padding: 8px 2px; min-height: 40px; }
+            .brand { font-size: .9rem; gap: 6px; }
+            #choose { padding-inline: 10px; }
+            main { padding: 12px; }
+            .meta-tag { bottom: 10px; font-size: .75rem; gap: 6px; padding: 8px 10px; }
+        }
+        @media(prefers-reduced-motion: reduce) {
+            *, #media-img, #media-vid { animation: none; transition: none; }
+        }
 
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
     </style>
@@ -176,36 +216,40 @@
 <body>
 
     <header>
-        <div class="brand">
-            <span>UNIVERSAL CHECKER except MOV</span>
+        <h1 class="brand">
+            <span>Alpha Check</span>
             <span class="format-badge">V3.0</span>
+        </h1>
+        <div class="controls" role="group" aria-label="Fondo de la vista previa">
+            <button data-bg="bg-dark-check" class="active" aria-pressed="true">Cuadros oscuros</button>
+            <button data-bg="bg-check" aria-pressed="false">Cuadros claros</button>
+            <button data-bg="bg-black" aria-pressed="false">Negro</button>
+            <button data-bg="bg-white" aria-pressed="false">Blanco</button>
+            <button data-bg="bg-green" aria-pressed="false">Verde</button>
+            <button data-bg="bg-magenta" aria-pressed="false">Magenta</button>
         </div>
-        <div class="controls">
-            <button onclick="setBg('bg-dark-check')" class="active">Dark Check</button>
-            <button onclick="setBg('bg-check')">Light Check</button>
-            <button onclick="setBg('bg-black')">Black</button>
-            <button onclick="setBg('bg-white')">White</button>
-            <button onclick="setBg('bg-green')">Green</button>
-            <button onclick="setBg('bg-magenta')">Magenta</button>
-        </div>
+        <input type="file" id="file" accept="image/*,video/*,.apng,.mov,.webm" hidden>
+        <button type="button" id="choose">Elegir archivo</button>
     </header>
 
     <main>
         <div id="drop-zone" class="viewer-container bg-dark-check">
             
             <div id="empty-state" class="empty-state">
-                <span class="empty-icon">💎</span>
-                <p>Arrastra tus Assets aquí</p>
-                <div class="supported-list">WEBM • WEBP • GIF • PNG • MOV • APNG</div>
+                <span class="empty-icon" aria-hidden="true">💎</span>
+                <p id="message" role="status">Arrastra una imagen o un video, o pulsa «Elegir archivo».</p>
+                <div class="supported-list">WebM · MP4 · WebP · GIF · PNG · APNG</div>
+                <p class="supported-list">MOV depende del códec y del navegador.</p>
+                <p class="supported-list">La vista previa se genera en tu dispositivo.</p>
             </div>
 
-            <img id="media-img" alt="Preview">
-            <video id="media-vid" loop muted playsinline></video>
+            <img id="media-img" alt="Vista previa del archivo local">
+            <video id="media-vid" controls loop muted playsinline aria-label="Video local"></video>
 
-            <div id="meta-tag" class="meta-tag">
-                <span id="meta-type" class="meta-type">FMT</span>
-                <span id="meta-name">Filename</span>
-                <span id="meta-dims" style="color:#64748b; border-left:1px solid #334155; padding-left:10px;">0x0</span>
+            <div id="meta-tag" class="meta-tag" role="status">
+                <span id="meta-type" class="meta-type"></span>
+                <span id="meta-name"></span>
+                <span id="meta-dims"></span>
             </div>
         </div>
     </main>
@@ -218,11 +262,22 @@
         const metaTag = document.getElementById('meta-tag');
         const btns = document.querySelectorAll('.controls button');
 
-        // Background Switcher
-        function setBg(bgClass) {
-            dropZone.className = `viewer-container ${bgClass}`;
-            btns.forEach(b => b.classList.remove('active'));
-            event.target.classList.add('active');
+        const fileInput = document.getElementById('file');
+        const message = document.getElementById('message');
+        let currentURL;
+        document.getElementById('choose').addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files[0]) handleFile(fileInput.files[0]);
+            fileInput.value = '';
+        });
+        for (const button of btns) {
+            button.addEventListener('click', () => {
+                dropZone.className = 'viewer-container ' + button.dataset.bg;
+                for (const option of btns) {
+                    option.classList.toggle('active', option === button);
+                    option.setAttribute('aria-pressed', String(option === button));
+                }
+            });
         }
 
         // Drag & Drop Events
@@ -238,38 +293,48 @@
             if(e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
         });
 
-        // Main Logic
+        function clearMedia() {
+            img.onload = vid.onloadedmetadata = img.onerror = vid.onerror = null;
+            vid.pause();
+            img.removeAttribute('src');
+            vid.removeAttribute('src');
+            vid.load();
+            img.style.display = vid.style.display = 'none';
+            metaTag.classList.remove('visible');
+            for (const item of metaTag.children) item.textContent = '';
+            if (currentURL) URL.revokeObjectURL(currentURL);
+            currentURL = null;
+        }
+
         function handleFile(file) {
-            const url = URL.createObjectURL(file);
+            clearMedia();
             const ext = file.name.split('.').pop().toLowerCase();
-            
-            // Reset
-            img.style.display = 'none'; img.src = '';
-            vid.style.display = 'none'; vid.pause();
-            emptyState.style.display = 'none';
-
-            // Detection Logic
             const isVideo = file.type.startsWith('video/') || ['webm','mp4','mov','m4v'].includes(ext);
-            const isImage = file.type.startsWith('image/') || ['webp','png','gif','jpg','apng','avif','svg'].includes(ext);
-
-            if (isVideo) {
-                vid.src = url;
-                vid.style.display = 'block';
-                vid.play().catch(e => console.log("Autoplay blocked or codec error"));
-                
-                vid.onloadedmetadata = () => updateMeta(file.name, ext, vid.videoWidth, vid.videoHeight);
-
-            } else if (isImage) {
-                img.src = url;
-                img.style.display = 'block';
-                
-                img.onload = () => updateMeta(file.name, ext, img.naturalWidth, img.naturalHeight);
-
-            } else {
-                alert('Formato desconocido. Intenta con una imagen o video estándar.');
-                emptyState.style.display = 'block';
+            const isImage = file.type.startsWith('image/') || ['webp','png','gif','jpg','jpeg','apng','avif','svg'].includes(ext);
+            emptyState.style.display = 'block';
+            if (!isVideo && !isImage) {
+                message.textContent = 'Elige una imagen o un video compatible.';
                 return;
             }
+            message.textContent = 'Abriendo archivo…';
+            const media = isVideo ? vid : img;
+            const url = currentURL = URL.createObjectURL(file);
+            media.onerror = () => {
+                if (url !== currentURL) return;
+                clearMedia();
+                emptyState.style.display = 'block';
+                message.textContent = isVideo
+                    ? 'El navegador no pudo leer el video local. Prueba con otro navegador o un códec compatible.'
+                    : 'El navegador no pudo leer el archivo. Prueba otra imagen.';
+            };
+            media[isVideo ? 'onloadedmetadata' : 'onload'] = () => {
+                if (url !== currentURL) return;
+                emptyState.style.display = 'none';
+                media.style.display = 'block';
+                updateMeta(file.name, ext, isVideo ? vid.videoWidth : img.naturalWidth, isVideo ? vid.videoHeight : img.naturalHeight);
+                if (isVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {});
+            };
+            media.src = url;
         }
 
         function updateMeta(name, type, w, h) {

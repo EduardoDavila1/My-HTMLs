@@ -291,7 +291,12 @@
                 left: -50%; /* Ajuste para móviles */
             }
         }
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; }
+            header, #card1, #card2, #footer { opacity: 1 !important; transform: none !important; }
+        }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 <body>
 

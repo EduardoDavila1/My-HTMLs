@@ -8,6 +8,9 @@
     const help = status.textContent;
     const options = demo.querySelectorAll('.comparison button');
     const asset = new URL('demo-audio.js', document.currentScript.src);
+    const tracks = document.currentScript.dataset.tracks?.split(' ');
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    let nativeMode = !AudioEngine;
     let context, buffers, session, frame;
     let selected = 0, offset = 0, repeat = false, loading = false;
 
@@ -20,7 +23,7 @@
     }
 
     // Classic scripts also work when the site is opened directly from disk.
-    async function loadTracks() {
+    async function embeddedTracks() {
         const script = document.createElement('script');
         script.src = asset;
         try {
@@ -29,28 +32,72 @@
                 script.onerror = reject;
                 document.head.append(script);
             });
-            return await Promise.all(window.ixDemoAudio.map(async track => {
-                const bytes = decodeBase64(track);
-                const buffer = await context.decodeAudioData(bytes.buffer);
-                // Very short envelopes avoid a click at the cut when looping.
-                const fade = Math.round(buffer.sampleRate * .004);
-                for (let i = 0; i < buffer.numberOfChannels; i++) {
-                    const samples = buffer.getChannelData(i);
-                    for (let j = 0; j < fade; j++) {
-                        samples[j] *= j / fade;
-                        samples[samples.length - 1 - j] *= j / fade;
-                    }
-                }
-                return buffer;
-            }));
+            return window.ixDemoAudio.map(track => decodeBase64(track).buffer);
         } finally {
             delete window.ixDemoAudio;
             script.remove();
         }
     }
 
+    function nativeTracks() {
+        // Mismas muestras PCM en WAV para los navegadores sin Web Audio o sin FLAC.
+        return Promise.all(['original.wav', 'procesado.wav'].map(name => new Promise((resolve, reject) => {
+            const player = new Audio();
+            player.preload = 'auto';
+            const timeout = setTimeout(() => {
+                player.removeAttribute('src');
+                player.load();
+                reject(new Error('Tiempo de espera agotado para ' + name));
+            }, 20000);
+            player.onloadedmetadata = () => {
+                clearTimeout(timeout);
+                resolve(player);
+            };
+            player.onerror = () => {
+                clearTimeout(timeout);
+                reject(new Error('El navegador no puede abrir ' + name));
+            };
+            player.src = new URL(name, asset).href;
+        })));
+    }
+
+    async function loadTracks() {
+        // Pages sirve los mismos FLAC sin Base64. Abrir el HTML desde disco sigue funcionando.
+        const binary = tracks && location.protocol !== 'file:';
+        const audio = binary ? await Promise.all(tracks.map(async name => {
+            const response = await fetch(new URL(name, asset));
+            if (!response.ok) throw new Error('No se pudo cargar ' + name);
+            return response.arrayBuffer();
+        })) : await embeddedTracks();
+        let decoded;
+        try {
+            decoded = await Promise.all(audio.map(data => context.decodeAudioData(data)));
+        } catch (error) {
+            if (error.name !== 'EncodingError' && error.name !== 'NotSupportedError') throw error;
+            nativeMode = true;
+            await context.close();
+            return nativeTracks();
+        }
+        if (decoded.length !== 2 || decoded[0].length !== decoded[1].length) {
+            throw new Error('Las dos pistas deben tener la misma duración.');
+        }
+        // Envolventes cortas para evitar clics al repetir.
+        for (const buffer of decoded) {
+            const fade = Math.round(buffer.sampleRate * .004);
+            for (let i = 0; i < buffer.numberOfChannels; i++) {
+                const samples = buffer.getChannelData(i);
+                for (let j = 0; j < fade; j++) {
+                    samples[j] *= j / fade;
+                    samples[samples.length - 1 - j] *= j / fade;
+                }
+            }
+        }
+        return decoded;
+    }
+
     function position() {
         if (!session) return offset;
+        if (session.player) return session.player.currentTime;
         const t = offset + Math.max(0, context.currentTime - session.start);
         return repeat ? t % buffers[0].duration : Math.min(t, buffers[0].duration);
     }
@@ -75,9 +122,13 @@
     function pause() {
         if (!session) return;
         offset = position();
-        const now = context.currentTime;
-        session.output.gain.setTargetAtTime(0, now, .003);
-        for (const source of session.sources) source.stop(now + .018);
+        if (session.player) {
+            session.player.pause();
+        } else {
+            const now = context.currentTime;
+            session.output.gain.setTargetAtTime(0, now, .003);
+            for (const source of session.sources) source.stop(now + .018);
+        }
         session = null;
         cancelAnimationFrame(frame);
         setPlaying(false);
@@ -86,6 +137,26 @@
 
     function start() {
         if (offset >= buffers[0].duration - .01) offset = 0;
+        if (nativeMode) {
+            const player = buffers[selected];
+            const current = session = {player};
+            player.loop = repeat;
+            player.currentTime = offset;
+            player.onended = () => {
+                if (session !== current) return;
+                pause();
+                offset = 0;
+                update();
+            };
+            player.play().catch(() => {
+                if (session !== current) return;
+                pause();
+                status.textContent = 'Pulsa el botón de reproducción para reintentar.';
+            });
+            setPlaying(true);
+            update();
+            return;
+        }
         const output = context.createGain();
         output.connect(context.destination);
         // Equal gain on both takes (+8 dB), retaining over 3 dB of peak headroom.
@@ -126,9 +197,11 @@
         play.setAttribute('aria-busy', 'true');
         status.textContent = buffers ? help : 'Cargando las dos pistas de audio…';
         try {
-            context ??= new AudioContext();
-            await context.resume();
-            buffers ??= await loadTracks();
+            if (!nativeMode) {
+                context ??= new AudioEngine();
+                await context.resume();
+            }
+            buffers ??= await (nativeMode ? nativeTracks() : loadTracks());
             seek.max = buffers[0].duration;
             status.textContent = help;
             if (!document.querySelector('dialog[open]') && !document.hidden) start();
@@ -146,6 +219,13 @@
         options.forEach((option, i) => option.setAttribute('aria-pressed', String(i === index)));
         demo.classList.toggle('processed', index === 1);
         if (!session) return;
+        if (session.player) {
+            if (session.player !== buffers[index]) {
+                pause();
+                start();
+            }
+            return;
+        }
         const now = context.currentTime;
         session.gains.forEach((node, i) => {
             node.gain.setTargetAtTime(Number(i === index), now, .004);
@@ -156,7 +236,9 @@
         const time = position();
         repeat = !repeat;
         loop.setAttribute('aria-pressed', String(repeat));
-        if (session) {
+        if (session?.player) {
+            session.player.loop = repeat;
+        } else if (session) {
             offset = time;
             session.start = context.currentTime;
             for (const source of session.sources) source.loop = repeat;

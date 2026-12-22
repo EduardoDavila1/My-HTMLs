@@ -20,6 +20,12 @@ h1 { width:76%; margin:14px auto 2px }
 img { display:block; width:100%; height:auto }
 p { margin:0; color:#d5c2bc }
 .subtitle { font:italic 19px Georgia,serif }
+.compatibility { margin-top:6px; font-size:14px }
+.delivery { margin-top:20px; border-top:1px solid #603138; padding-top:18px; text-align:left; font-size:15px }
+.delivery h2 { font-size:18px; color:#ffdbac }
+.delivery p + p { margin-top:8px }
+.delivery a { color:#ffdbac; text-decoration:underline; text-underline-offset:3px }
+.delivery strong { white-space:nowrap; color:#fff4e9 }
 .rack { margin:36px 0; box-shadow:0 0 52px #a2122177,0 14px 24px #0009 }
 .offer { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #603138; padding-top:18px; color:#ffdbac; font:bold 13px Arial,sans-serif; text-transform:uppercase; letter-spacing:.1em }
 .offer b { padding:6px 10px; background:#ffdbac; color:#2b0606; font:bold italic 18px Arial; border-radius:4px; transform:rotate(-5deg) }

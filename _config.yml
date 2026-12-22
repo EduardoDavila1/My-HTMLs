@@ -1,0 +1,11 @@
+# Exclusiones para la publicación desde la rama si GitHub ejecuta Jekyll.
+exclude:
+  - "subir.bat"
+  - "subir_turbo.bat"
+  - "Videos-20260521T070734Z-3-001.zip"
+  - "push.txt"
+  - "gaia/README.md"
+  - "gaia/file1"
+  - "gaia/historia.local.js"
+  - "gaia/__manus__"
+  - "gaia/assets"

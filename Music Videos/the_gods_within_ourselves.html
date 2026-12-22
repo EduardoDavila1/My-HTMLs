@@ -3,7 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Gods Within Ourselves - Sireno Music</title>
+<title>Sireno Music · The Gods Within Ourselves | Ed Studios</title>
+    <meta name="description" content="Mira el videoclip The Gods Within Ourselves de Sireno Music y descubre otras producciones musicales del portafolio de Ed Studios.">
+    <link rel="canonical" href="https://edstudiosanimation.com/Music%20Videos/the_gods_within_ourselves.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Sireno Music · The Gods Within Ourselves | Ed Studios">
+    <meta property="og:description" content="Mira el videoclip The Gods Within Ourselves de Sireno Music y descubre otras producciones musicales del portafolio de Ed Studios.">
+    <meta property="og:url" content="https://edstudiosanimation.com/Music%20Videos/the_gods_within_ourselves.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/sireno.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sireno Music · The Gods Within Ourselves | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
 <style>
     body, html { 
         margin: 0; padding: 0; width: 100%; height: 100%; 
@@ -126,6 +139,18 @@
         100% { box-shadow: 0 0 50px rgba(0, 68, 255, 0.6), 0 0 90px rgba(255, 85, 0, 0.4); }
     }
 </style>
+    <link rel="stylesheet" href="../site/portfolio.css">
+    <style>
+        body { --project-link: #a9eaff; }
+        html, body { height: auto; overflow-x: clip; overflow-y: visible; }
+        body { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+        header { position: relative; top: auto; padding: 36px 0 20px; }
+        h1 { margin: auto; width: 92%; font-size: clamp(1.5rem, 4vw, 3.5rem); letter-spacing: .12em; text-wrap: balance; }
+        h2 { font-size: clamp(1rem, 2.8vw, 1.5rem); letter-spacing: .16em; color: #79edff; }
+        main { height: auto; }
+        .content-wrapper { padding: 20px 0 32px; margin-top: 0; width: 94%; }
+        .project-actions { padding: 0 12px; background: #050515de; border-radius: 8px; }
+    </style>
 </head>
 <body>
 
@@ -145,9 +170,14 @@
     <div class="content-wrapper" id="parallax-content">
         <div class="video-frame-container">
             <div class="video-frame-inner">
-                <iframe src="https://www.youtube.com/embed/hTUsYpY1Fc0?autoplay=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe title="The Gods Within Ourselves, Sireno Music" src="https://www.youtube.com/embed/hTUsYpY1Fc0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
+        <nav class="project-actions" aria-label="Opciones del proyecto">
+            <a href="https://www.youtube.com/watch?v=hTUsYpY1Fc0" target="_blank" rel="noopener">Ver en YouTube</a>
+            <a href="Aquila.html">Siguiente · Warpath →</a>
+            <a class="project-contact" href="mailto:edstudioscontact@gmail.com?subject=Consulta%20de%20producci%C3%B3n%20%C2%B7%20The%20Gods%20Within%20Ourselves">Quiero un videoclip</a>
+        </nav>
     </div>
 </main>
 
@@ -307,7 +337,7 @@
                 }
             }
         }
-        requestAnimationFrame(animateBg);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animateBg);
     }
     
     window.addEventListener('resize', init);

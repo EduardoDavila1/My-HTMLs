@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Página no encontrada · Ed Studios</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; margin: 0; padding: 24px; background: radial-gradient(ellipse at top, #122945, #040711 72%); color: #e6f2ff; font: 18px/1.5 system-ui, sans-serif; }
+        main { max-width: 36rem; }
+        b { font-size: 1rem; color: #88d6ff; letter-spacing: .1em; }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; margin-block: 18px; }
+        p { color: #b8cde1; }
+        a { display: inline-block; background: #81d2ff; color: #06121e; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; margin-top: 12px; }
+        a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    </style>
+</head>
+<body>
+    <main>
+        <b>ED STUDIOS · 404</b>
+        <h1>No encontramos esa página</h1>
+        <p>Es posible que el enlace haya cambiado. Puedes buscar el proyecto por categoría en Ed’s Hub.</p>
+        <a id="home" href="/">Volver al hub</a>
+    </main>
+    <script>
+        // En Pages el error también puede estar en una subcarpeta. Desde disco, el Index está al lado.
+        if (location.protocol === 'file:') document.getElementById('home').href = './index.html';
+    </script>
+</body>
+</html>

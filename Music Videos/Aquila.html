@@ -4,7 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | Edición de Video & Motion Graphics</title>
+    <title>Aquila Inferna · Warpath | Montaje y color por Ed Studios</title>
+    <meta name="description" content="Mira el videoclip de Warpath y su versión vertical para redes. Dirección de montaje, edición y postproducción de color para Aquila Inferna.">
+    <link rel="canonical" href="https://edstudiosanimation.com/Music%20Videos/Aquila.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Aquila Inferna · Warpath | Montaje y color por Ed Studios">
+    <meta property="og:description" content="Mira el videoclip de Warpath y su versión vertical para redes. Dirección de montaje, edición y postproducción de color para Aquila Inferna.">
+    <meta property="og:url" content="https://edstudiosanimation.com/Music%20Videos/Aquila.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/warpath.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Aquila Inferna · Warpath | Montaje y color por Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         /* --- 1. CONFIGURACIÓN BASE --- */
         :root {
@@ -24,8 +37,7 @@
             color: #fff;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             overflow-x: hidden;
-            overflow-y: auto;
-            height: 100vh;
+            min-height: 100vh;
         }
 
         /* --- 2. CAPAS DE FONDO INTERACTIVO --- */
@@ -84,18 +96,18 @@
             width: 320px;
             max-width: 85%;
             height: auto;
-            filter: drop-shadow(0 0 20px rgba(255, 80, 0, 0.8));
+            filter: drop-shadow(0 0 3px #ffb77c) drop-shadow(0 0 20px rgba(255, 80, 0, 0.8));
             pointer-events: auto;
             animation: logoBurn 3s infinite alternate ease-in-out;
         }
 
         @keyframes logoBurn {
             from {
-                filter: drop-shadow(0 0 20px rgba(255, 80, 0, 0.6));
+                filter: drop-shadow(0 0 3px #ffb77c) drop-shadow(0 0 20px rgba(255, 80, 0, 0.6));
                 transform: scale(1);
             }
             to {
-                filter: drop-shadow(0 0 40px rgba(255, 120, 0, 1));
+                filter: drop-shadow(0 0 3px #ffb77c) drop-shadow(0 0 40px rgba(255, 120, 0, 1));
                 transform: scale(1.02);
             }
         }
@@ -209,7 +221,7 @@
             padding: 0 20px;
         }
 
-        .project-info h2 {
+        .project-info h1 {
             font-size: 1.5rem;
             font-weight: 400;
             letter-spacing: 4px;
@@ -276,6 +288,11 @@
             .band-logo { width: 260px; }
         }
     </style>
+    <link rel="stylesheet" href="../site/portfolio.css">
+    <style>
+        body { --project-link: #ffaf8e; }
+        .section-subtitle { text-align:center; color:#d0c2bb; }
+    </style>
 </head>
 
 <body>
@@ -290,7 +307,7 @@
         <img src="AquilaLogo.png" alt="AQUILA INFERNA" class="band-logo">
     </header>
 
-    <div class="main-content" id="main-content">
+    <div class="main-content" id="main-content" role="main">
         
         <div class="video-section">
             <div class="project-meta meta-left">
@@ -300,7 +317,7 @@
             
             <div class="video-wrapper-landscape video-container-style">
                 <!-- Iframe actualizado implementando la solución de youtube-nocookie.com -->
-                <iframe src="https://www.youtube-nocookie.com/embed/0v2_mWd1swg" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <iframe src="https://www.youtube-nocookie.com/embed/0v2_mWd1swg" title="Aquila Inferna, Warpath en YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             
             <div class="project-meta meta-right">
@@ -310,14 +327,15 @@
         </div>
 
         <div class="project-info">
-            <h2>Aquila Inferna — Warpath</h2>
-            <p>Trabajo de dirección de montaje, edición de ritmo dinámico y postproducción de color. Desarrollado específicamente para capturar la energía cruda y conceptual de la banda, optimizando el impacto visual en sincronía con el diseño sonoro.</p>
+            <h1>Aquila Inferna — Warpath</h1>
+            <p>Dirigí el montaje, edité el videoclip y trabajé el color. Los cortes siguen los cambios de la canción para trasladar al video la intensidad de la banda.</p>
         </div>
 
         <div class="vertical-section">
-            <h3 class="section-subtitle">Módulos Verticales / Social Cut</h3>
+            <h2 class="section-subtitle">Versión vertical para redes</h2>
             <div class="instagram-wrapper video-container-style">
                 <iframe 
+                    title="Versión vertical de Warpath en Instagram" loading="lazy"
                     src="https://www.instagram.com/reel/DU1BlTdjgX-/embed" 
                     frameborder="0" 
                     scrolling="no" 
@@ -325,6 +343,11 @@
                 </iframe>
             </div>
         </div>
+        <nav class="project-actions" aria-label="Opciones del proyecto">
+            <a href="https://www.youtube.com/watch?v=0v2_mWd1swg" target="_blank" rel="noopener">Ver en YouTube</a>
+            <a href="Arquemis.html">Siguiente · Cuita →</a>
+            <a class="project-contact" href="mailto:edstudioscontact@gmail.com?subject=Consulta%20de%20producci%C3%B3n%20%C2%B7%20Warpath">Quiero un videoclip</a>
+        </nav>
     </div>
 
     <script>
@@ -332,7 +355,7 @@
         const mainContent = document.getElementById('main-content');
         window.addEventListener('scroll', () => {
             const scrolled = window.scrollY;
-            mainContent.style.transform = `translateY(${scrolled * 0.12}px)`;
+            mainContent.style.transform = `translateY(${Math.min(scrolled * 0.12, 70)}px)`;
         });
 
         /* --- CONFIGURACIÓN DE CANVAS Y FLUIDO --- */
@@ -481,7 +504,7 @@
             scrollSpeed *= 0.9;
             ashParticles.forEach(p => { p.update(); p.draw(ctxAsh); });
 
-            requestAnimationFrame(animate);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
         }
         animate();
     </script>

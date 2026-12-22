@@ -1,84 +1,22 @@
-# GAIA Universe - Exportación HTML
+# G.A.I.A. Universe
 
-Este paquete contiene la estructura HTML completa del universo GAIA Universe para integrar en tu sitio web.
+## Abrir la biblioteca
 
-## Contenido
+Abre [Gaiaa.html](Gaiaa.html) directamente o usa la ruta `/gaia/Gaiaa.html` en el servidor. [INTEGRACION.html](INTEGRACION.html) incluye enlaces a las secciones y un ejemplo de marco. El acceso `/gaia/` redirige a la biblioteca.
 
-- `index.html` - Página principal (Terminal GaiOs + Biblioteca de los Antiguos)
-- `assets/` - Archivos CSS y JavaScript compilados
-- `data.json` - Datos del lore (personajes, facciones, ubicaciones, eventos, conceptos, glitches, historias)
-- `README.md` - Este archivo
+## Mantener la versión actual
 
-## Cómo integrar en tu sitio web
+- El contenido, los estilos y los controles de la biblioteca están en `Gaiaa.html`. Los datos de los personajes y la cronología se editan allí.
+- La música de fondo usa `gaia.mp3`. El reproductor muestra `historia.webp` y reproduce `GAIA__Historia_Completa.mp4`.
+- Los subtítulos se editan en `historia.es.vtt`. La transcripción de `lectura.js` toma los textos de esa misma pista. Los seis botones de capítulo usan segundos en `data-start` dentro de `Gaiaa.html`.
+- Después de modificar los subtítulos, ejecuta `python .github/prepare_site.py --refresh` desde la raíz del repositorio. Esto actualiza el archivo generado `historia.local.js` para la lectura desde disco, además del catálogo del sitio y el mapa de páginas.
+- Comprueba en el reproductor el inicio, el salto al primer y al último capítulo, los subtítulos y la pausa de la música de fondo. Para comprobar los enlaces desde otra web, sirve la carpeta del sitio por HTTP.
 
-### Opción 1: Integración directa (Recomendado)
+## Archivos históricos
 
-1. **Copia la carpeta `gaia-export` a tu servidor web**
-   ```bash
-   cp -r gaia-export/* /ruta/de/tu/sitio/web/gaia/
-   ```
+- La exportación en `assets/` y `__manus__/` corresponde a otra aplicación. La biblioteca actual funciona sin ese servidor y sin `data.json`. El código de la antigua portada de la exportación sigue en el historial de Git.
+- `GAIA_Check_Social.mp4` y `subs.srt` pertenecen a otra grabación. No sustituyen la narración de 7 min 51 s.
 
-2. **Accede a través de tu dominio**
-   ```
-   https://tudominio.com/gaia/
-   ```
+## Decisión editorial pendiente
 
-### Opción 2: Integración como iframe
-
-Si quieres embeber GAIA en una página existente:
-
-```html
-<iframe 
-  src="https://tudominio.com/gaia/" 
-  style="width: 100%; height: 100vh; border: none;">
-</iframe>
-```
-
-### Opción 3: Integración modular
-
-Para integrar solo componentes específicos:
-
-- **Terminal GaiOs**: Accede a `/` en la carpeta gaia
-- **Biblioteca de los Antiguos**: Accede a `/biblioteca` en la carpeta gaia
-
-## Requisitos
-
-- Servidor web con soporte para archivos estáticos (HTML, CSS, JS, JSON)
-- No requiere backend ni base de datos (todo está compilado)
-- Compatible con todos los navegadores modernos
-
-## Características
-
-✓ Terminal GaiOs con navegación interactiva
-✓ Biblioteca de los Antiguos con 7 secciones
-✓ Glitches narrativos públicos
-✓ Sistema de búsqueda
-✓ Tema cyberpunk/sci-fi
-✓ Responsive design
-✓ Sin dependencias externas
-
-## Datos incluidos
-
-El archivo `data.json` contiene:
-- 6 Personajes (Doctor, Meiyil, Gregorio, etc.)
-- 5 Facciones (Confederación Draco, Tempest Nacht, etc.)
-- 6 Ubicaciones/Planetas
-- 12 Eventos cronológicos
-- 5 Conceptos fundamentales (G.A.I.A., Chaitz, etc.)
-- 5 Glitches narrativos
-- 3 Historias destacadas
-- 2 Archivistas (Chie, Gregorio, Meiyi)
-
-## Personalización
-
-Para modificar datos, edita directamente el archivo `data.json` y recarga la página.
-
-## Soporte
-
-Para reportar errores o sugerencias, contacta al Doctor.
-
----
-
-**Versión**: 1.0
-**Fecha**: Febrero 2026
-**Universo**: GAIA
+El relato escrito y la narración siguen líneas temporales distintas. La biblioteca sitúa el nacimiento de Eustaquio en 1960 y el tsunami en 1990. El video menciona 1995 y 2025, respectivamente. Los subtítulos siguen la narración del video. Conserva ambas versiones mientras el autor decide si forman parte de la misma continuidad.

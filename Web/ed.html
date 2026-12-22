@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ed ~ 31 - PARRAS CAVE</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="../site/fonts/inter-638b53.css" rel="stylesheet">
+    <script src="../site/vendor/three-128.min.js"></script>
+    <script src="../site/background.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root {
@@ -357,14 +356,27 @@
             .map-container { height: 120px; }
             .hacienda-image { max-width: 100%; }
         }
+        body:not(.animated-pages) .sections-container {
+            overflow-y: auto; scroll-snap-type: y proximity;
+        }
+        body:not(.animated-pages) section {
+            position: relative; top: auto; height: auto; min-height: 100%;
+            opacity: 1; scroll-snap-align: start;
+        }
+        .animated-pages section { overflow-y: auto; justify-content: safe center; }
+        a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 <body>
 
     <canvas id="canvas"></canvas>
     <div class="transition-wing"></div>
 
-    <div class="sections-container">
+    <div class="sections-container" role="region" aria-label="Historia" tabindex="0">
         <!-- HERO -->
         <section class="active" data-section="0">
             <div class="content">
@@ -376,7 +388,7 @@
                     <img src="Hotel.jpg" alt="Hotel" class="hacienda-image" style="margin-bottom: 10px; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                 </a>
                 <br>
-                <a href="https://maps.app.goo.gl/Ca78eFTbX2gwf5nM6" target="_blank" style="display: inline-block; margin: 5px auto; color: var(--accent-red); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                <a href="https://maps.app.goo.gl/Ca78eFTbX2gwf5nM6" target="_blank" aria-label="Abrir ubicación del hotel en Google Maps" style="display: inline-block; margin: 5px auto; color: var(--accent-red); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 8px rgba(212, 17, 89, 0.6));">
                         <defs>
                             <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -519,145 +531,147 @@
     </div>
 
     <script>
-        // THREE.JS - CAVE PARTICLES (BLACK + WHITE)
-        const canvas = document.querySelector('#canvas');
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-        renderer.setClearColor(0x1a0f2e, 1);
-
-        // Murciélagos volando (Swarm de partículas)
-        const batCount = 5000;
-        const geometry = new THREE.BufferGeometry();
-        const positions = new Float32Array(batCount * 3);
-        const colors = new Float32Array(batCount * 3);
-        const sizes = new Float32Array(batCount);
-        const velocities = new Float32Array(batCount * 3);
-
-        for (let i = 0; i < batCount; i++) {
-            const i3 = i * 3;
-            positions[i3] = (Math.random() - 0.5) * 80;
-            positions[i3 + 1] = (Math.random() - 0.5) * 80;
-            positions[i3 + 2] = (Math.random() - 0.5) * 50;
-
-            const baseVelocity = 0.15;
-            velocities[i3] = baseVelocity + (Math.random() - 0.5) * 0.08;
-            velocities[i3 + 1] = baseVelocity * 0.5 + (Math.random() - 0.5) * 0.06;
-            velocities[i3 + 2] = (Math.random() - 0.5) * 0.05;
-
-            const isBright = Math.random() < 0.35;
-            if (isBright) {
-                colors[i3] = 0.6;
-                colors[i3 + 1] = 0.5;
-                colors[i3 + 2] = 0.7;
-            } else {
-                const darkness = Math.random() * 0.25;
-                colors[i3] = darkness;
-                colors[i3 + 1] = darkness * 0.9;
-                colors[i3 + 2] = darkness * 1.3;
-            }
-
-            sizes[i] = Math.random() * 0.9 + 0.35;
-        }
-
-        geometry.userData.velocities = velocities;
-
-        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-        geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-
-        const material = new THREE.PointsMaterial({
-            size: 0.12,
-            vertexColors: true,
-            transparent: true,
-            opacity: 0.7,
-            sizeAttenuation: true,
-            fog: false
-        });
-
-        const particles = new THREE.Points(geometry, material);
-        scene.add(particles);
-
-        const ambientLight = new THREE.AmbientLight(0x2a1a4a, 1.0);
-        scene.add(ambientLight);
-
-        const moonLight = new THREE.PointLight(0x8b6f47, 0.6, 200);
-        moonLight.position.set(30, 40, 10);
-        scene.add(moonLight);
-
-        const sunsetLight = new THREE.PointLight(0x8b1a3e, 0.5, 150);
-        sunsetLight.position.set(-25, -30, 15);
-        scene.add(sunsetLight);
-
-        camera.position.z = 10;
-
-        let mouseX = 0, mouseY = 0;
-        document.addEventListener('mousemove', (e) => {
-            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-        });
-
         let scrollProgress = 0;
-        let flowTime = 0;
+        const canvas = document.querySelector('#canvas');
+        const renderer = window.createBackdrop?.({ canvas, antialias: true, alpha: false });
+        if (renderer) {
+            // THREE.JS - CAVE PARTICLES (BLACK + WHITE)
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
-        function animate() {
-            requestAnimationFrame(animate);
-            flowTime += 0.01;
-            
-            const positionAttribute = geometry.getAttribute('position');
-            const positions = positionAttribute.array;
-            const velocities = geometry.userData.velocities;
-            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            renderer.setClearColor(0x1a0f2e, 1);
+
+            // Murciélagos volando (Swarm de partículas)
+            const batCount = 5000;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(batCount * 3);
+            const colors = new Float32Array(batCount * 3);
+            const sizes = new Float32Array(batCount);
+            const velocities = new Float32Array(batCount * 3);
+
             for (let i = 0; i < batCount; i++) {
                 const i3 = i * 3;
-                
-                const flowX = Math.sin(flowTime * 0.3) * 0.05;
-                const flowY = Math.cos(flowTime * 0.2) * 0.03;
-                
-                if (scrollProgress > 0.5) {
-                    // Smooth, continuous flow in one direction (like a stream of bats exiting a cave)
-                    const speedBoost = scrollProgress * 0.15;
-                    positions[i3] += velocities[i3] + flowX + speedBoost;
-                    positions[i3 + 1] += velocities[i3 + 1] + flowY + (speedBoost * 1.5);
-                    positions[i3 + 2] += velocities[i3 + 2];
-                } else {
-                    positions[i3] += velocities[i3] + flowX;
-                    positions[i3 + 1] += velocities[i3 + 1] + flowY;
-                    positions[i3 + 2] += velocities[i3 + 2];
-                }
-                
-                // Wrap around to create an endless stream effect
-                if (positions[i3] > 50) positions[i3] = -50;
-                else if (positions[i3] < -50) positions[i3] = 50;
-                
-                if (positions[i3 + 1] > 50) positions[i3 + 1] = -50;
-                else if (positions[i3 + 1] < -50) positions[i3 + 1] = 50;
-                
-                if (positions[i3 + 2] > 40) positions[i3 + 2] = -40;
-                else if (positions[i3 + 2] < -40) positions[i3 + 2] = 40;
-            }
-            
-            positionAttribute.needsUpdate = true;
-            
-            particles.rotation.y += 0.0005 + scrollProgress * 0.02;
-            particles.position.z = scrollProgress * 5;
-            
-            camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.04;
-            camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.04;
-            camera.lookAt(scene.position);
-            
-            renderer.render(scene, camera);
-        }
-        animate();
+                positions[i3] = (Math.random() - 0.5) * 80;
+                positions[i3 + 1] = (Math.random() - 0.5) * 80;
+                positions[i3 + 2] = (Math.random() - 0.5) * 50;
 
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+                const baseVelocity = 0.15;
+                velocities[i3] = baseVelocity + (Math.random() - 0.5) * 0.08;
+                velocities[i3 + 1] = baseVelocity * 0.5 + (Math.random() - 0.5) * 0.06;
+                velocities[i3 + 2] = (Math.random() - 0.5) * 0.05;
+
+                const isBright = Math.random() < 0.35;
+                if (isBright) {
+                    colors[i3] = 0.6;
+                    colors[i3 + 1] = 0.5;
+                    colors[i3 + 2] = 0.7;
+                } else {
+                    const darkness = Math.random() * 0.25;
+                    colors[i3] = darkness;
+                    colors[i3 + 1] = darkness * 0.9;
+                    colors[i3 + 2] = darkness * 1.3;
+                }
+
+                sizes[i] = Math.random() * 0.9 + 0.35;
+            }
+
+            geometry.userData.velocities = velocities;
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const material = new THREE.PointsMaterial({
+                size: 0.12,
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.7,
+                sizeAttenuation: true,
+                fog: false
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            const ambientLight = new THREE.AmbientLight(0x2a1a4a, 1.0);
+            scene.add(ambientLight);
+
+            const moonLight = new THREE.PointLight(0x8b6f47, 0.6, 200);
+            moonLight.position.set(30, 40, 10);
+            scene.add(moonLight);
+
+            const sunsetLight = new THREE.PointLight(0x8b1a3e, 0.5, 150);
+            sunsetLight.position.set(-25, -30, 15);
+            scene.add(sunsetLight);
+
+            camera.position.z = 10;
+
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+                mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+
+            let flowTime = 0;
+
+            function animate() {
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
+                flowTime += 0.01;
+
+                const positionAttribute = geometry.getAttribute('position');
+                const positions = positionAttribute.array;
+                const velocities = geometry.userData.velocities;
+
+                for (let i = 0; i < batCount; i++) {
+                    const i3 = i * 3;
+
+                    const flowX = Math.sin(flowTime * 0.3) * 0.05;
+                    const flowY = Math.cos(flowTime * 0.2) * 0.03;
+
+                    if (scrollProgress > 0.5) {
+                        // Smooth, continuous flow in one direction (like a stream of bats exiting a cave)
+                        const speedBoost = scrollProgress * 0.15;
+                        positions[i3] += velocities[i3] + flowX + speedBoost;
+                        positions[i3 + 1] += velocities[i3 + 1] + flowY + (speedBoost * 1.5);
+                        positions[i3 + 2] += velocities[i3 + 2];
+                    } else {
+                        positions[i3] += velocities[i3] + flowX;
+                        positions[i3 + 1] += velocities[i3 + 1] + flowY;
+                        positions[i3 + 2] += velocities[i3 + 2];
+                    }
+
+                    // Wrap around to create an endless stream effect
+                    if (positions[i3] > 50) positions[i3] = -50;
+                    else if (positions[i3] < -50) positions[i3] = 50;
+
+                    if (positions[i3 + 1] > 50) positions[i3 + 1] = -50;
+                    else if (positions[i3 + 1] < -50) positions[i3 + 1] = 50;
+
+                    if (positions[i3 + 2] > 40) positions[i3 + 2] = -40;
+                    else if (positions[i3 + 2] < -40) positions[i3 + 2] = 40;
+                }
+
+                positionAttribute.needsUpdate = true;
+
+                particles.rotation.y += 0.0005 + scrollProgress * 0.02;
+                particles.position.z = scrollProgress * 5;
+
+                camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.04;
+                camera.position.y += (-mouseY * 0.5 - camera.position.y) * 0.04;
+                camera.lookAt(scene.position);
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
 
         // FULL PAGE SNAP SCROLL CON BAT-WING MEJORADO
         const sections = document.querySelectorAll('section');
@@ -665,7 +679,42 @@
         let currentSection = 0;
         let isScrolling = false;
 
-        function transitionToSection(nextSection, direction) {
+        const pages = document.querySelector('.sections-container');
+        const nativeScroll = matchMedia('(prefers-reduced-motion: reduce), (max-height: 700px)');
+        let transition;
+
+        function updateScrolling() {
+            const animatePages = Boolean(window.gsap && !nativeScroll.matches);
+            if (animatePages === document.body.classList.contains('animated-pages')) return;
+            transition?.kill();
+            isScrolling = false;
+            if (animatePages) {
+                const midpoint = pages.scrollTop + pages.clientHeight / 2;
+                currentSection = Array.from(sections).findLastIndex(section => section.offsetTop <= midpoint);
+                currentSection = Math.max(0, currentSection);
+            }
+            document.body.classList.toggle('animated-pages', animatePages);
+            pages.tabIndex = animatePages ? -1 : 0;
+            gsap.set(sections, {clearProps: 'top,opacity,transform'});
+            gsap.set('.transition-wing', {clearProps: 'top,opacity,transform'});
+            sections.forEach((section, i) => {
+                section.classList.toggle('active', i === currentSection);
+                section.inert = animatePages && i !== currentSection;
+                if (animatePages) section.tabIndex = -1;
+                else section.removeAttribute('tabindex');
+            });
+            pages.scrollTop = animatePages ? 0 : sections[currentSection].offsetTop;
+            scrollProgress = currentSection / (totalSections - 1);
+        }
+        updateScrolling();
+        nativeScroll.addEventListener('change', updateScrolling);
+
+        function transitionToSection(nextSection, direction, focus = false) {
+            if (!document.body.classList.contains('animated-pages')) return;
+            const current = sections[currentSection];
+            const available = current.scrollHeight - current.clientHeight;
+            if (direction === 'down' && current.scrollTop < available - 2) return;
+            if (direction === 'up' && current.scrollTop > 1) return;
             if (isScrolling || nextSection === currentSection) return;
             isScrolling = true;
 
@@ -681,17 +730,20 @@
                 opacity: 0 
             });
 
-            const tl = gsap.timeline({
+            transition = gsap.timeline({
                 onComplete: () => {
                     currentSectionEl.classList.remove('active');
                     nextSectionEl.classList.add('active');
+                    currentSectionEl.inert = true;
+                    nextSectionEl.inert = false;
+                    if (focus) nextSectionEl.focus({preventScroll: true});
                     currentSection = nextSection;
                     isScrolling = false;
                     scrollProgress = (currentSection / (totalSections - 1));
                 }
             });
 
-            tl.to(wing, { opacity: 1, duration: 0.1, ease: 'power2.in' }, 0)
+            transition.to(wing, { opacity: 1, duration: 0.1, ease: 'power2.in' }, 0)
               .to(wing, { 
                   top: direction === 'down' ? '120%' : '-120%', 
                   rotation: direction === 'down' ? 15 : -15,
@@ -720,6 +772,14 @@
               }, 0.4)
               .to(wing, { opacity: 0, duration: 0.2 }, 0.5);
         }
+
+        document.addEventListener('keydown', event => {
+            if (!document.body.classList.contains('animated-pages') || event.altKey || event.ctrlKey || event.metaKey) return;
+            const down = ['ArrowDown', 'PageDown'].includes(event.key);
+            if (!down && !['ArrowUp', 'PageUp'].includes(event.key)) return;
+            const target = currentSection + (down ? 1 : -1);
+            if (sections[target]) transitionToSection(target, down ? 'down' : 'up', true);
+        });
 
         let lastWheelTime = 0;
         document.addEventListener('wheel', (e) => {

@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ed's Hub | En Construcción</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En construcción | Ed Studios</title>
+    <link href="site/fonts/orbitron-rajdhani-d56ab9.css" rel="stylesheet">
+    <link rel="stylesheet" href="site/vendor/icons.css">
     <style>
         :root {
             --color-bg: #000000;
@@ -24,7 +24,7 @@
 
         body {
             margin: 0;
-            overflow: hidden;
+            overflow-x: hidden;
             font-family: 'Rajdhani', sans-serif;
             background-color: var(--color-bg);
             color: var(--color-text);
@@ -43,7 +43,8 @@
             position: relative;
             z-index: 10;
             width: 100%;
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -77,12 +78,12 @@
         /* --- TÍTULO REACTIVO --- */
         h1#dynamic-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 5rem;
+            font-size: clamp(2rem, 5.2vw, 5rem);
             font-weight: 900;
             letter-spacing: 8px;
             margin-bottom: 15px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.1);
+            color: #859cb1;
             position: relative;
             display: inline-block;
             user-select: none;
@@ -97,7 +98,7 @@
             height: 100%;
             color: var(--color-accent);
             pointer-events: none;
-            clip-path: circle(0% at 0% 0%);
+            clip-path: circle(120px at var(--x, -200px) var(--y, -200px));
             transition: clip-path 0.1s linear;
             text-shadow: 0 0 20px var(--color-accent), 0 0 40px var(--color-accent);
         }
@@ -132,10 +133,14 @@
         }
 
         @media (max-width: 600px) {
-            h1#dynamic-title { font-size: 2.5rem; letter-spacing: 4px; }
+            h1#dynamic-title { font-size: clamp(1.1rem, 8.5vw, 2.5rem); letter-spacing: .065em; }
             .tool-icon { font-size: 3.5rem; }
         }
+        @media(prefers-reduced-motion: reduce) {
+            .tool-icon, h1#dynamic-title::after { animation: none; }
+        }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 
 <body>
@@ -149,29 +154,32 @@
         
         <p class="subtitle">Módulo en proceso de optimización</p>
 
-        <a href="https://www.edstudiosanimation.com" class="back-home">
+        <a href="index.html" class="back-home">
             <i class="fas fa-home"></i> VOLVER AL HUB
         </a>
     </div>
 
+    <script defer src="site/vendor/three-160.min.js"></script>
+    <script defer src="site/background.js"></script>
     <script type="module">
-        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-        let camera, scene, renderer, stars;
+        let camera, scene, stars;
+        const renderer = window.createBackdrop?.();
         let mouseX = 0, mouseY = 0;
         let windowHalfX = window.innerWidth / 2;
         let windowHalfY = window.innerHeight / 2;
 
-        init();
-        animate();
+        if (renderer) {
+            init();
+            animate();
+        }
 
         function init() {
             scene = new THREE.Scene();
             scene.fog = new THREE.FogExp2(0x000000, 0.0002);
             camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 5000);
             camera.position.z = 1000;
-            renderer = new THREE.WebGLRenderer({ antialias: false });
-            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.domElement.id = 'three-canvas';
             document.body.prepend(renderer.domElement);
@@ -219,12 +227,12 @@
                 mouseY = e.clientY - windowHalfY;
                 
                 const title = document.getElementById('dynamic-title');
-                if (title) {
+                if (title && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     const rect = title.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
-                    title.style.webkitClipPath = `circle(120px at ${x}px ${y}px)`;
-                    title.style.clipPath = `circle(120px at ${x}px ${y}px)`;
+                    title.style.setProperty("--x", x + "px");
+                    title.style.setProperty("--y", y + "px");
                 }
             });
 
@@ -238,7 +246,7 @@
         }
 
         function animate() {
-            requestAnimationFrame(animate);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
             const time = Date.now() * 0.00005;
             stars.rotation.y = time * 0.5;
             stars.rotation.x = time * 0.2;

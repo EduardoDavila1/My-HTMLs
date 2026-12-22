@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IX ADVENOM — Videos Musicales</title>
-  <meta name="description" content="Lista oficial de videos musicales de IX ADVENOM — Banda de metal industrial de Torreón, México." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <title>IX Advenom · Videos musicales</title>
+    <meta name="description" content="Descubre los videos de IX Advenom, banda de metal industrial de Torreón, México. Reproduce los últimos lanzamientos y visita el canal oficial.">
+    <link rel="canonical" href="https://edstudiosanimation.com/My%20Music/IxAdvenom.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="IX Advenom · Videos musicales">
+    <meta property="og:description" content="Descubre los videos de IX Advenom, banda de metal industrial de Torreón, México. Reproduce los últimos lanzamientos y visita el canal oficial.">
+    <meta property="og:url" content="https://edstudiosanimation.com/My%20Music/IxAdvenom.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/ix.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="IX Advenom · Videos musicales">
+    <meta name="twitter:card" content="summary_large_image">
+  <link href="../site/fonts/cinzel-cinzeldecorative-rajdhani-dce82f.css" rel="stylesheet" />
 
   <style>
     /* ─── RESET & BASE ─────────────────────────────────────── */
@@ -521,7 +531,7 @@
       z-index: 10;
       font-family: 'Cinzel', serif;
       font-size: 0.8rem;
-      color: rgba(196,181,253,0.4);
+      color: #bfb2eb;
       letter-spacing: 0.2em;
     }
 
@@ -646,12 +656,20 @@
       .logo-ring-2 { width: 250px; height: 250px; }
       .logo-ring-3 { width: 270px; height: 270px; }
     }
+    .modal-overlay { max-width: none; max-height: none; width: 100%; height: 100%; border: 0; }
+    .modal-overlay:not([open]) { display: none; }
+    .modal-overlay::backdrop { background: #0009; }
+    .video-card-link:focus-visible, .modal-close:focus-visible { outline: 3px solid #ffc688; outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .loading-screen { display: none; }
+    }
   </style>
 </head>
 <body>
 
   <!-- LOADING SCREEN -->
-  <div class="loading-screen" id="loadingScreen">
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
     <img src="IX.png" alt="Cargando" class="loading-logo" />
     <div class="loading-text">CARGANDO</div>
   </div>
@@ -663,12 +681,12 @@
   <div class="bg-overlay"></div>
 
   <!-- MODAL DE VIDEO FLOTANTE -->
-  <div class="modal-overlay" id="videoModal">
+  <dialog class="modal-overlay" id="videoModal" aria-label="Reproductor de IX Advenom">
     <div class="modal-content">
       <button class="modal-close" id="modalClose" aria-label="Cerrar reproductor">×</button>
       <div class="modal-video-wrapper" id="modalVideoWrapper"></div>
     </div>
-  </div>
+  </dialog>
 
   <!-- MAIN CONTENT -->
   <div class="content-wrapper">
@@ -692,7 +710,7 @@
     </div>
 
     <!-- VIDEO LIST -->
-    <h2 class="section-title">Videos Musicales</h2>
+    <h1 class="section-title">Videos Musicales</h1>
 
     <div class="video-grid" id="videoGrid"></div>
 
@@ -729,27 +747,28 @@
       title: 'IX ADVENOM',
       subtitle: 'Video Oficial',
       pubDate: '',
-      thumb: 'https://img.youtube.com/vi/LMFEwmnEpaA/maxresdefault.jpg'
+      thumb: 'https://img.youtube.com/vi/LMFEwmnEpaA/hqdefault.jpg'
     },
     {
       id: 'k6dxjxYUDzc',
       title: 'Balas de Plata',
       subtitle: 'IX ADVENOM · Video Oficial',
       pubDate: '',
-      thumb: 'https://img.youtube.com/vi/k6dxjxYUDzc/maxresdefault.jpg'
+      thumb: 'https://img.youtube.com/vi/k6dxjxYUDzc/hqdefault.jpg'
     },
     {
       id: 'v1u3zhyDweE',
       title: 'Balas de Plata (Live Session)',
       subtitle: 'IX ADVENOM · Mindz Recordz',
       pubDate: '',
-      thumb: 'https://img.youtube.com/vi/v1u3zhyDweE/maxresdefault.jpg'
+      thumb: 'https://img.youtube.com/vi/v1u3zhyDweE/hqdefault.jpg'
     }
   ];
 
   // ═══════════════════════════════════════════════════════
   //  OBTENER VIDEOS DEL CANAL (RSS AUTO)
   // ═══════════════════════════════════════════════════════
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const grid    = document.getElementById('videoGrid');
   const sTitle  = document.querySelector('.section-title');
 
@@ -787,8 +806,7 @@
         <div class="card-lightning-corner corner-bl"></div>
         <div class="card-lightning-corner corner-br"></div>
         <div class="video-thumb-wrapper">
-          <img src="${v.thumb}" alt="${v.title}" loading="lazy"
-               onerror="this.src='https://img.youtube.com/vi/${v.id}/hqdefault.jpg'" />
+          <img alt="" loading="lazy" decoding="async">
           <div class="play-overlay">
             <div class="play-btn">
               <div class="play-fire">
@@ -803,7 +821,11 @@
         </div>
       `;
 
+      const thumb = card.querySelector('img');
+      thumb.addEventListener('error', () => { thumb.src = 'IX.png'; }, { once: true });
+      thumb.src = v.thumb;
       card.addEventListener('click', (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         openModal(v.id);
       });
@@ -830,7 +852,7 @@
     showSkeleton();
 
     try {
-      const res  = await fetch(RSS_API);
+      const res = await fetch(RSS_API, { signal: AbortSignal.timeout(7000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
@@ -843,11 +865,12 @@
           title:   item.title || 'Sin título',
           subtitle: data.feed?.title || 'IX ADVENOM',
           pubDate:  item.pubDate || '',
-          thumb:    id ? `https://img.youtube.com/vi/${id}/maxresdefault.jpg`
+          thumb:    id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg`
                        : (item.thumbnail || item.enclosure?.link || '')
         };
       }).filter(v => v.id); // descartar si no se pudo extraer el ID
 
+      if (!videos.length) throw new Error('Sin enlaces de vídeo válidos');
       buildCards(videos, 'rss');
 
     } catch(err) {
@@ -889,20 +912,22 @@
         allowfullscreen>
       </iframe>
     `;
+    modal.showModal();
     modal.classList.add('active');
     document.body.style.overflow = 'hidden'; // Evitar scroll del fondo
   }
 
-  function closeModal() {
+  modal.addEventListener('close', () => {
+    if (modal.open) return;
     modal.classList.remove('active');
     modalVideoWrapper.innerHTML = ''; // Vaciar el reproductor para detener el video
     document.body.style.overflow = ''; // Restaurar scroll del fondo
-  }
+  });
 
-  modalClose.addEventListener('click', closeModal);
+  modalClose.addEventListener('click', () => modal.close());
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
-      closeModal();
+      modal.close();
     }
   });
 
@@ -1018,10 +1043,10 @@
       }
 
       ctx.globalAlpha = 1;
-      requestAnimationFrame(drawBg);
+      if (!reducedMotion.matches) requestAnimationFrame(drawBg);
     }
 
-    requestAnimationFrame(drawBg);
+    if (!reducedMotion.matches) requestAnimationFrame(drawBg);
   })();
 
   // ═══════════════════════════════════════════════════════
@@ -1150,10 +1175,10 @@
         ctx.restore();
       });
 
-      requestAnimationFrame(drawParticles);
+      if (!reducedMotion.matches) requestAnimationFrame(drawParticles);
     }
 
-    requestAnimationFrame(drawParticles);
+    if (!reducedMotion.matches) requestAnimationFrame(drawParticles);
   })();
 
   // ═══════════════════════════════════════════════════════
@@ -1258,16 +1283,16 @@
         ctx.restore();
       }
 
-      requestAnimationFrame(drawLightning);
+      if (!reducedMotion.matches) requestAnimationFrame(drawLightning);
     }
 
-    requestAnimationFrame(drawLightning);
+    if (!reducedMotion.matches) requestAnimationFrame(drawLightning);
   })();
 
   // ═══════════════════════════════════════════════════════
   //  LOADING SCREEN HIDE
   // ═══════════════════════════════════════════════════════
-  window.addEventListener('load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       document.getElementById('loadingScreen').classList.add('hidden');
     }, 1200);

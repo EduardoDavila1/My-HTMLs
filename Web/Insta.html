@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instagram Unfollowers Analyzer</title>
+    <title>Specter · Compara seguidores de Instagram | Ed Studios</title>
+    <meta name="description" content="Compara tus archivos JSON de seguidores y seguidos de Instagram dentro del navegador. Identifica qué cuentas no te siguen de vuelta.">
+    <link rel="canonical" href="https://edstudiosanimation.com/Web/Insta.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="Specter · Compara seguidores de Instagram | Ed Studios">
+    <meta property="og:description" content="Compara tus archivos JSON de seguidores y seguidos de Instagram dentro del navegador. Identifica qué cuentas no te siguen de vuelta.">
+    <meta property="og:url" content="https://edstudiosanimation.com/Web/Insta.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/insta.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Specter · Compara seguidores de Instagram | Ed Studios">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
             --bg-color: #0b0c10;
@@ -239,6 +252,13 @@
             background: var(--text-main);
             color: var(--bg-color);
         }
+        :focus-visible, input[type="file"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+        .unfollower-list li { gap: 10px; }
+        .unfollower-list li span { overflow-wrap: anywhere; }
+        @media (prefers-reduced-motion: reduce) {
+            #parallax-target { transform: none !important; }
+            * { transition: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -253,11 +273,11 @@
     <main>
         <div class="parallax-wrapper" id="parallax-target">
             <div class="card">
-                <p>Carga los archivos JSON exportados desde Instagram. El procesamiento es 100% local y seguro.</p>
+                <p>Elige los JSON de tu exportación de Instagram. La comparación ocurre en este navegador. Los archivos no se envían a un servidor.</p>
                 
                 <div class="file-input-group">
-                    <label for="followers">1. Tus Seguidores (followers_1.json)</label>
-                    <input type="file" id="followers" accept=".json">
+                    <label for="followers">1. Seguidores (selecciona todos los followers_*.json)</label>
+                    <input type="file" id="followers" accept=".json" multiple>
                 </div>
 
                 <div class="file-input-group">
@@ -267,7 +287,7 @@
 
                 <button id="analyze-btn">Analizar Usuarios</button>
                 
-                <div id="error-msg"></div>
+                <div id="error-msg" role="alert"></div>
 
                 <div class="stats-container" id="stats-container">
                     <div class="stat-box">Seguidores detectados: <span id="stat-followers">0</span></div>
@@ -275,7 +295,7 @@
                 </div>
 
                 <div id="results">
-                    <h2 id="result-title">Resultados</h2>
+                    <h2 id="result-title" role="status" tabindex="-1">Resultados</h2>
                     <ul class="unfollower-list" id="unfollower-list"></ul>
                 </div>
             </div>
@@ -320,7 +340,7 @@
 
         function initParticles() {
             particlesArray = [];
-            let numberOfParticles = (canvas.height * canvas.width) / 7000;
+            const numberOfParticles = Math.min(145, (canvas.height * canvas.width) / 7000);
             for (let i = 0; i < numberOfParticles; i++) {
                 let size = (Math.random() * 1.5) + 0.5;
                 let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
@@ -351,7 +371,7 @@
         }
 
         function animateParticles() {
-            requestAnimationFrame(animateParticles);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animateParticles);
             ctx.clearRect(0, 0, innerWidth, innerHeight);
             particlesArray.forEach(p => p.update());
             connectParticles();
@@ -379,34 +399,23 @@
         const errorMsg = document.getElementById('error-msg');
         const statsContainer = document.getElementById('stats-container');
         
-        function extractUsers(obj, usersSet) {
-            if (!obj) return;
-
-            if (obj.string_list_data && Array.isArray(obj.string_list_data)) {
-                obj.string_list_data.forEach(item => {
-                    // Formato Followers (Lee el 'value')
-                    if (item.value && typeof item.value === 'string') {
-                        usersSet.add(item.value);
-                    } 
-                    // Formato Following (El 'value' no existe, lee el 'title')
-                    else if (obj.title && typeof obj.title === 'string' && obj.title !== "") {
-                        usersSet.add(obj.title);
-                    } 
-                    // Sistema de respaldo: Recorta el usuario del link
-                    else if (item.href && typeof item.href === 'string') {
-                        const match = item.href.match(/instagram\.com\/(?:_u\/)?([^/]+)/);
-                        if (match && match[1]) {
-                            usersSet.add(match[1]);
-                        }
+        function extractUsers(data, kind, users) {
+            const entries = Array.isArray(data) ? data : data?.['relationships_' + kind];
+            if (!Array.isArray(entries)) {
+                throw new Error('Revisa que cada archivo corresponda a su lista de Instagram.');
+            }
+            for (const entry of entries) {
+                const items = entry?.string_list_data;
+                if (!Array.isArray(items) || !items.length) {
+                    throw new Error('El archivo no tiene el formato de una lista de Instagram.');
+                }
+                for (const item of items) {
+                    const profile = String(item?.href || '').match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:_u\/)?([^/?#]+)/i);
+                    const user = String(item?.value || entry.title || profile?.[1] || '').trim().replace(/^@/, '').toLowerCase();
+                    if (!/^[a-z0-9._]{1,30}$/.test(user)) {
+                        throw new Error('No se pudo leer uno de los nombres de usuario. Comprueba la exportación.');
                     }
-                });
-            } else if (Array.isArray(obj)) {
-                obj.forEach(item => extractUsers(item, usersSet));
-            } else if (typeof obj === 'object') {
-                for (const key in obj) {
-                    if (Object.hasOwnProperty.call(obj, key)) {
-                        extractUsers(obj[key], usersSet);
-                    }
+                    users.add(user);
                 }
             }
         }
@@ -428,35 +437,29 @@
             resultsDiv.style.display = 'none';
             statsContainer.style.display = 'none';
             
-            const followersFile = document.getElementById('followers').files[0];
+            const followersFiles = Array.from(document.getElementById('followers').files);
             const followingFile = document.getElementById('following').files[0];
 
-            if (!followersFile || !followingFile) {
+            if (!followersFiles.length || !followingFile) {
                 errorMsg.textContent = 'Faltan archivos. Selecciona ambos JSON para continuar.';
                 errorMsg.style.display = 'block';
                 return;
             }
 
-            analyzeBtn.textContent = 'Analizando Matriz...';
+            analyzeBtn.textContent = 'Comparando listas…';
             analyzeBtn.disabled = true;
 
             try {
-                const followersData = await readFileAsync(followersFile);
-                const followingData = await readFileAsync(followingFile);
-
                 const followersSet = new Set();
                 const followingSet = new Set();
-
-                extractUsers(followersData, followersSet);
-                extractUsers(followingData, followingSet);
+                for (const file of followersFiles) {
+                    extractUsers(await readFileAsync(file), 'followers', followersSet);
+                }
+                extractUsers(await readFileAsync(followingFile), 'following', followingSet);
 
                 document.getElementById('stat-followers').textContent = followersSet.size;
                 document.getElementById('stat-following').textContent = followingSet.size;
                 statsContainer.style.display = 'flex';
-
-                if (followersSet.size === 0 && followingSet.size === 0) {
-                    throw new Error("Lectura en cero. Asegúrate de descargar la información en formato JSON desde Instagram.");
-                }
 
                 // Cruzar listas 
                 const unfollowers = [];
@@ -470,24 +473,32 @@
                 unfollowerList.innerHTML = '';
                 
                 if (unfollowers.length === 0) {
-                    resultTitle.textContent = 'El algoritmo confirma: Todos te siguen de vuelta.';
+                    resultTitle.textContent = followingSet.size ? 'Todas las cuentas que sigues te siguen de vuelta.' : 'La lista de cuentas que sigues está vacía.';
                 } else {
-                    resultTitle.textContent = `${unfollowers.length} cuentas no te siguen de vuelta:`;
+                    resultTitle.textContent = unfollowers.length === 1
+                        ? 'Una cuenta no te sigue de vuelta'
+                        : `${unfollowers.length} cuentas no te siguen de vuelta`;
                     unfollowers.forEach(user => {
                         const li = document.createElement('li');
-                        li.innerHTML = `
-                            <span>@${user}</span>
-                            <a href="https://instagram.com/${user}" target="_blank">Perfil</a>
-                        `;
+                        const name = document.createElement('span');
+                        name.textContent = '@' + user;
+                        const profile = document.createElement('a');
+                        profile.href = 'https://instagram.com/' + encodeURIComponent(user) + '/';
+                        profile.textContent = 'Perfil';
+                        profile.setAttribute('aria-label', 'Perfil de @' + user);
+                        profile.target = '_blank';
+                        profile.rel = 'noopener noreferrer';
+                        li.append(name, profile);
                         unfollowerList.appendChild(li);
                     });
                 }
                 
                 resultsDiv.style.display = 'block';
+                resultTitle.focus();
 
             } catch (error) {
-                console.error("Error Core:", error);
-                errorMsg.textContent = error.message || "Error al leer los archivos. Revisa la consola.";
+
+                errorMsg.textContent = error.message || "Error al leer los archivos. Comprueba el formato JSON.";
                 errorMsg.style.display = 'block';
             } finally {
                 analyzeBtn.textContent = 'Analizar Usuarios';

@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Comprar IX-Trezzor · Black Pearl Plugins</title>
 <link rel="stylesheet" href="compra.css">
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 <body>
 <header>
@@ -17,11 +18,17 @@
         <p class="label">Suite IX Advenom</p>
         <h1><img src="title.svg" alt="IX-Trezzor"></h1>
         <p class="subtitle">Compresor VST3 para Windows x64 y Mac</p>
+        <p class="compatibility">Tu programa de audio debe admitir plugins VST3.</p>
         <img class="rack" src="Rack.png" width="1180" height="360" alt="Panel de IX-Trezzor">
         <div class="offer">Oferta de lanzamiento <b>−50%</b></div>
         <div class="total">
             <span>Total a pagar</span>
             <div class="prices"><s aria-label="Precio anterior, 400 pesos mexicanos">$400 MXN</s> <strong>$200 MXN</strong></div>
+        </div>
+        <div class="delivery">
+            <h2>Entrega por correo</h2>
+            <p>Tras confirmar el pago, te enviamos IX-Trezzor y tu licencia por correo. Normalmente llegan en los primeros <strong>30 minutos</strong> y, como máximo, en <strong>24 horas</strong>.</p>
+            <p>Si no recibes el mensaje, revisa el correo no deseado y <a href="#support">contacta con soporte</a>.</p>
         </div>
     </div>
     <div class="steps">
@@ -60,15 +67,15 @@
         </section>
         <section>
             <h2><span>2</span> Envía tu comprobante</h2>
-            <p>Elige WhatsApp o correo y adjunta el comprobante antes de enviar el mensaje.</p>
+            <p>Elige WhatsApp o correo. En la aplicación que se abra, adjunta el comprobante e indica el correo donde quieres recibir el plugin.</p>
             <form>
+                <label for="email">Correo de entrega <span>(opcional aquí)</span></label>
+                <input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" aria-describedby="hint">
+                <p id="hint">Si lo escribes aquí, lo incluiremos en el mensaje. Revisa los datos y envíalo desde tu aplicación.</p>
                 <div class="actions">
                     <button type="submit" value="wa">WhatsApp ↗</button>
                     <button type="submit" value="mail">edstudioscontact@gmail.com</button>
                 </div>
-                <label for="email">Correo para recibir IX-Trezzor <span>(opcional)</span></label>
-                <input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" aria-describedby="hint">
-                <p id="hint">Si lo escribes aquí, lo incluiremos en tu mensaje para enviarte el plugin y la licencia cuando confirmemos el pago.</p>
             </form>
         </section>
     </div>
@@ -113,7 +120,7 @@ function openWhatsApp(message) {
     window.open(url.href, '_blank', 'noopener,noreferrer');
 }
 
-document.querySelector('#support').addEventListener('click', () => openWhatsApp('Quiero el IX-Trezzor'));
+document.querySelector('#support').addEventListener('click', () => openWhatsApp('Hola, tengo una consulta sobre IX-Trezzor.'));
 document.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
     const email = document.querySelector('#email').value.trim();

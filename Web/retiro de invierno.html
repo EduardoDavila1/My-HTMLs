@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retiro en la Cabaña</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../site/utilities.css">
+    <link href="../site/fonts/cinzel-lora-e51522.css" rel="stylesheet">
     <style>
         /* --- ESTILOS GENERALES Y FONDO DE MADERA --- */
         body {
@@ -108,12 +108,20 @@
             background-color: #5c4033; /* Café oscuro */
             border-color: #3e2b22;
         }
+        .checkbox-rustic { min-width: 36px; min-height: 36px; justify-content: center; }
+        .checkbox-rustic input:focus-visible + div { outline: 3px solid #663710; outline-offset: 3px; }
+        .checkbox-rustic input:checked + div svg { display: block; }
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .parchment-card { transform: none !important; }
+        }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 <body class="bg-opacity-90">
 
     <!-- Contenedor de nieve (generado por JS) -->
-    <div id="snow-container"></div>
+    <div id="snow-container" aria-hidden="true"></div>
 
     <div class="max-w-3xl mx-auto px-4 py-12 relative z-20">
         
@@ -137,7 +145,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-[#d4c5a9] pb-2">
                         <span class="text-red-800 font-bold uppercase tracking-widest text-xs">Noche 1 • Soltar Cargas</span>
                         <label class="cursor-pointer checkbox-rustic flex items-center">
-                            <input type="checkbox" class="hidden">
+                            <input type="checkbox" class="sr-only" aria-label="Marcar como completada la actividad Ceremonia de la quema">
                             <div class="w-6 h-6 border-2 border-[#8B4513] bg-[#fff8e7] rounded flex items-center justify-center transition-colors">
                                 <svg class="w-4 h-4 text-[#f3e9d2] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
@@ -168,7 +176,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-[#d4c5a9] pb-2">
                         <span class="text-green-800 font-bold uppercase tracking-widest text-xs">Diario • Conexión</span>
                         <label class="cursor-pointer checkbox-rustic flex items-center">
-                            <input type="checkbox" class="hidden">
+                            <input type="checkbox" class="sr-only" aria-label="Marcar como completada la actividad Baño de bosque">
                             <div class="w-6 h-6 border-2 border-[#8B4513] bg-[#fff8e7] rounded flex items-center justify-center transition-colors">
                                 <svg class="w-4 h-4 text-[#f3e9d2] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
@@ -199,7 +207,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-[#d4c5a9] pb-2">
                         <span class="text-yellow-800 font-bold uppercase tracking-widest text-xs">Cena • Positivismo</span>
                         <label class="cursor-pointer checkbox-rustic flex items-center">
-                            <input type="checkbox" class="hidden">
+                            <input type="checkbox" class="sr-only" aria-label="Marcar como completada la actividad Las tres gratitudes">
                             <div class="w-6 h-6 border-2 border-[#8B4513] bg-[#fff8e7] rounded flex items-center justify-center transition-colors">
                                 <svg class="w-4 h-4 text-[#f3e9d2] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
@@ -225,7 +233,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-[#d4c5a9] pb-2">
                         <span class="text-gray-800 font-bold uppercase tracking-widest text-xs">Todo el viaje • Claridad</span>
                         <label class="cursor-pointer checkbox-rustic flex items-center">
-                            <input type="checkbox" class="hidden">
+                            <input type="checkbox" class="sr-only" aria-label="Marcar como completada la actividad Caja de desconexión">
                             <div class="w-6 h-6 border-2 border-[#8B4513] bg-[#fff8e7] rounded flex items-center justify-center transition-colors">
                                 <svg class="w-4 h-4 text-[#f3e9d2] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
@@ -251,7 +259,7 @@
                     <div class="flex items-center justify-between mb-4 border-b border-[#d4c5a9] pb-2">
                         <span class="text-blue-900 font-bold uppercase tracking-widest text-xs">Día Final • Visión</span>
                         <label class="cursor-pointer checkbox-rustic flex items-center">
-                            <input type="checkbox" class="hidden">
+                            <input type="checkbox" class="sr-only" aria-label="Marcar como completada la actividad Carta de proyectos y sueños">
                             <div class="w-6 h-6 border-2 border-[#8B4513] bg-[#fff8e7] rounded flex items-center justify-center transition-colors">
                                 <svg class="w-4 h-4 text-[#f3e9d2] hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
@@ -326,7 +334,7 @@
         }
 
         // Crear copos continuamente
-        setInterval(createSnowflake, 300);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(createSnowflake, 300);
 
         // --- INTERACTIVIDAD CHECKBOX ---
         document.querySelectorAll('.checkbox-rustic input').forEach(checkbox => {
@@ -334,7 +342,7 @@
                 const card = this.closest('.parchment-card');
                 if(this.checked) {
                     // Efecto visual de "Completado"
-                    card.style.opacity = '0.7';
+                    card.style.opacity = '1';
                     card.style.transform = 'scale(0.98)';
                     // Quitar sombra para que parezca pegado al fondo
                     card.style.boxShadow = 'none';

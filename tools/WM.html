@@ -3,10 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WM Studio | Navegación</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Fredoka:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../site/fonts/fredoka-rajdhani-1c0b2d.css" rel="stylesheet">
+    <link rel="stylesheet" href="../site/vendor/icons.css">
     <style>
         :root {
             --color-bg: #000000;
@@ -95,6 +95,8 @@
         }
 
         .category-card {
+            font: inherit;
+            appearance: none;
             width: 140px;
             height: 140px;
             background: var(--glass-bg);
@@ -126,6 +128,11 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             text-align: center;
+        }
+
+        .category-card:focus-visible, .back-btn:focus-visible, .project-btn:focus-visible {
+            outline: 2px solid #83e5ff;
+            outline-offset: 4px;
         }
 
         .category-card:hover {
@@ -284,72 +291,94 @@
             .logo-img { height: 80px; }
             .category-card { width: 120px; height: 120px; }
         }
+        #ui-container { height: 100dvh; overflow: auto; justify-content: safe center; }
+        #main-header, #icon-menu { flex: none; }
+        #main-header h1 { line-height: 0; }
+        .entering-category #ui-container { overflow: hidden; justify-content: center; }
+        .whatsapp-btn { background: #107749; }
+        .whatsapp-btn:hover { background: #0b633e; }
+        @media (max-width: 680px), (max-height: 560px) {
+            #main-header { margin-bottom: 24px; }
+            #icon-menu { gap: 12px; width: 100%; }
+            .category-card { width: min(128px, calc(50% - 8px)); height: clamp(82px, 17svh, 116px); }
+            #project-view { padding: 74px 12px 12px; }
+            .content-box { padding: 20px; max-height: 100%; }
+            h2#selected-category-title { font-size: 1.35rem; letter-spacing: 1px; margin-bottom: 16px; }
+            .back-btn { top: 12px; left: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #main-header, #icon-menu, #project-view, .category-card, .project-btn { transition: none; }
+        }
     </style>
+    <meta name="robots" content="noindex, nofollow, nosnippet">
 </head>
 
 <body>
 
     <div id="ui-container">
         <header id="main-header">
-            <img src="logo.png" alt="WM Studio" class="logo-img">
-            <p class="subtitle">Que onda toca, un slogan?</p>
+            <h1><img src="logo.png" alt="WM Studio" class="logo-img"></h1>
+            <p class="subtitle">Branding, diseño digital y producción audiovisual</p>
         </header>
 
         <div id="icon-menu">
-            <div class="category-card" onclick="enterCategory('Contact', 'fa-user')">
-                <i class="fas fa-user"></i>
+            <button type="button" class="category-card" data-category="Contact" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-user"></i>
                 <span>Contact</span>
-            </div>
-            <div class="category-card" onclick="enterCategory('Branding', 'fa-pen-nib')">
-                <i class="fas fa-pen-nib"></i>
+            </button>
+            <button type="button" class="category-card" data-category="Branding" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-pen-nib"></i>
                 <span>Branding</span>
-            </div>
-            <div class="category-card" onclick="enterCategory('UI/UX', 'fa-code')">
-                <i class="fas fa-code"></i>
+            </button>
+            <button type="button" class="category-card" data-category="UI/UX" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-code"></i>
                 <span>UI/UX</span>
-            </div>
-            <div class="category-card" onclick="enterCategory('Content', 'fa-newspaper')">
-                <i class="fas fa-newspaper"></i>
+            </button>
+            <button type="button" class="category-card" data-category="Content" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-newspaper"></i>
                 <span>Content</span>
-            </div>
-            <div class="category-card" onclick="enterCategory('Audiovisual', 'fa-film')">
-                <i class="fas fa-film"></i>
+            </button>
+            <button type="button" class="category-card" data-category="Audiovisual" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-film"></i>
                 <span>Audiovisual</span>
-            </div>
-            <div class="category-card" onclick="enterCategory('Games', 'fa-gamepad')">
-                <i class="fas fa-gamepad"></i>
+            </button>
+            <button type="button" class="category-card" data-category="Games" aria-controls="project-view">
+                <i aria-hidden="true" class="fas fa-gamepad"></i>
                 <span>Games</span>
-            </div>
+            </button>
         </div>
 
-        <div id="project-view">
-            <button class="back-btn" onclick="exitCategory()">
+        <div id="project-view" role="region" aria-labelledby="selected-category-title" inert>
+            <button class="back-btn" type="button">
                 <i class="fas fa-arrow-left"></i> VOLVER
             </button>
             <div class="content-box">
                 <h2 id="selected-category-title">// CATEGORÍA</h2>
-                <div class="grid-links" id="project-grid"></div>
+                <div class="grid-links" id="project-grid" aria-live="polite"></div>
             </div>
         </div>
     </div>
 
+    <script defer src="../site/vendor/three-160.min.js"></script>
+    <script defer src="../site/background.js"></script>
     <script type="module">
-        import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-        let camera, scene, renderer, stars;
+        let camera, scene, stars;
+        const renderer = window.createBackdrop?.();
         let mouseX = 0, mouseY = 0;
         let windowHalfX = window.innerWidth / 2;
         let windowHalfY = window.innerHeight / 2;
 
-        init();
-        animate();
+        if (renderer) {
+            init();
+            animate();
+        }
 
         function init() {
             scene = new THREE.Scene();
             scene.fog = new THREE.FogExp2(0x000000, 0.0002);
             camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 5000);
             camera.position.z = 1000;
-            renderer = new THREE.WebGLRenderer({ antialias: false });
             renderer.setPixelRatio(window.devicePixelRatio);
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.domElement.id = 'three-canvas';
@@ -408,7 +437,7 @@
         }
 
         function animate() {
-            requestAnimationFrame(animate);
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animate);
             const time = Date.now() * 0.00005;
             stars.rotation.y = time * 0.5;
             stars.rotation.x = time * 0.2;
@@ -419,74 +448,12 @@
         }
     </script>
 
-    <script>
-        const repoData = {
-            user: 'EduardoDavila1',
-            repo: 'My-HTMLs',
-            ignoreFiles: ['index.html', '404.html', 'CNAME', 'README.md', 'push.txt']
-        };
-
-        let allFiles = [];
-
-        async function fetchRepoContents() {
-            try {
-                const response = await fetch(`https://api.github.com/repos/${repoData.user}/${repoData.repo}/contents/`);
-                allFiles = await response.json();
-            } catch (error) {
-                console.error('Error fetching repo:', error);
-            }
-        }
-
-        async function enterCategory(categoryName, iconClass) {
-            const title = document.getElementById('selected-category-title');
-            const grid = document.getElementById('project-grid');
-            title.innerHTML = `<i class="fas ${iconClass}"></i> ${categoryName}`;
-            
-            // === ESPECIAL PARA CONTACT: BOTÓN DE WHATSAPP ===
-            if (categoryName === 'Contact') {
-                grid.innerHTML = `
-                    <a href="https://wa.link/c44qm5" target="_blank" class="whatsapp-btn">
-                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
-                    </a>
-                `;
-                document.body.classList.add('entering-category');
-                return;
-            }
-            // === FIN ESPECIAL CONTACT ===
-            
-            grid.innerHTML = '<p>Escaneando módulos...</p>';
-            document.body.classList.add('entering-category');
-            const folder = allFiles.find(f => f.type === 'dir' && f.name === categoryName);
-            if (folder) {
-                try {
-                    const response = await fetch(folder.url);
-                    const contents = await response.json();
-                    const htmlFiles = contents.filter(file => 
-                        file.name.toLowerCase().endsWith('.html') && 
-                        !repoData.ignoreFiles.includes(file.name.toLowerCase())
-                    );
-                    grid.innerHTML = '';
-                    if (htmlFiles.length === 0) {
-                        grid.innerHTML = '<p class="empty-group">No se encontraron archivos.</p>';
-                    } else {
-                        htmlFiles.forEach(file => {
-                            const btn = document.createElement('a');
-                            btn.href = `${categoryName}/${file.name}`;
-                            btn.className = 'project-btn';
-                            btn.textContent = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ");
-                            grid.appendChild(btn);
-                        });
-                    }
-                } catch (e) { grid.innerHTML = '<p>Error.</p>'; }
-            } else { grid.innerHTML = '<p class="empty-group">No encontrada.</p>'; }
-        }
-
-        function exitCategory() {
-            document.body.classList.remove('entering-category');
-        }
-
-        document.addEventListener('DOMContentLoaded', fetchRepoContents);
-    </script>
+    <template id="contact-link">
+            <a href="https://wa.link/c44qm5" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" tabindex="0">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Contactar por WhatsApp
+        </a>
+    </template>
+    <script src="../site/catalog.js"></script>
+    <script src="../site/hub.js"></script>
 </body>
-
 </html>

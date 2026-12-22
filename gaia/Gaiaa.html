@@ -4,9 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAIA UNIVERSE - Biblioteca de G.A.I.A.</title>
-    <meta name="description"
-        content="Una narrativa de ciencia ficción que explora el conflicto entre humanidad y tecnología">
+    <title>G.A.I.A. Universe · Historia, personajes y música</title>
+    <meta name="description" content="Entra a la biblioteca de G.A.I.A. Explora la historia, los personajes, las ubicaciones, la cronología y la música de este universo de ciencia ficción.">
+    <link rel="canonical" href="https://edstudiosanimation.com/gaia/Gaiaa.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Ed Studios">
+    <meta property="og:title" content="G.A.I.A. Universe · Historia, personajes y música">
+    <meta property="og:description" content="Entra a la biblioteca de G.A.I.A. Explora la historia, los personajes, las ubicaciones, la cronología y la música de este universo de ciencia ficción.">
+    <meta property="og:url" content="https://edstudiosanimation.com/gaia/Gaiaa.html">
+    <meta property="og:image" content="https://edstudiosanimation.com/site/share/gaia.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="G.A.I.A. Universe · Historia, personajes y música">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         /* ============================================
            GAIA UNIVERSE - NEON FUTURISTIC THEME
@@ -274,6 +285,32 @@
         /* ============================================
            AUDIO CONTROL
            ============================================ */
+
+        .reading {
+            max-width: 900px;
+            margin: 1.25rem auto 0;
+            color: #c4c5dd;
+            font: 1rem/1.6 system-ui, sans-serif;
+        }
+        .reading summary, .reading button, .reading a {
+            cursor: pointer;
+            color: var(--neon-blue);
+        }
+        .reading summary { padding: .65rem 0; font-weight: 600; }
+        .reading button {
+            display: block;
+            text-align: left;
+            background: none;
+            padding: .6rem 0;
+            border: 0;
+            font: inherit;
+        }
+        .reading time { font-variant-numeric: tabular-nums; margin-right: .65em; }
+        .reading button:hover, .reading summary:hover { text-decoration: underline; }
+        .reading p { margin: .4rem 0 1rem; }
+        .reading section { border-top: 1px solid #264356; padding: .5rem 0; min-height: 0; }
+        .reading :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+        #video-historia video { scroll-margin-block: 6rem; }
 
         .audio-control {
             position: fixed;
@@ -766,7 +803,7 @@
 
         .characters-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 1.5rem;
         }
 
@@ -850,7 +887,7 @@
 
         .locations-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 1.5rem;
         }
 
@@ -1030,7 +1067,7 @@
 
         .albums-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 1.5rem;
         }
 
@@ -1164,7 +1201,7 @@
 
         .about-values {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
             gap: 1rem;
             margin-bottom: 1.5rem;
         }
@@ -1295,7 +1332,7 @@
         }
 
         .footer-copyright {
-            color: rgba(136, 136, 160, 0.5);
+            color: #aaaabd;
             font-size: 0.75rem;
             font-family: monospace;
         }
@@ -1315,6 +1352,22 @@
             transform: translateY(0);
         }
 
+        section[id] { scroll-margin-top: 86px; }
+        @media (max-width: 430px) {
+            .hero { padding-inline: 1rem; }
+            .hero-content, .card { min-width: 0; }
+            .hero-terminal, .section-title, .card { overflow-wrap: anywhere; }
+            .btn-primary, .btn-secondary { padding-inline: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .fade-in { opacity: 1; transform: none; }
+        }
+        @media (max-width: 768px) {
+            .audio-control { right: 4.5rem; top: 1rem; bottom: auto; }
+            .audio-btn { width: 44px; height: 44px; }
+            .audio-status-msg { position: fixed; top: 4.9rem; right: 1rem; }
+        }
     </style>
 </head>
 
@@ -1335,7 +1388,7 @@
                 <span class="nav-logo-text glow-blue">G.A.I.A.</span>
             </a>
 
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <button class="mobile-menu-btn" aria-label="Menú de secciones" aria-controls="navLinks" aria-expanded="false" onclick="toggleMobileMenu()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
                 </svg>
@@ -1556,11 +1609,24 @@
                 <p class="section-subtitle">El relato completo del universo G.A.I.A. en video.</p>
             </div>
             <div style="max-width: 900px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);">
-                <video controls preload="metadata" style="width: 100%; height: auto; display: block; background: #000;">
+                <video aria-label="GAIA, historia completa" controls playsinline preload="none" poster="historia.webp" style="width: 100%; height: auto; display: block; background: #000;">
                     <source src="GAIA__Historia_Completa.mp4" type="video/mp4">
+                    <track id="storyCaptions" label="Español" kind="captions" srclang="es" src="historia.es.vtt">
                     Tu navegador no soporta la reproducción de video.
                 </video>
             </div>
+            <details id="storyReading" class="reading">
+                <summary>Capítulos y transcripción en español</summary>
+                <p>Elige un capítulo para reproducirlo. Puedes activar los subtítulos en el reproductor o
+                    <a href="historia.es.vtt" download>descargarlos en formato VTT</a>.</p>
+                <p role="status" id="storyStatus"></p>
+                <section><button type="button" data-start="0"><time datetime="PT0S">0:00</time>El origen de GAIA y el Chaitz</button></section>
+                <section><button type="button" data-start="100.53"><time datetime="PT1M40S">1:40</time>El eco de la soledad</button></section>
+                <section><button type="button" data-start="190.35"><time datetime="PT3M10S">3:10</time>El espejismo de la felicidad</button></section>
+                <section><button type="button" data-start="282.45"><time datetime="PT4M42S">4:42</time>El reinado de la lógica</button></section>
+                <section><button type="button" data-start="371.22"><time datetime="PT6M11S">6:11</time>Más allá del horizonte</button></section>
+                <section><button type="button" data-start="434.89"><time datetime="PT7M14S">7:14</time>La pregunta final</button></section>
+            </details>
         </div>
     </section>
 
@@ -2024,14 +2090,13 @@
 
             <div class="music-notice fade-in">
                 <div class="music-notice-card">
-                    <p class="music-notice-text">"Gaia.mp3" ahora activa. La frecuencia de G.A.I.A. ha sido sintonizada.
-                    </p>
+                    <p class="music-notice-text">El botón de sonido activa o pausa el tema de G.A.I.A. La música se detiene cuando comienza el video.</p>
                     <div class="music-notice-status">
                         <svg viewBox="0 0 24 24" style="fill: var(--neon-green);">
                             <path
                                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                         </svg>
-                        SISTEMA DE AUDIO OPERATIVO
+                        <span id="musicState">MÚSICA EN PAUSA</span>
                     </div>
                 </div>
             </div>
@@ -2126,8 +2191,8 @@
 
     <!-- Audio Control -->
     <div class="audio-control">
-        <div id="audioStatus" class="audio-status-msg">SISTEMA SINCRONIZADO</div>
-        <button id="audioBtn" class="audio-btn" onclick="toggleAudio()" aria-label="Controlar Música">
+        <div id="audioStatus" class="audio-status-msg" role="status"></div>
+        <button id="audioBtn" class="audio-btn" onclick="toggleAudio()" aria-label="Música de fondo" aria-pressed="false">
             <svg id="audioIcon" viewBox="0 0 24 24">
                 <!-- Icono de silencio por defecto -->
                 <path
@@ -2136,7 +2201,7 @@
         </button>
     </div>
 
-    <audio id="bgMusic" loop>
+    <audio id="bgMusic" loop preload="none">
         <source src="gaia.mp3" type="audio/mpeg">
         Tu navegador no soporta el elemento de audio.
     </audio>
@@ -2146,11 +2211,10 @@
         // ============================================
         // AUDIO CONTROL
         // ============================================
-        // 1. Configuración del volumen
-        const audioEl = document.getElementById('bgMusic');
-        audioEl.volume = 0.4; // 0.0 es silencio, 1.0 es máximo (50% = 0.5)
-        let audioEnabled = false;
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const story = document.querySelector('#video-historia video');
         const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.4;
         const audioBtn = document.getElementById('audioBtn');
         const audioIcon = document.getElementById('audioIcon');
         const audioStatus = document.getElementById('audioStatus');
@@ -2167,34 +2231,27 @@
         }
 
         function toggleAudio() {
-            if (audioEnabled) {
-                bgMusic.pause();
-                audioIcon.innerHTML = muteIcon;
-                audioEnabled = false;
-                showStatus('FRECUENCIA PAUSADA');
+            if (bgMusic.paused) {
+                story.pause();
+                bgMusic.play().catch(() => showStatus('NO SE PUDO INICIAR EL AUDIO'));
             } else {
-                bgMusic.play().then(() => {
-                    audioIcon.innerHTML = soundIcon;
-                    audioEnabled = true;
-                    showStatus('FRECUENCIA ACTIVA');
-                }).catch(err => {
-                    console.log('Audio autoplay blocked', err);
-                    showStatus('INTERACCIÓN REQUERIDA');
-                });
+                bgMusic.pause();
             }
         }
 
-        // Auto-play con interacción del usuario
-        document.addEventListener('click', function initAudio() {
-            if (!audioEnabled) {
-                bgMusic.play().then(() => {
-                    audioIcon.innerHTML = soundIcon;
-                    audioEnabled = true;
-                    showStatus('G.A.I.A. ONLINE');
-                }).catch(() => { });
-            }
-            document.removeEventListener('click', initAudio);
-        }, { once: true });
+        story.addEventListener('play', () => bgMusic.pause());
+        bgMusic.addEventListener('playing', () => {
+            document.getElementById('musicState').textContent = 'MÚSICA ACTIVA';
+            audioIcon.innerHTML = soundIcon;
+            audioBtn.setAttribute('aria-pressed', 'true');
+            showStatus('FRECUENCIA ACTIVA');
+        });
+        bgMusic.addEventListener('pause', () => {
+            document.getElementById('musicState').textContent = 'MÚSICA EN PAUSA';
+            audioIcon.innerHTML = muteIcon;
+            audioBtn.setAttribute('aria-pressed', 'false');
+            showStatus('FRECUENCIA PAUSADA');
+        });
 
         // ============================================
         // PARTICLES BACKGROUND
@@ -2232,7 +2289,8 @@
         // ============================================
         function toggleMobileMenu() {
             const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('show');
+            const expanded = navLinks.classList.toggle('show');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', String(expanded));
         }
 
         // Scroll handler for navbar
@@ -2356,6 +2414,11 @@
                 'Mi creador está perdido, pero yo permanezco.'
             ];
 
+            if (reduceMotion.matches) {
+                [line1, line2, line3].forEach((el, index) => el.textContent = lines[index]);
+                status.textContent = 'CONECTADO';
+                return;
+            }
             // Boot sequence: flicker status first
             status.textContent = 'INICIANDO SISTEMA...';
             status.style.color = '#8888a0';
@@ -2417,12 +2480,6 @@
         function initGyroscope() {
             if (!window.DeviceOrientationEvent && !window.DeviceMotionEvent) return;
 
-            // Debug indicator
-            const debugEl = document.createElement('div');
-            debugEl.style.cssText = 'position:fixed;bottom:10px;left:10px;z-index:9999;background:rgba(0,0,0,0.7);color:#0f0;padding:4px 8px;font-size:10px;font-family:monospace;border-radius:4px;pointer-events:none;';
-            debugEl.textContent = 'GYRO: esperando...';
-            document.body.appendChild(debugEl);
-
             let started = false;
 
             function updateGlow(x, y) {
@@ -2438,49 +2495,26 @@
                 const gamma = (e.gamma !== null && e.gamma !== undefined) ? e.gamma : 0;
                 const x = Math.max(0, Math.min(100, 50 + gamma));
                 const y = Math.max(0, Math.min(100, 50 + beta / 2));
-                debugEl.textContent = `GYRO: x=${x.toFixed(0)} y=${y.toFixed(0)} beta=${beta.toFixed(1)} gamma=${gamma.toFixed(1)}`;
                 updateGlow(x, y);
             }
 
             function startGyro() {
                 if (started) return;
                 started = true;
-                debugEl.textContent = 'GYRO: iniciado';
                 window.addEventListener('deviceorientation', handleOrientation, { passive: true });
                 // Also try deviceorientationabsolute as fallback
                 window.addEventListener('deviceorientationabsolute', handleOrientation, { passive: true });
             }
 
-            const requestPermission = () => {
-                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-                    DeviceOrientationEvent.requestPermission()
-                        .then(response => {
-                            debugEl.textContent = 'GYRO: permiso ' + response;
-                            if (response === 'granted') startGyro();
-                        })
-                        .catch(err => {
-                            debugEl.textContent = 'GYRO: error permiso ' + err;
-                        });
-                } else {
-                    startGyro();
-                }
-            };
-
-            // Request permission on first touch (iOS requires user gesture)
-            document.addEventListener('touchstart', requestPermission, { once: true });
-            // Also try on DOMContentLoaded for Android (no permission needed)
-            setTimeout(() => {
-                if (!started) {
-                    requestPermission();
-                }
-            }, 1000);
+            // Un efecto decorativo no debe pedir permiso al tocar el menú.
+            if (typeof window.DeviceOrientationEvent?.requestPermission !== 'function') startGyro();
         }
 
         document.addEventListener('DOMContentLoaded', function () {
-            createParticles();
+            if (!reduceMotion.matches) createParticles();
             handleScroll();
             handleFadeIn();
-            initGyroscope();
+            if (!reduceMotion.matches) initGyroscope();
             // Start button handler
             const startBtn = document.getElementById('heroStartBtn');
             if (startBtn) {
@@ -2490,7 +2524,7 @@
                     if (ctx && ctx.state === 'suspended') ctx.resume();
                     // Hide button
                     startBtn.style.display = 'none';
-                    // Start animation
+                    if (!reduceMotion.matches && bgMusic.paused && story.paused) toggleAudio();
                     typeHeroTerminal();
                 });
             }
@@ -2501,13 +2535,21 @@
             handleFadeIn();
         });
 
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('navLinks').classList.contains('show')) {
+                toggleMobileMenu();
+                document.querySelector('.mobile-menu-btn').focus();
+            }
+        });
+
         // Close mobile menu on link click
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', function () {
-                document.getElementById('navLinks').classList.remove('show');
+                if (document.getElementById('navLinks').classList.contains('show')) toggleMobileMenu();
             });
         });
     </script>
+    <script src="lectura.js"></script>
 </body>
 
 </html>
