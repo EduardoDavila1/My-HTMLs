@@ -1,0 +1,36 @@
+# Ed Studios
+
+> Explora el portafolio de animación y producción audiovisual de Ed Studios, la música de IX Advenom y los plugins de Black Pearl.
+
+## Estudio y contacto
+
+- [Ed’s Hub | Ed Studios · Animación, videoclips y audio](https://edstudiosanimation.com/) — Explora el portafolio de animación y producción audiovisual de Ed Studios, la música de IX Advenom y los plugins de Black Pearl.
+- [Ed Studios | Videoclips, animación y sesiones en vivo](https://edstudiosanimation.com/estudio/) — Conoce el trabajo de Ed Studios en videoclips, animación y sesiones en vivo. Compara proyectos y prepara una cotización para tu canción o empresa.
+
+## Plugins y pruebas de mezcla
+
+- [Black Pearl Plugins | Compresor de audio VST3 IX-Trezzor](https://edstudiosanimation.com/black-pearl/) — Conoce Black Pearl Plugins, la colaboración entre Ed Studios y MindZ RecordZ. Prueba IX-Trezzor, compresor VST3 para pistas mono y estéreo.
+- [IX-Trezzor | Compresor VST3 para Windows y Mac · $200 MXN](https://edstudiosanimation.com/tools/IX-Trezzor.html) — Escucha la diferencia entre la señal original y la procesada con IX-Trezzor. Compresor VST3 mono y estéreo para Windows x64 y Mac. Oferta de $200 MXN.
+- [Compresión de batería con IX-Trezzor | Prueba A/B y mediciones](https://edstudiosanimation.com/guias/compresion-de-bateria/) — Compara la batería original con IX-Trezzor en una demo de 26.48 s. Revisa los picos, la sonoridad y las dos formas de onda con la misma escala.
+
+## Video, animación y sesiones en vivo
+
+- [Videoclips animados y motion graphics para empresas | Ed Studios](https://edstudiosanimation.com/Motion%20Graphics/en%20construccion.html) — Compara un videoclip animado, un video de software y un lyric video. Revisa qué información enviar para cotizar una animación con Ed Studios.
+- [Perla Negra | Live sessions para bandas y producción musical](https://edstudiosanimation.com/tools/PerlaNegra.html) — Grabación de sesiones en vivo para bandas y solistas con MindZ RecordZ y Ed Studios. Ve la sesión «Balas» y consulta qué enviar para cotizar.
+- [ACTIVO SMMS | Video de software con motion graphics e IA](https://edstudiosanimation.com/IA/Activo.html) — Video de ACTIVO SMMS para presentar software de mantenimiento en 48 segundos. Ed Studios combinó motion graphics y secuencias generadas con IA.
+- [Aquila Inferna · Warpath | Lyric video, montaje y color](https://edstudiosanimation.com/Music%20Videos/Aquila.html) — Warpath es el lyric video de Aquila Inferna. Compara el montaje y el color de la versión horizontal con el recorte vertical para redes.
+- [Cuita, de Arquemis | Videoclip musical · Ed Studios](https://edstudiosanimation.com/Music%20Videos/Arquemis.html) — Ve Cuita, de Arquemis, y compara su formato de videoclip con otros proyectos musicales de Ed Studios. Consulta la producción de tu próximo video.
+- [Young Wonder, de Space Facts Wax | Videoclip animado](https://edstudiosanimation.com/Music%20Videos/YoungWonder.html) — Young Wonder es un videoclip animado de Space Facts Wax. Descubre cómo una historia sobre la infancia y el espacio acompaña la canción.
+- [Sireno · The Gods Within Ourselves | Visualizer musical](https://edstudiosanimation.com/Music%20Videos/the_gods_within_ourselves.html) — Explora el visualizer de The Gods Within Ourselves, de Sireno, y compáralo con un videoclip animado del portafolio de Ed Studios.
+
+## Música y narrativa
+
+- [IX Advenom | Banda de metal industrial de Torreón, México](https://edstudiosanimation.com/My%20Music/IxAdvenom.html) — Mira los videos de IX Advenom, banda de metal industrial de Torreón, México. Escucha Balas de Plata en su versión oficial y en vivo.
+- [G.A.I.A. Universe | Ciencia ficción, personajes y música](https://edstudiosanimation.com/gaia/Gaiaa.html) — Explora G.A.I.A. Universe con personajes, cronología y música. Mira la historia en video o lee su transcripción en español por capítulos.
+
+## Herramientas y guías
+
+- [Comparar seguidores y seguidos de Instagram con JSON | Specter](https://edstudiosanimation.com/Web/Insta.html) — Compara tus listas de seguidores y seguidos de Instagram con archivos JSON. El análisis ocurre en tu navegador, sin subir tus listas.
+- [Comprobar transparencia de PNG y video | Alpha Check](https://edstudiosanimation.com/tools/Alpha%20Check.html) — Comprueba el canal alfa de imágenes y fotogramas de video con seis fondos. Ve el porcentaje de píxeles transparentes sin subir el archivo.
+- [Convertir WebM a WebP animado con transparencia | FFmpeg](https://edstudiosanimation.com/tools/ffmpg.html) — Tres comandos de FFmpeg para pasar de WebM a WebP animado. Conserva la transparencia de VP9 y ajusta la calidad antes de exportar.
+- [Lottie o WebP animado para apps móviles | Guía de Ed Studios](https://edstudiosanimation.com/tools/formato.html) — Cuándo usar Lottie o WebP animado en Android e iOS. Compara gráficos vectoriales y animaciones de píxeles, con un ejemplo de Glide para Android.

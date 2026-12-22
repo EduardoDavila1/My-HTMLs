@@ -31,7 +31,36 @@ Después de añadir, retirar o renombrar páginas o de modificar los subtítulos
 python .github/prepare_site.py --refresh
 ```
 
-Esto regenera `site/catalog.js`, `sitemap.xml` y `gaia/historia.local.js` para el uso local. Revisa también los archivos sin seguimiento. Se incluyen en la vista previa si Git no los ignora, pero GitHub solo recibe archivos guardados en la revisión enviada.
+Esto regenera `site/catalog.js`, los enlaces del catálogo de inicio, `sitemap.xml`, `llms.txt`, la transcripción de GAIA y `gaia/historia.local.js`. Ejecuta el comando también si cambias títulos o descripciones. Revisa los archivos sin seguimiento. Se incluyen en la vista previa si Git no los ignora, pero GitHub solo recibe archivos guardados en la revisión enviada.
+
+Las páginas públicas requieren un enlace HTML desde el catálogo o desde otra página, una imagen propia para compartir y una ficha JSON-LD que coincida con el contenido visible. Añade un identificador único en `data-page` al cargar `site/medicion.js`. Si la página procesa archivos personales exclúyela de medición y regístrala en `FILES_WITHOUT_METRICS` de `.github/verify_discovery.py`. Evita enlaces al pago desde fuera de la ficha del producto. No incluyas invitaciones o páginas de pago en los índices.
+
+Si sustituyes las grabaciones, ejecuta `python .github/demo_wave.py` para generar las gráficas. Revisa la duración y los picos, mide otra vez la sonoridad integrada de cada archivo con `ffmpeg -i ARCHIVO.wav -af ebur128 -f null -` y actualiza la ficha y la guía antes de regenerar los índices.
+
+## Conectar Google Analytics 4
+
+1. Abre [Analytics](https://analytics.google.com/) con la cuenta del estudio. Revisa en Administrar → Flujos de datos si ya existe un flujo web para `https://edstudiosanimation.com/`. Usa el identificador de medición que empieza por G-. Evita crear un duplicado. En un flujo nuevo dedicado a esta web, desactiva la [medición mejorada](https://support.google.com/analytics/answer/9216061?hl=es) para evitar parámetros automáticos de enlaces salientes, formularios, búsquedas y videos. Si el flujo se comparte, revisa antes a qué otros sitios afectaría el cambio.
+2. En la raíz del repositorio, consulta el estado local o escribe el identificador público. Sustituye el ejemplo entre comillas. Nunca guardes aquí claves de API, credenciales, códigos de acceso ni secretos del protocolo de medición.
+
+```powershell
+python .github/configure_seo.py
+python .github/configure_seo.py --ga4 "G-REEMPLAZAR_CON_EL_ID"
+```
+
+3. En Administrar → Definiciones personalizadas, crea cinco [dimensiones de evento](https://support.google.com/analytics/answer/14240153?hl=es). Usa como parámetros `ed_pagina`, `ed_canal`, `ed_fuente`, `ed_campana` y `ed_interes`. Las etiquetas visibles pueden ser Página, Canal, Fuente, Campaña e Interés de Ed Studios.
+4. El módulo solo carga Google en el dominio HTTPS exacto después de aceptar «Métricas». La portada respeta una elección previa sin mostrar avisos. El pago, las invitaciones, los alias, Alpha Check y Specter quedan fuera. Al rechazar o retirar se detiene la medición. GPC y DNT también la deshabilitan. Las referencias conocidas se limitan a dominios, y la ubicación de cada página a su URL canónica. Para apagar la integración desde el sitio, ejecuta `python .github/configure_seo.py --off` y publica la versión actualizada.
+5. Tras publicar, abre la ficha de IX-Trezzor en una sesión nueva, acepta y comprueba en **Tiempo real** una vista de página y `view_item`. Reproduce OFF y ON para ver `demo_start` y `demo_compare`. El clic de compra genera `begin_checkout`. El clic de correo genera `contact_click`. Considera ambos eventos de intención. Contrasta ventas con pagos confirmados y consultas con mensajes recibidos. Evita sumar precios de productos vistos como ingresos.
+
+## Verificación de buscadores y dominio
+
+Usa la propiedad de [Search Console](https://search.google.com/search-console/) con prefijo `https://edstudiosanimation.com/` para el método de [etiqueta HTML](https://support.google.com/webmasters/answer/9008080?hl=es). Para una propiedad de dominio, usa la verificación por DNS. En [Bing Webmaster Tools](https://www.bing.com/webmasters/) puedes importar una propiedad ya verificada o usar su etiqueta. Solo si eliges las etiquetas, sustituye cada marcador por el valor público del atributo `content`.
+
+```powershell
+python .github/configure_seo.py --google "VALOR-DE-GOOGLE"
+python .github/configure_seo.py --bing "VALOR-DE-BING"
+```
+
+Después de publicar, ejecuta `python .github/check_public.py` para comparar los archivos del dominio con el proyecto local. Es una comprobación de lectura. Verifica la propiedad, envía `https://edstudiosanimation.com/sitemap.xml` e inspecciona el producto, la guía, el estudio y Perla Negra. Revisa después las consultas, los clics y las páginas indexadas. El archivo opcional `llms.txt` describe la oferta a lectores que lo consulten. Los permisos de rastreo se definen en `robots.txt`.
 
 ## Estilos y fondos
 

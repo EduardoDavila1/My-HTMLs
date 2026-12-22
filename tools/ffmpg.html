@@ -3,19 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>De WebM a WebP con FFmpeg | Ed Studios</title>
-    <meta name="description" content="Copia comandos de FFmpeg para convertir videos WebM en animaciones WebP, ajustar la calidad y revisar la transparencia.">
+    <title>Convertir WebM a WebP animado con transparencia | FFmpeg</title>
+    <meta name="description" content="Tres comandos de FFmpeg para pasar de WebM a WebP animado. Conserva la transparencia de VP9 y ajusta la calidad antes de exportar.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "@id": "https://edstudiosanimation.com/tools/ffmpg.html#ficha",
+      "url": "https://edstudiosanimation.com/tools/ffmpg.html",
+      "name": "Convertir WebM a WebP animado con transparencia | FFmpeg",
+      "description": "Tres comandos de FFmpeg para pasar de WebM a WebP animado. Conserva la transparencia de VP9 y ajusta la calidad antes de exportar.",
+      "image": "https://edstudiosanimation.com/site/share/ffmpeg.jpg",
+      "isPartOf": {
+        "@id": "https://edstudiosanimation.com/#website"
+      },
+      "inLanguage": "es-MX",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://edstudiosanimation.com/#estudio",
+        "name": "Ed Studios",
+        "url": "https://edstudiosanimation.com/"
+      },
+      "headline": "De WebM a WebP con FFmpeg"
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/tools/ffmpg.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="De WebM a WebP con FFmpeg | Ed Studios">
-    <meta property="og:description" content="Copia comandos de FFmpeg para convertir videos WebM en animaciones WebP, ajustar la calidad y revisar la transparencia.">
+    <meta property="og:title" content="Convertir WebM a WebP animado con transparencia | FFmpeg">
+    <meta property="og:description" content="Tres comandos de FFmpeg para pasar de WebM a WebP animado. Conserva la transparencia de VP9 y ajusta la calidad antes de exportar.">
     <meta property="og:url" content="https://edstudiosanimation.com/tools/ffmpg.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/ffmpeg.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="De WebM a WebP con FFmpeg | Ed Studios">
+    <meta property="og:image:alt" content="Convertir WebM a WebP animado con transparencia | FFmpeg">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
@@ -163,7 +185,11 @@
         @media(prefers-reduced-motion: reduce) {
             .anim { animation: none; opacity: 1; }
         }
+        .companion { max-width:72ch; color:#d1dbe6; margin-block:1.6rem; font-size:1rem; line-height:1.65; }
+        .companion h2 { font-size:1.3rem; margin-bottom:.6rem; color:#eef7ff; }
+        .companion a { color:#83dfff; text-decoration:underline; text-underline-offset:.25em; }
     </style>
+    <script defer src="../site/medicion.js" data-page="ffmpeg"></script>
 </head>
 <body>
 
@@ -224,6 +250,11 @@
             </div>
         </div>
 
+        <section class="companion">
+            <h2>¿Cómo reviso la transparencia del WebP?</h2>
+            <p>Abre el archivo exportado en <a href="Alpha%20Check.html">Alpha Check</a>. Alterna un fondo claro y uno oscuro y observa los bordes. Si el fondo negro no cambia, compara el original con el resultado del tercer comando.</p>
+            <p>Si vas a integrar la animación en una app, consulta la <a href="formato.html">comparación entre Lottie y WebP</a>.</p>
+        </section>
     </div>
 
     <script>
@@ -242,6 +273,7 @@
                 try {
                     await navigator.clipboard.writeText(range.toString().trim());
                     feedback.textContent = 'Comando copiado.';
+                    document.dispatchEvent(new Event('ed:copy'));
                 } catch {
                     const selection = getSelection();
                     selection.removeAllRanges();

@@ -3,19 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha Check · Visor de transparencias | Ed Studios</title>
-    <meta name="description" content="Abre una imagen o un video en tu navegador y comprueba la transparencia sobre seis fondos. Puedes arrastrar el archivo o elegirlo desde el móvil.">
+    <title>Comprobar transparencia de PNG y video | Alpha Check</title>
+    <meta name="description" content="Comprueba el canal alfa de imágenes y fotogramas de video con seis fondos. Ve el porcentaje de píxeles transparentes sin subir el archivo.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://edstudiosanimation.com/tools/Alpha%20Check.html#ficha",
+      "url": "https://edstudiosanimation.com/tools/Alpha%20Check.html",
+      "name": "Alpha Check",
+      "description": "Comprueba el canal alfa de imágenes y fotogramas de video con seis fondos. Ve el porcentaje de píxeles transparentes sin subir el archivo.",
+      "image": "https://edstudiosanimation.com/site/share/alpha.jpg",
+      "isPartOf": {
+        "@id": "https://edstudiosanimation.com/#website"
+      },
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://edstudiosanimation.com/#estudio",
+        "name": "Ed Studios",
+        "url": "https://edstudiosanimation.com/"
+      }
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/tools/Alpha%20Check.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="Alpha Check · Visor de transparencias | Ed Studios">
-    <meta property="og:description" content="Abre una imagen o un video en tu navegador y comprueba la transparencia sobre seis fondos. Puedes arrastrar el archivo o elegirlo desde el móvil.">
+    <meta property="og:title" content="Comprobar transparencia de PNG y video | Alpha Check">
+    <meta property="og:description" content="Comprueba el canal alfa de imágenes y fotogramas de video con seis fondos. Ve el porcentaje de píxeles transparentes sin subir el archivo.">
     <meta property="og:url" content="https://edstudiosanimation.com/tools/Alpha%20Check.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/alpha.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Alpha Check · Visor de transparencias | Ed Studios">
+    <meta property="og:image:alt" content="Comprobar transparencia de PNG y video | Alpha Check">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
@@ -211,7 +232,17 @@
         }
 
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .alpha-info { width: min(96%, 960px); margin: 0 auto; padding: 0 12px 16px; line-height: 1.5; font-size: .9rem; color: #c9d4e3; }
+        .alpha-info summary { color: #c9caff; cursor: pointer; font-weight: 600; padding: 9px 0; }
+        .alpha-info p { margin: .4rem 0 .75rem; }
+        .alpha-info a { color: #c9caff; text-underline-offset: .25em; }
+        .alpha-info summary:focus-visible, .alpha-info a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+        .alpha-info h2 { font-size: 1rem; margin-top: .85rem; color: #fff; }
+        #inspect-frame { background: #3d38aa; color: #fff; margin-bottom: .65rem; padding: 9px 14px; }
+        #inspect-frame[hidden], #alpha-result:empty { display: none; }
+        #alpha-result { font-variant-numeric: tabular-nums; color: #f1f5f9; margin: 0 0 .35rem; }
     </style>
+    <noscript><style>.controls, #choose, .empty-state { display: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -234,6 +265,7 @@
 
     <main>
         <div id="drop-zone" class="viewer-container bg-dark-check">
+            <noscript><p style="padding: 2rem">Activa JavaScript para comprobar la transparencia de un archivo en tu dispositivo. Puedes leer la guía de abajo sin activarlo.</p></noscript>
             
             <div id="empty-state" class="empty-state">
                 <span class="empty-icon" aria-hidden="true">💎</span>
@@ -253,6 +285,19 @@
             </div>
         </div>
     </main>
+    <section class="alpha-info" aria-label="Análisis de transparencia">
+        <button id="inspect-frame" type="button" hidden>Pausar y medir este fotograma</button>
+        <p id="alpha-result" role="status" aria-live="polite"></p>
+        <details>
+            <summary>¿Cómo compruebo si una imagen o un video tiene transparencia?</summary>
+            <p>Elige un archivo y cambia entre los seis fondos. Si los cuadros vienen dibujados en la imagen, seguirán ahí cuando elijas verde o magenta. El análisis se hace en este navegador sin subir el archivo.</p>
+            <h2>Qué significan los porcentajes</h2>
+            <p>Alpha Check cuenta los píxeles transparentes, semitransparentes y opacos de la imagen decodificada. En una imagen animada se analiza el primer cuadro. Para videos, pausa en el momento que quieras comprobar y pulsa «Pausar y medir este fotograma».</p>
+            <p>Un resultado opaco solo describe el cuadro que pudo leer este navegador. Un códec incompatible puede ocultar el canal alfa. En archivos grandes se indica si se usó una muestra reducida.</p>
+            <p><a href="ffmpg.html">Convertir WebM a WebP con FFmpeg</a> · <a href="formato.html">Comparar WebP y Lottie</a> · <a href="../index.html#tools">Volver a Tools</a></p>
+        </details>
+    </section>
+    <script src="../site/alpha.js"></script>
 
     <script>
         const dropZone = document.getElementById('drop-zone');
@@ -294,6 +339,7 @@
         });
 
         function clearMedia() {
+            window.alphaCheck?.reset();
             img.onload = vid.onloadedmetadata = img.onerror = vid.onerror = null;
             vid.pause();
             img.removeAttribute('src');
@@ -332,6 +378,7 @@
                 emptyState.style.display = 'none';
                 media.style.display = 'block';
                 updateMeta(file.name, ext, isVideo ? vid.videoWidth : img.naturalWidth, isVideo ? vid.videoHeight : img.naturalHeight);
+                window.alphaCheck?.show(media, isVideo);
                 if (isVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) vid.play().catch(() => {});
             };
             media.src = url;

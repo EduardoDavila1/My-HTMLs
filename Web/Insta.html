@@ -3,19 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Specter · Compara seguidores de Instagram | Ed Studios</title>
-    <meta name="description" content="Compara tus archivos JSON de seguidores y seguidos de Instagram dentro del navegador. Identifica qué cuentas no te siguen de vuelta.">
+    <title>Comparar seguidores y seguidos de Instagram con JSON | Specter</title>
+    <meta name="description" content="Compara tus listas de seguidores y seguidos de Instagram con archivos JSON. El análisis ocurre en tu navegador, sin subir tus listas.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://edstudiosanimation.com/Web/Insta.html#ficha",
+      "url": "https://edstudiosanimation.com/Web/Insta.html",
+      "name": "Specter",
+      "description": "Compara tus listas de seguidores y seguidos de Instagram con archivos JSON. El análisis ocurre en tu navegador, sin subir tus listas.",
+      "image": "https://edstudiosanimation.com/site/share/insta.jpg",
+      "isPartOf": {
+        "@id": "https://edstudiosanimation.com/#website"
+      },
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://edstudiosanimation.com/#estudio",
+        "name": "Ed Studios",
+        "url": "https://edstudiosanimation.com/"
+      }
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/Web/Insta.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="Specter · Compara seguidores de Instagram | Ed Studios">
-    <meta property="og:description" content="Compara tus archivos JSON de seguidores y seguidos de Instagram dentro del navegador. Identifica qué cuentas no te siguen de vuelta.">
+    <meta property="og:title" content="Comparar seguidores y seguidos de Instagram con JSON | Specter">
+    <meta property="og:description" content="Compara tus listas de seguidores y seguidos de Instagram con archivos JSON. El análisis ocurre en tu navegador, sin subir tus listas.">
     <meta property="og:url" content="https://edstudiosanimation.com/Web/Insta.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/insta.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Specter · Compara seguidores de Instagram | Ed Studios">
+    <meta property="og:image:alt" content="Comparar seguidores y seguidos de Instagram con JSON | Specter">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
@@ -260,6 +281,7 @@
             * { transition: none !important; }
         }
     </style>
+    <noscript><style>.file-input-group, #analyze-btn { display: none; }</style></noscript>
 </head>
 <body>
 
@@ -273,7 +295,8 @@
     <main>
         <div class="parallax-wrapper" id="parallax-target">
             <div class="card">
-                <p>Elige los JSON de tu exportación de Instagram. La comparación ocurre en este navegador. Los archivos no se envían a un servidor.</p>
+                <noscript><p>Activa JavaScript para comparar los archivos en tu dispositivo.</p></noscript>
+                <p>Specter compara los seguidores y seguidos de Instagram para mostrar qué cuentas sigues que no te siguen de vuelta. Elige los JSON de una misma exportación. Las listas se procesan en tu navegador sin enviarse a un servidor.</p>
                 
                 <div class="file-input-group">
                     <label for="followers">1. Seguidores (selecciona todos los followers_*.json)</label>
@@ -281,7 +304,7 @@
                 </div>
 
                 <div class="file-input-group">
-                    <label for="following">2. A los que Sigues (following.json)</label>
+                    <label for="following">2. Cuentas que sigues (following.json)</label>
                     <input type="file" id="following" accept=".json">
                 </div>
 

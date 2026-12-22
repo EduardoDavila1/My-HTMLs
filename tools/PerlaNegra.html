@@ -3,19 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perla Negra · Live sessions y producción musical</title>
-    <meta name="description" content="Mira Balas en vivo y conoce al equipo de Perla Negra, sus sesiones de grabación, fotografía, video y producción musical.">
+    <title>Perla Negra | Live sessions para bandas y producción musical</title>
+    <meta name="description" content="Grabación de sesiones en vivo para bandas y solistas con MindZ RecordZ y Ed Studios. Ve la sesión «Balas» y consulta qué enviar para cotizar.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": "https://edstudiosanimation.com/tools/PerlaNegra.html#ficha",
+      "url": "https://edstudiosanimation.com/tools/PerlaNegra.html",
+      "name": "Perla Negra | Live sessions para bandas y producción musical",
+      "description": "Grabación de sesiones en vivo para bandas y solistas con MindZ RecordZ y Ed Studios. Ve la sesión «Balas» y consulta qué enviar para cotizar.",
+      "image": "https://edstudiosanimation.com/site/share/perla.jpg",
+      "serviceType": "Grabación de sesiones musicales en vivo",
+      "provider": [
+        {
+          "@type": "Organization",
+          "@id": "https://edstudiosanimation.com/#estudio",
+          "name": "Ed Studios",
+          "url": "https://edstudiosanimation.com/"
+        },
+        {
+          "@type": "Organization",
+          "name": "MindZ RecordZ"
+        }
+      ]
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/tools/PerlaNegra.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="Perla Negra · Live sessions y producción musical">
-    <meta property="og:description" content="Mira Balas en vivo y conoce al equipo de Perla Negra, sus sesiones de grabación, fotografía, video y producción musical.">
+    <meta property="og:title" content="Perla Negra | Live sessions para bandas y producción musical">
+    <meta property="og:description" content="Grabación de sesiones en vivo para bandas y solistas con MindZ RecordZ y Ed Studios. Ve la sesión «Balas» y consulta qué enviar para cotizar.">
     <meta property="og:url" content="https://edstudiosanimation.com/tools/PerlaNegra.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/perla.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Perla Negra · Live sessions y producción musical">
+    <meta property="og:image:alt" content="Perla Negra | Live sessions para bandas y producción musical">
     <meta name="twitter:card" content="summary_large_image">
     <link href="../site/fonts/inter-playfairdisplay-34321f.css" rel="stylesheet">
     <style>
@@ -238,6 +262,20 @@
             color: var(--text-secondary);
             line-height: 1.8;
         }
+
+        .session-link {
+            display: inline-block;
+            padding: 12px 21px;
+            margin-top: 24px;
+            text-decoration: none;
+            background: var(--accent-gold);
+            color: #16100c;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+        .session-link:hover { background: #f6d78f; }
+        .session-link:focus-visible { outline: 3px solid white; outline-offset: 6px; }
+        #cotizar { scroll-margin-top: 48px; }
 
         /* Video Section */
         .video-section {
@@ -755,6 +793,12 @@
             .animate-on-scroll { opacity: 1; transform: none; }
         }
     </style>
+    <noscript><style>
+        .animate-on-scroll { opacity: 1; transform: none; }
+        .hero-logo, .hero-tagline, .scroll-indicator { animation: none; }
+        #videoOverlay, .gallery-overlay, #nav { display: none; }
+    </style></noscript>
+    <script defer src="../site/medicion.js" data-page="perla_negra"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -782,8 +826,9 @@
     <!-- Intro Section -->
     <section class="intro" id="intro">
         <div class="intro-content animate-on-scroll">
-            <h2>Donde el Sonido Encuentra su Esencia</h2>
-            <p>Perla Negra es más que una sesión musical. Es una experiencia inmersiva donde cada nota, cada imagen y cada momento se capturan con la pasión que tu arte merece. Desde live sessions íntimas hasta producciones audiovisuales de alto impacto, transformamos tu visión en realidad.</p>
+            <h2>Sesiones en vivo para bandas y solistas</h2>
+            <p>Perla Negra reúne a MindZ RecordZ y Ed Studios para grabar sesiones musicales en vivo. MindZ RecordZ, estudio de audio de Monterrey, se encarga del sonido. Ed Studios realiza la producción visual, la edición y la postproducción.</p>
+            <a class="session-link" href="#cotizar">Cómo cotizar una sesión en vivo ↓</a>
         </div>
     </section>
 
@@ -791,7 +836,7 @@
     <section class="video-section" id="video">
         <div class="video-container">
             <div class="video-wrapper animate-on-scroll">
-                <video id="mainVideo" aria-label="Balas, sesión en vivo de Perla Negra" poster="perla/balas.webp" playsinline preload="none">
+                <video id="mainVideo" aria-label="Balas, sesión en vivo de Perla Negra" poster="perla/balas.webp" playsinline controls preload="none">
                     <source src="Balas.mp4" type="video/mp4">
                     Tu navegador no soporta el video.
                 </video>
@@ -922,18 +967,18 @@
             <p>Momentos capturados en nuestras sesiones.</p>
         </div>
         <div class="gallery-grid">
-            <button type="button" class="gallery-item animate-on-scroll" data-photo="perla/ALESS1.1-zoom.webp">
+            <a class="gallery-item animate-on-scroll" href="perla/ALESS1.1-zoom.webp">
                 <img loading="lazy" decoding="async" src="perla/ALESS1.1-preview.webp" alt="Guitarrista de Alesana a contraluz">
                 <span class="gallery-overlay"><span>Ver foto</span></span>
-            </button>
-            <button type="button" class="gallery-item animate-on-scroll" data-photo="perla/ALESS3-zoom.webp">
+            </a>
+            <a class="gallery-item animate-on-scroll" href="perla/ALESS3-zoom.webp">
                 <img loading="lazy" decoding="async" src="perla/ALESS3-preview.webp" alt="Bajista bajo luces azules y violetas">
                 <span class="gallery-overlay"><span>Ver foto</span></span>
-            </button>
-            <button type="button" class="gallery-item animate-on-scroll" data-photo="perla/ALESS6-zoom.webp">
+            </a>
+            <a class="gallery-item animate-on-scroll" href="perla/ALESS6-zoom.webp">
                 <img loading="lazy" decoding="async" src="perla/ALESS6-preview.webp" alt="Guitarra en primer plano y músico en el escenario">
                 <span class="gallery-overlay"><span>Ver foto</span></span>
-            </button>
+            </a>
         </div>
         <p style="text-align: center; margin-top: 2rem; color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: 0.1em;">Alesana MTR 2026</p>
     </section>
@@ -946,6 +991,13 @@
         <img id="lightboxImg" alt="">
     </dialog>
 
+    <section class="intro" id="cotizar">
+        <div class="intro-content">
+            <h2>¿Qué necesitamos para cotizar tu live session?</h2>
+            <p>Cuéntanos cuántas canciones quieres grabar, la duración aproximada, cuántos músicos participan y qué instrumentos llevan. Incluye la ciudad, una fecha tentativa y una referencia de cómo quieres que se vea la sesión.</p>
+            <a class="session-link" href="mailto:edstudioscontact@gmail.com?subject=Cotizaci%C3%B3n%20de%20live%20session%20con%20Perla%20Negra&amp;body=Canciones%20y%20duraci%C3%B3n%3A%20%0AM%C3%BAsicos%20e%20instrumentos%3A%20%0ACiudad%3A%20%0AFecha%20tentativa%3A%20%0AReferencia%3A%20">Cotizar una sesión con Perla Negra ↗</a>
+        </div>
+    </section>
     <!-- Footer -->
     <footer class="footer">
         <img src="perla/perla.webp" alt="Perla Negra" class="footer-logo">
@@ -955,6 +1007,7 @@
             <a href="#servicios">Servicios</a>
             <a href="#equipo">Equipo</a>
             <a href="#fotos">Fotos</a>
+            <a href="../estudio/index.html">Estudio</a>
             <a href="mailto:edstudioscontact@gmail.com?subject=Consulta%20de%20producci%C3%B3n%20audiovisual">Contactar a Ed Studios</a>
         </div>
         <p>Live Sessions & Producción Musical</p>
@@ -976,6 +1029,7 @@
 
         const video = document.getElementById('mainVideo');
         const overlay = document.getElementById('videoOverlay');
+        video.controls = false;
         function showVideoError() {
             overlay.hidden = true;
             video.hidden = true;
@@ -997,10 +1051,13 @@
 
         const lightbox = document.getElementById('lightbox');
         const photo = document.getElementById('lightboxImg');
-        for (const button of document.querySelectorAll('[data-photo]')) {
-            button.addEventListener('click', () => {
-                photo.alt = button.querySelector('img').alt;
-                photo.src = button.dataset.photo;
+        for (const link of document.querySelectorAll('.gallery-item')) {
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.addEventListener('click', event => {
+                if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !lightbox.showModal) return;
+                event.preventDefault();
+                photo.alt = link.querySelector('img').alt;
+                photo.src = link.href;
                 lightbox.showModal();
             });
         }

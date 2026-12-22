@@ -1,4 +1,4 @@
-// La pista del reproductor también alimenta la transcripción por capítulos.
+// prepare_site.py genera el texto de cada capítulo en el HTML desde la misma pista VTT.
 (() => {
     const reading = document.getElementById('storyReading');
     const status = document.getElementById('storyStatus');
@@ -12,38 +12,16 @@
         document.head.append(local);
     }
 
-    function transcribe() {
-        const cues = captions.track.cues;
-        if (!cues?.length || reading.querySelector(':scope > section > p')) return;
-        status.textContent = '';
-        let index = 0;
-        let paragraph;
-        for (const cue of Array.from(cues)) {
-            if (chapters[index + 1] && cue.startTime >= Number(chapters[index + 1].dataset.start)) {
-                index++;
-                paragraph = null;
-            }
-            if (!paragraph) {
-                paragraph = document.createElement('p');
-                chapters[index].parentElement.append(paragraph);
-            }
-            paragraph.append((paragraph.textContent ? ' ' : '') + cue.text.replace(/\n/g, ' '));
-            if (paragraph.textContent.length > 240 && /[.?!…]$/.test(cue.text)) paragraph = null;
-        }
-    }
-
     function unavailable() {
-        status.textContent = 'No se pudo abrir la pista en este navegador. Puedes descargarla con el enlace anterior.';
+        status.textContent = 'Puedes leer la transcripción aquí. El navegador no pudo activar los subtítulos del video.';
     }
 
-    captions.addEventListener('load', transcribe);
+    captions.addEventListener('load', () => { status.textContent = ''; });
     captions.addEventListener('error', unavailable);
     reading.addEventListener('toggle', () => {
         if (!reading.open) return;
         if (captions.readyState === 3) return unavailable();
-        if (captions.readyState !== 2) status.textContent = 'Cargando transcripción…';
         if (captions.track.mode === 'disabled') captions.track.mode = 'hidden';
-        transcribe();
     });
 
     for (const button of chapters) {

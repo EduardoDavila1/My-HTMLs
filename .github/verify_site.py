@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
+from verify_discovery import verify_discovery
 
 
 def css_links(css):
@@ -59,6 +60,11 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.links = []
+        self.anchors = []
+        self.metrics = []
+        self.title = ''
+        self.in_title = False
+        self.templates = 0
         self.ids = set()
         self.alias = None
         self.errors = []
@@ -70,15 +76,29 @@ class Page(HTMLParser):
         self.close()
 
     def handle_data(self, data):
+        if self.in_title:
+            self.title += data
         if self.in_style:
             self.links.extend(css_links(data))
 
     def handle_endtag(self, tag):
+        if tag == 'title':
+            self.in_title = False
+        if tag == 'template':
+            self.templates -= 1
         if tag == 'style':
             self.in_style = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == 'title':
+            self.in_title = True
+        if tag == 'template':
+            self.templates += 1
+        if tag == 'a' and attrs.get('href') and not self.templates and 'nofollow' not in attrs.get('rel', ''):
+            self.anchors.append(attrs['href'])
+        if tag == 'script' and (attrs.get('src') or '').endswith('site/medicion.js'):
+            self.metrics.append(attrs.get('data-page'))
         if tag == 'style':
             self.in_style = True
         if 'style' in attrs:
@@ -195,6 +215,7 @@ def verify(root):
             errors.append(f'Destino incorrecto en el mapa: {target}')
         elif 'noindex' in (root / target).read_text(encoding='utf-8').split('</head>', 1)[0].lower():
             errors.append(f'Página excluida de buscadores en el mapa: {target}')
+    verify_discovery(root, base, pages, expected, errors)
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'OK · {len(pages)} páginas · {sum(map(len, resources.values()))} referencias · {len(urls)} URL públicas')

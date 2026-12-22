@@ -1,4 +1,4 @@
-"""Prepara GitHub Pages con la biblioteca estándar de Python, sin editar la portada."""
+"""Prepara GitHub Pages y actualiza los enlaces del catálogo y la transcripción."""
 import argparse
 import base64
 import json
@@ -8,6 +8,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
+from discovery import publish_directory, publish_transcript
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://' + (ROOT / 'CNAME').read_text().strip()
@@ -125,6 +126,8 @@ def main():
         (out / 'gaia/historia.local.js').write_text(fallback, encoding='utf-8', newline='\n')
     (out / 'site/catalog.js').write_text(catalog_text(groups, bool(args.output)), encoding='utf-8', newline='\n')
     (out / 'sitemap.xml').write_text(sitemap(pages), encoding='utf-8', newline='\n')
+    publish_directory(out, groups)
+    publish_transcript(out)
     print(f'{len(pages)} páginas en {out}')
 
 

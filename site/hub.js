@@ -8,15 +8,19 @@
     const title = document.getElementById('selected-category-title');
     const back = panel.querySelector('.back-btn');
     const catalog = window.edProjects || {};
+    // Los mismos enlaces de la vista sin JavaScript se reutilizan al elegir una categoría.
+    const available = new Map(Array.from(grid.querySelectorAll('a[href]'), a => [a.href, a]));
+    panel.inert = true;
     let active;
     let pending;
 
     function render(category, names) {
         const links = document.createDocumentFragment();
         for (const name of names) {
-            const link = document.createElement('a');
             const folder = category === 'Extras' ? '' : category + '/';
-            link.href = new URL(folder + encodeURIComponent(name), root);
+            const href = new URL(folder + encodeURIComponent(name), root).href;
+            const link = available.get(href) || document.createElement('a');
+            link.href = href;
             link.className = 'project-btn';
             // WebKit puede omitir los enlaces al recorrer el panel con Tab.
             link.tabIndex = 0;

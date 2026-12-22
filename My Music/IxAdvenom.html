@@ -3,19 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IX Advenom · Videos musicales</title>
-    <meta name="description" content="Descubre los videos de IX Advenom, banda de metal industrial de Torreón, México. Reproduce los últimos lanzamientos y visita el canal oficial.">
+  <title>IX Advenom | Banda de metal industrial de Torreón, México</title>
+    <meta name="description" content="Mira los videos de IX Advenom, banda de metal industrial de Torreón, México. Escucha Balas de Plata en su versión oficial y en vivo.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "@id": "https://edstudiosanimation.com/My%20Music/IxAdvenom.html#ficha",
+      "url": "https://edstudiosanimation.com/My%20Music/IxAdvenom.html",
+      "name": "IX Advenom",
+      "description": "Mira los videos de IX Advenom, banda de metal industrial de Torreón, México. Escucha Balas de Plata en su versión oficial y en vivo.",
+      "image": "https://edstudiosanimation.com/site/share/ix.jpg",
+      "genre": "Metal industrial",
+      "sameAs": [
+        "https://www.youtube.com/@IXAdvenom",
+        "https://www.instagram.com/ixadvenom"
+      ]
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/My%20Music/IxAdvenom.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="IX Advenom · Videos musicales">
-    <meta property="og:description" content="Descubre los videos de IX Advenom, banda de metal industrial de Torreón, México. Reproduce los últimos lanzamientos y visita el canal oficial.">
+    <meta property="og:title" content="IX Advenom | Banda de metal industrial de Torreón, México">
+    <meta property="og:description" content="Mira los videos de IX Advenom, banda de metal industrial de Torreón, México. Escucha Balas de Plata en su versión oficial y en vivo.">
     <meta property="og:url" content="https://edstudiosanimation.com/My%20Music/IxAdvenom.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/ix.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="IX Advenom · Videos musicales">
+    <meta property="og:image:alt" content="IX Advenom | Banda de metal industrial de Torreón, México">
     <meta name="twitter:card" content="summary_large_image">
   <link href="../site/fonts/cinzel-cinzeldecorative-rajdhani-dce82f.css" rel="stylesheet" />
 
@@ -664,7 +680,12 @@
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
       .loading-screen { display: none; }
     }
+    .ix-bio { color: #ebd6ef; max-width: 56ch; font: 1.08rem/1.6 system-ui,sans-serif; margin: 0 auto 2.1rem; text-align:center; text-wrap:pretty; }
+    .ix-bio a { color: #ffcfa4; text-decoration:underline; text-underline-offset:.24em; }
+    .ix-bio a:focus-visible { outline:2px solid #ffcfa4; outline-offset:3px; }
   </style>
+    <noscript><style>.loading-screen, .scroll-top, #videoGrid { display: none; }</style></noscript>
+    <script defer src="../site/medicion.js" data-page="ix_advenom"></script>
 </head>
 <body>
 
@@ -710,7 +731,8 @@
     </div>
 
     <!-- VIDEO LIST -->
-    <h1 class="section-title">Videos Musicales</h1>
+    <h1 class="section-title">Videos musicales de IX Advenom</h1>
+    <p class="ix-bio">IX Advenom es una banda de metal industrial de Torreón, México. Escucha «Balas de Plata» en su <a href="https://www.youtube.com/watch?v=k6dxjxYUDzc">video oficial</a> y en la <a href="https://www.youtube.com/watch?v=LMFEwmnEpaA">sesión en vivo con Mindz Recordz</a>. También puedes ver <a href="https://www.youtube.com/watch?v=v1u3zhyDweE">«Sangre Negra»</a>.</p>
 
     <div class="video-grid" id="videoGrid"></div>
 
@@ -718,6 +740,7 @@
 
     <!-- FOOTER -->
     <footer>
+      <p class="ix-bio"><a href="../tools/PerlaNegra.html#cotizar">Cotizar una sesión en vivo con Perla Negra</a></p>
       <p>© 2025 IX ADVENOM · Todos los derechos reservados</p>
       <p style="margin-top:8px;">
         <a href="https://www.youtube.com/@IXAdvenom" target="_blank" class="footer-link">YouTube</a>
@@ -744,8 +767,8 @@
   const FALLBACK_VIDEOS = [
     {
       id: 'LMFEwmnEpaA',
-      title: 'IX ADVENOM',
-      subtitle: 'Video Oficial',
+      title: 'Balas de Plata (Live Session)',
+      subtitle: 'IX ADVENOM · Mindz Recordz',
       pubDate: '',
       thumb: 'https://img.youtube.com/vi/LMFEwmnEpaA/hqdefault.jpg'
     },
@@ -758,8 +781,8 @@
     },
     {
       id: 'v1u3zhyDweE',
-      title: 'Balas de Plata (Live Session)',
-      subtitle: 'IX ADVENOM · Mindz Recordz',
+      title: 'Sangre Negra',
+      subtitle: 'IX ADVENOM',
       pubDate: '',
       thumb: 'https://img.youtube.com/vi/v1u3zhyDweE/hqdefault.jpg'
     }

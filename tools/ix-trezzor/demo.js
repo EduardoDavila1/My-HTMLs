@@ -13,6 +13,7 @@
     let nativeMode = !AudioEngine;
     let context, buffers, session, frame;
     let selected = 0, offset = 0, repeat = false, loading = false;
+    let listening;
 
     function decodeBase64(track) {
         if (Uint8Array.fromBase64) return Uint8Array.fromBase64(track);
@@ -104,6 +105,15 @@
 
     function update() {
         const t = position();
+        // Solo se registra una toma al avanzar el audio, nunca al pulsar Play sin sonido.
+        if (!session || session.player?.paused) {
+            listening = null;
+        } else if (listening?.take !== selected || listening.session !== session || t < listening.from) {
+            listening = {take: selected, session, from: t};
+        } else if (!listening.heard && t - listening.from >= .4) {
+            listening.heard = true;
+            document.dispatchEvent(new CustomEvent('ed:demo', {detail: selected === 1 ? 'processed' : 'original'}));
+        }
         seek.value = t;
         seek.parentElement.style.setProperty('--progress', 100 * t / seek.max + '%');
         const label = '0:' + String(Math.floor(t)).padStart(2, '0');
@@ -265,5 +275,9 @@
         else update();
     });
     document.querySelector('#show').addEventListener('click', pause);
+    if (location.hash === '#desde-7') {
+        offset = 7;
+        update();
+    }
     window.addEventListener('pagehide', pause);
 })();

@@ -26,6 +26,8 @@ p { color:#b8ccd7; margin:0 }
 header { padding-bottom:94px }
 footer { width:min(1080px,89%); margin:auto; border-top:1px solid #203441; padding:30px 0 42px }
 footer p { max-width:690px; margin:auto; font-size:15px; text-align:center; text-wrap:balance }
+footer p + p { margin-top:14px }
+footer a { display:inline-block; padding:5px 0; color:#8be9ff; text-decoration:underline; text-underline-offset:4px }
 main { padding:28px 0 60px }
 .suite { justify-content:start; gap:16px; color:#87eaff; text-transform:uppercase; letter-spacing:.21em; font-size:13px; font-weight:600 }
 .suite img { width:48px; height:50px; object-fit:cover; filter:invert(1) }

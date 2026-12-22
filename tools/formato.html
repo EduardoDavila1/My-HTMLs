@@ -3,19 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lottie y WebP animado · Comparativa | Ed Studios</title>
-    <meta name="description" content="Compara opciones de animación para aplicaciones móviles y revisa qué probar en cada dispositivo antes de elegir un formato.">
+    <title>Lottie o WebP animado para apps móviles | Guía de Ed Studios</title>
+    <meta name="description" content="Cuándo usar Lottie o WebP animado en Android e iOS. Compara gráficos vectoriales y animaciones de píxeles, con un ejemplo de Glide para Android.">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "@id": "https://edstudiosanimation.com/tools/formato.html#ficha",
+      "url": "https://edstudiosanimation.com/tools/formato.html",
+      "name": "Lottie o WebP animado para apps móviles | Guía de Ed Studios",
+      "description": "Cuándo usar Lottie o WebP animado en Android e iOS. Compara gráficos vectoriales y animaciones de píxeles, con un ejemplo de Glide para Android.",
+      "image": "https://edstudiosanimation.com/site/share/format.jpg",
+      "isPartOf": {
+        "@id": "https://edstudiosanimation.com/#website"
+      },
+      "inLanguage": "es-MX",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://edstudiosanimation.com/#estudio",
+        "name": "Ed Studios",
+        "url": "https://edstudiosanimation.com/"
+      },
+      "headline": "Lottie y WebP animado para apps móviles"
+    }
+    </script>
     <link rel="canonical" href="https://edstudiosanimation.com/tools/formato.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="Lottie y WebP animado · Comparativa | Ed Studios">
-    <meta property="og:description" content="Compara opciones de animación para aplicaciones móviles y revisa qué probar en cada dispositivo antes de elegir un formato.">
+    <meta property="og:title" content="Lottie o WebP animado para apps móviles | Guía de Ed Studios">
+    <meta property="og:description" content="Cuándo usar Lottie o WebP animado en Android e iOS. Compara gráficos vectoriales y animaciones de píxeles, con un ejemplo de Glide para Android.">
     <meta property="og:url" content="https://edstudiosanimation.com/tools/formato.html">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/format.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Lottie y WebP animado · Comparativa | Ed Studios">
+    <meta property="og:image:alt" content="Lottie o WebP animado para apps móviles | Guía de Ed Studios">
     <meta name="twitter:card" content="summary_large_image">
     <style>
         :root {
@@ -188,16 +210,20 @@
         @media(prefers-reduced-motion: reduce) {
             .anim { opacity: 1; animation: none; }
         }
+        .pick { font: 1rem/1.65 system-ui,sans-serif; color:#dedede; margin-block:1.6rem; max-width:75ch; }
+        .pick a { color:#79eea2; text-underline-offset: .25em; }
     </style>
+    <script defer src="../site/medicion.js" data-page="formatos"></script>
 </head>
 <body>
 
     <div class="container">
         
         <header class="anim">
-            <h1>Evaluación de Formato: Animación Pixel</h1>
+            <h1>Lottie o WebP animado para apps móviles</h1>
             <span class="tag">TARGET: JAVA / ANDROID / IOS</span>
         </header>
+        <p class="pick">Para ilustraciones vectoriales que cambian de tamaño, empieza probando Lottie. Para una secuencia de imágenes o una animación de píxeles, prueba WebP animado. Compara ambos en el dispositivo de destino con la misma duración, resolución y frecuencia de cuadros.</p>
 
         <div class="grid anim d-1">
             <div class="card warn">
@@ -259,6 +285,7 @@
      .<span class="fn">into</span>(binding.imageView);</pre>
         </div>
 
+        <p class="pick">Si partes de un video, usa los <a href="ffmpg.html">comandos de FFmpeg para convertir WebM a WebP</a>. Después, <a href="Alpha%20Check.html">comprueba el canal alfa</a> sobre fondos claros y oscuros.</p>
     </div>
 
 </body>

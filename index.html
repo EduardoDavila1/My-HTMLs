@@ -26,7 +26,15 @@
       "name": "Ed Studios",
       "alternateName": "Ed's Hub",
       "url": "https://edstudiosanimation.com/",
-      "inLanguage": "es-MX"
+      "inLanguage": "es-MX",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://edstudiosanimation.com/#estudio",
+        "name": "Ed Studios",
+        "url": "https://edstudiosanimation.com/",
+        "logo": "https://edstudiosanimation.com/tools/Logo-Eddy-Edstudios-square-png-INGLES-2025.png",
+        "sameAs": ["https://edstudioscontact.myportfolio.com/"]
+      }
     }
     </script>
     <link href="site/fonts/fredoka-rajdhani-1c0b2d.css" rel="stylesheet">
@@ -412,6 +420,19 @@
             #main-header, #icon-menu, #project-view, .category-card, .project-btn { transition: none; }
         }
     </style>
+    <noscript>
+        <style>
+            #icon-menu, #project-view .back-btn { display:none }
+            #ui-container { justify-content:flex-start; padding-block:48px }
+            #project-view { position:static; transform:none; pointer-events:auto; opacity:1; padding:0; height:auto }
+            #project-view .content-box { max-height:none; overflow:visible; width:100%; padding:20px }
+            #project-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)) }
+            #project-grid a { overflow-wrap:anywhere }
+            #selected-category-title { font-size:1.35rem; text-align:center }
+            .hub-brand { opacity:1; visibility:visible; transform:none }
+        </style>
+    </noscript>
+    <script defer src="site/medicion.js" data-page="inicio"></script>
 </head>
 
 <body>
@@ -480,13 +501,30 @@
             </button>
         </div>
 
-        <div id="project-view" role="region" aria-labelledby="selected-category-title" inert>
+        <div id="project-view" role="region" aria-labelledby="selected-category-title">
             <button class="back-btn" type="button">
                 <i class="fas fa-arrow-left"></i> VOLVER
             </button>
             <div class="content-box">
-                <h2 id="selected-category-title">// CATEGORÍA</h2>
-                <div class="grid-links" id="project-grid" aria-live="polite"></div>
+                <h2 id="selected-category-title">Proyectos y herramientas de Ed Studios</h2>
+                <nav class="grid-links" id="project-grid" aria-labelledby="selected-category-title" aria-live="polite">
+                    <!-- enlaces del catálogo -->
+                    <a class="project-btn" href="Music%20Videos/Aquila.html">Aquila Inferna · Warpath | Lyric video, montaje y color</a>
+                    <a class="project-btn" href="Music%20Videos/Arquemis.html">Cuita, de Arquemis | Videoclip musical · Ed Studios</a>
+                    <a class="project-btn" href="Music%20Videos/YoungWonder.html">Young Wonder, de Space Facts Wax | Videoclip animado</a>
+                    <a class="project-btn" href="Music%20Videos/the_gods_within_ourselves.html">Sireno · The Gods Within Ourselves | Visualizer musical</a>
+                    <a class="project-btn" href="IA/Activo.html">ACTIVO SMMS | Video de software con motion graphics e IA</a>
+                    <a class="project-btn" href="Motion%20Graphics/en%20construccion.html">Videoclips animados y motion graphics para empresas</a>
+                    <a class="project-btn" href="Web/Insta.html">Comparar seguidores y seguidos de Instagram con JSON | Specter</a>
+                    <a class="project-btn" href="My%20Music/IxAdvenom.html">IX Advenom | Banda de metal industrial de Torreón, México</a>
+                    <a class="project-btn" href="tools/IX-Trezzor.html">IX-Trezzor | Compresor VST3 para Windows y Mac · $200 MXN</a>
+                    <a class="project-btn" href="tools/Alpha%20Check.html">Comprobar transparencia de PNG y video | Alpha Check</a>
+                    <a class="project-btn" href="tools/PerlaNegra.html">Perla Negra | Live sessions para bandas y producción musical</a>
+                    <a class="project-btn" href="tools/ffmpg.html">Convertir WebM a WebP animado con transparencia | FFmpeg</a>
+                    <a class="project-btn" href="tools/formato.html">Lottie o WebP animado para apps móviles | Guía de Ed Studios</a>
+                    <a class="project-btn" href="gaia/Gaiaa.html">G.A.I.A. Universe | Ciencia ficción, personajes y música</a>
+                    <!-- fin del catálogo -->
+                </nav>
             </div>
         </div>
     </div>

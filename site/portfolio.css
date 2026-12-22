@@ -32,6 +32,23 @@
     text-decoration: none;
 }
 .project-actions .project-contact:focus-visible { outline-color: var(--project-link, #eaf0ff); }
+.project-info {
+    position: relative;
+    z-index: 2;
+    max-width: 64ch;
+    margin: 1.7rem auto .1rem;
+    padding: .4rem .85rem;
+    font: 500 .95rem/1.6 system-ui, sans-serif;
+    letter-spacing: normal;
+    color: var(--project-link);
+    text-align: center;
+    text-transform: none;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+}
+.project-info small { display: block; margin-bottom: .45rem; font-size: .83rem; font-weight: 650; }
+.project-info a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.project-info a:focus-visible { outline: 2px solid; outline-offset: 4px; }
 @media (max-width: 480px) {
     .project-actions { gap: .35rem 1rem; font-size: .86rem; }
 }
