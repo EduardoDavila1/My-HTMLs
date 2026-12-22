@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IX-Trezzor · Compresor VST3 de IX Advenom</title>
-<meta name="description" content="Conoce IX-Trezzor, el compresor VST3 mono y estéreo de IX Advenom. Explora su panel y mira la intro.">
+<meta name="description" content="IX-Trezzor, compresor VST3 mono y estéreo de IX Advenom para Windows x64 y Mac. Oferta de lanzamiento por 10 USD, antes 20 USD.">
 <meta property="og:image" content="https://edstudiosanimation.com/tools/ix-trezzor/Cuadrado.png">
+<link rel="stylesheet" href="ix-trezzor/rack.css">
+<link rel="stylesheet" href="ix-trezzor/demo.css">
+<script defer src="ix-trezzor/rack.js"></script>
+<script defer src="ix-trezzor/demo.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080607;color:#f3e5da;font:16px/1.55 Arial,sans-serif;color-scheme:dark}
@@ -15,48 +19,128 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 header,footer{font:bold 12px/1.6 Arial;letter-spacing:.18em;text-transform:uppercase}
 header,footer{padding:23px 0;color:#c7b6b0}
 header{border-bottom:1px solid #412124}
-.hero{text-align:center;background:radial-gradient(ellipse 66% 42% at 50% 66%,#a50714,#47050c 44%,transparent 100%);padding:26px 0 64px}
-.logo{display:block;width:230px;margin:auto;filter:invert(15%) sepia(90%) saturate(5300%) hue-rotate(349deg) brightness(96%)}
-h1{margin:8px auto 0;width:min(500px,80%)}
+.hero{text-align:center;background:radial-gradient(ellipse 66% 42% at 50% 66%,#a50714,#47050c 44%,transparent 100%);padding:20px 0 64px}
+.logo{display:block;width:175px;margin:auto;filter:invert(15%) sepia(90%) saturate(5300%) hue-rotate(349deg) brightness(96%)}
+h1{margin:8px auto 0;width:min(455px,80%)}
 h1 img,.rack img{display:block;width:100%}
-.sub{font:italic clamp(20px,2vw,29px) Georgia;margin:0 0 44px}
-.rack{position:relative;width:min(1080px,94%);margin:auto;box-shadow:0 5px 8px black,0 27px 65px #0009}
+.sub{font:italic clamp(20px,2vw,29px) Georgia}
+.rack{display:block;width:min(1080px,94%);margin:auto;box-shadow:0 5px 8px black,0 27px 65px #0009;cursor:zoom-in}
+.rack:before,.rack:after{pointer-events:none}
 .rack:before,.rack:after{content:"";position:absolute;width:49%;height:3px;top:0;left:1%;background:linear-gradient(90deg,transparent,#ff635866,#fff6ed,#ff716599,transparent);filter:drop-shadow(0 0 7px #ff9a80)}
 .rack:after{top:auto;bottom:0;left:60%;width:36%}
-.actions{display:flex;justify-content:center;gap:14px;margin:42px auto 0;flex-wrap:wrap}
-button{cursor:pointer;font:bold 15px Arial;padding:16px 24px;border-radius:4px;border:1px solid #725056;background:#120b0c;color:inherit}
+.offer{margin:30px auto 26px;width:min(760px,94%)}
+.offer h2,.actions,.price{display:flex;align-items:center;justify-content:center;gap:16px}
+.offer h2{font:bold 14px/1.4 Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;color:#ffdbac;margin:0 0 16px}
+.offer h2:before,.offer h2:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#f3af79)}
+.offer h2:after{transform:rotate(180deg)}
+.actions{flex-wrap:wrap}
+.price{line-height:1}
+.price s{font-size:19px;color:#e3c5bd;text-decoration-thickness:2px}
+.price strong{font-size:clamp(48px,5vw,64px);letter-spacing:-.055em;color:#fff6ed}
+.price small{font-size:.4em;letter-spacing:0}
+.discount{font:bold italic 22px/1 Arial;color:#2b0606;background:linear-gradient(115deg,#ffd195,#fff0c6,#ffc47f);padding:9px 13px;transform:rotate(-5deg);border-radius:4px;box-shadow:0 4px 16px #ff95552b}
+.order{margin:14px 0 0;font-size:14px;color:#f4dbd4}
+.order s{color:#d5b7b5;margin-right:6px}
+.order strong{font-size:1.15em;color:#fff6ed}
+.platforms{margin:4px 12px 0;font-size:13px;color:#e6cbc5;text-wrap:balance}
+button,.primary{cursor:pointer;font:bold 15px Arial;padding:16px 24px;border-radius:4px;border:1px solid #725056;background:#120b0c;color:inherit}
 button:hover{border-color:#ff6262}
-.primary{background:#b91020;border-color:#ed3042;color:white}
-.primary:hover{background:#d31828}
+.primary{background:linear-gradient(#df182b,#a80512);border-color:#ff6363;color:white;box-shadow:0 5px 24px #ff172840;min-width:160px}
+.primary:hover{background:#d31828;color:white}
 dialog{padding:0;background:black;border:0;overflow:visible}
 video{display:block;width:min(90vw,46vh);max-height:83vh}
 dialog::backdrop{background:#030202ef}
 dialog button{position:absolute;right:2px;top:-42px;padding:8px 13px;background:#241619}
-@media(max-width:720px){
-header,footer{font-size:10px;letter-spacing:.09em}.hero{padding:35px 0 48px}.logo{width:180px}
-button{padding:14px;font-size:14px}.actions{margin-top:32px;gap:9px}
-.sub{margin-bottom:34px}.rack{width:98%}
+html:has(#preview[open]){overflow:hidden}
+#preview{width:min(96vw,1800px,240dvh);max-width:none;max-height:none}
+#preview .pan{overflow-x:auto;overscroll-behavior-x:contain}
+#preview [data-rack]{min-width:min(760px,235dvh)}
+#preview::backdrop{cursor:zoom-out}
+@media(max-width:800px){
+header,footer{font-size:10px;letter-spacing:.09em}.hero{padding:20px 0 48px}.logo{width:150px}
+button,.primary{padding:14px 8px;font-size:14px;min-width:0;flex:1}
+.offer{max-width:420px;margin-top:24px}.offer h2{font-size:12px;letter-spacing:.15em;gap:8px}
+.actions{gap:8px}.price{width:100%;margin-bottom:10px;gap:12px}.rack{width:98%}
+.discount{font-size:18px}.price s{font-size:16px}.order{font-size:13px}
 }
 </style>
 </head>
 <body>
-<header><a href="../index.html#tools">← Ed Studios / Tools</a><span>VST3 · Mono + estéreo</span></header>
+<header><a href="../black-pearl/index.html">← Black Pearl Plugins</a><span>VST3 · Mono + estéreo</span></header>
 <main>
 <section class="hero">
 <img class="logo" src="ix-trezzor/IX.png" alt="IX Advenom">
 <h1><img src="ix-trezzor/title.svg" alt="IX-Trezzor"></h1>
 <div class="sub">Compresor de dinámica</div>
-<div class="rack"><a href="ix-trezzor/Rack.png" aria-label="Ampliar panel de IX-Trezzor"><img src="ix-trezzor/Rack.png" width="1180" style="height:auto" alt="Rack de IX-Trezzor con medidor de reducción de ganancia y cinco perillas"></a></div>
-<div class="actions"><button class="primary" id="show">▶ &nbsp; Ver intro · 15 s</button></div>
+<section class="offer">
+    <h2>Oferta de lanzamiento</h2>
+    <div class="actions">
+        <div class="price">
+            <span class="discount" aria-label="50 % de descuento">−50%</span>
+            <s aria-label="Antes 20 USD">20 USD</s>
+            <strong aria-label="Ahora 10 USD">10 <small>USD</small></strong>
+        </div>
+        <a class="primary" href="ix-trezzor/compra.html">Comprar ahora</a>
+        <button id="show">▶ &nbsp; Ver intro · 15 s</button>
+    </div>
+    <p class="order"><s>$400 MXN</s> <strong>$200 MXN</strong> · SPEI o Bitcoin</p>
+    <p class="platforms">Windows x64 y Mac</p>
+</section>
+<section class="demo" aria-labelledby="demo-title">
+    <div class="demo-heading">
+        <h2 id="demo-title">Prueba de sonido</h2>
+        <span id="demo-status" role="status">Alterna entre OFF y ON mientras escuchas.</span>
+    </div>
+    <div class="transport">
+        <button id="play" type="button" aria-label="Reproducir prueba">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/></svg>
+        </button>
+        <div class="timeline">
+            <div class="wave">
+                <input type="range" id="seek" aria-label="Posición de la prueba" min="0" max="26.482771" step="0.01" value="0">
+            </div>
+            <span class="time"><span id="elapsed">0:00</span> / 0:26</span>
+        </div>
+        <button id="loop" type="button" aria-label="Repetir prueba" aria-pressed="false" title="Repetir prueba">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2l4 4-4 4M22 6H7a4 4 0 0 0-4 4v2m3 10-4-4 4-4m-4 4h15a4 4 0 0 0 4-4v-2"/></svg>
+        </button>
+        <div class="comparison" role="group" aria-label="Compresor">
+            <button type="button" aria-pressed="true">OFF <span>Original</span></button>
+            <button type="button" aria-pressed="false">ON <span>IX-Trezzor</span></button>
+        </div>
+    </div>
+</section>
+<a class="rack" data-rack href="ix-trezzor/Rack.png" aria-haspopup="dialog" aria-label="Ampliar panel de IX-Trezzor"><img src="ix-trezzor/Rack.png" width="1180" height="360" alt="Rack de IX-Trezzor con medidor de reducción de ganancia y cinco perillas"></a>
 </section>
 </main>
-<footer><a href="../index.html#tools">← Volver a Tools</a><span>IX-Trezzor · v0.1.0 experimental</span></footer>
+<footer><a href="../index.html#tools">← Volver a Tools</a><span>IX-Trezzor · v1.0.0</span></footer>
 <dialog aria-label="Intro de IX-Trezzor"><video muted controls playsinline preload="none" poster="ix-trezzor/Historia.png" src="ix-trezzor/IX-Trezzor-Intro.mp4"></video><button id="close">Cerrar ×</button></dialog>
+<dialog id="preview" aria-label="Panel ampliado de IX-Trezzor">
+    <button type="button" autofocus>Cerrar ×</button>
+    <div class="pan">
+        <div data-rack><img src="ix-trezzor/Rack.png" width="1180" height="360" alt="Panel ampliado de IX-Trezzor"></div>
+    </div>
+</dialog>
 <script>
 const modal=document.querySelector('dialog'), film=document.querySelector('video');
 document.querySelector('#show').onclick=()=>{modal.showModal();film.currentTime=0;film.play().catch(()=>{});};
 document.querySelector('#close').onclick=()=>modal.close();
 modal.onclose=()=>film.pause();
+
+const preview = document.querySelector('#preview');
+const pan = preview.querySelector('.pan');
+document.querySelector('.rack').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const position = event.detail ? (event.clientX - bounds.left) / bounds.width : .5;
+    preview.showModal();
+    pan.scrollLeft = position * pan.scrollWidth - pan.clientWidth / 2;
+});
+preview.querySelector('button').onclick = () => preview.close();
+preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+});
 </script>
 </body></html>
 

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Comprar IX-Trezzor · Black Pearl Plugins</title>
+<link rel="stylesheet" href="compra.css">
+</head>
+<body>
+<header>
+    <a href="../IX-Trezzor.html">← Volver a IX-Trezzor</a>
+    <a href="../../black-pearl/index.html">Black Pearl Plugins</a>
+</header>
+<main>
+    <div class="summary">
+        <p class="label">Suite IX Advenom</p>
+        <h1><img src="title.svg" alt="IX-Trezzor"></h1>
+        <p class="subtitle">Compresor VST3 para Windows x64 y Mac</p>
+        <img class="rack" src="Rack.png" width="1180" height="360" alt="Panel de IX-Trezzor">
+        <div class="offer">Oferta de lanzamiento <b>−50%</b></div>
+        <div class="total">
+            <span>Total a pagar</span>
+            <div class="prices"><s aria-label="Precio anterior, 400 pesos mexicanos">$400 MXN</s> <strong>$200 MXN</strong></div>
+        </div>
+    </div>
+    <div class="steps">
+        <section>
+            <h2 id="payment"><span>1</span> Elige cómo pagar</h2>
+            <div class="methods" role="group" aria-labelledby="payment">
+                <button type="button" aria-pressed="true" aria-controls="spei">SPEI</button>
+                <button type="button" aria-pressed="false" aria-controls="bitcoin"><span aria-hidden="true">₿</span> Bitcoin</button>
+            </div>
+            <div id="spei">
+                <p>Transfiere $200 MXN desde tu app bancaria y guarda el comprobante.</p>
+                <div class="account">
+                    <div>
+                        <span class="label">CLABE</span>
+                        <strong id="clabe">722969010752834548</strong>
+                    </div>
+                    <button type="button" class="copy" aria-label="Copiar CLABE">Copiar</button>
+                    <dl class="recipient">
+                        <div><dt class="label">Banco</dt><dd>Mercado Pago</dd></div>
+                        <div><dt class="label">Titular</dt><dd>Eduardo</dd></div>
+                    </dl>
+                </div>
+            </div>
+            <div id="bitcoin" hidden>
+                <p>Envía el equivalente a $200 MXN en BTC por la red Bitcoin. Ingresa el monto en tu billetera y guarda el comprobante.</p>
+                <div class="account">
+                    <div>
+                        <span class="label">Dirección de Bitcoin</span>
+                        <strong id="address">3JTTdK6RDn8U4tndjtDgfFNaQMr9KkkpLP</strong>
+                    </div>
+                    <button type="button" class="copy" aria-label="Copiar dirección de Bitcoin">Copiar</button>
+                </div>
+                <a id="wallet">Abrir en mi billetera ↗</a>
+            </div>
+            <div id="status" role="status"></div>
+        </section>
+        <section>
+            <h2><span>2</span> Envía tu comprobante</h2>
+            <p>Elige WhatsApp o correo y adjunta el comprobante antes de enviar el mensaje.</p>
+            <form>
+                <div class="actions">
+                    <button type="submit" value="wa">WhatsApp ↗</button>
+                    <button type="submit" value="mail">edstudioscontact@gmail.com</button>
+                </div>
+                <label for="email">Correo para recibir IX-Trezzor <span>(opcional)</span></label>
+                <input id="email" type="email" autocomplete="email" placeholder="tu@correo.com" maxlength="254" aria-describedby="hint">
+                <p id="hint">Si lo escribes aquí, lo incluiremos en tu mensaje para enviarte el plugin y la licencia cuando confirmemos el pago.</p>
+            </form>
+        </section>
+    </div>
+</main>
+<footer>
+    <span>Soporte y licencias</span>
+    <button id="support" type="button">Contactar por WhatsApp ↗</button>
+</footer>
+<script>
+const feedback = document.querySelector('#status');
+const methods = document.querySelectorAll('.methods button');
+const bitcoin = document.querySelector('#bitcoin');
+document.querySelector('#wallet').href = 'bitcoin:' + document.querySelector('#address').textContent;
+for (const method of methods) {
+    method.addEventListener('click', () => {
+        for (const option of methods) {
+            option.setAttribute('aria-pressed', String(option === method));
+            document.getElementById(option.getAttribute('aria-controls')).hidden = option !== method;
+        }
+        feedback.textContent = '';
+    });
+}
+
+document.querySelectorAll('.copy').forEach(copy => copy.addEventListener('click', async () => {
+    const value = copy.parentElement.querySelector('strong');
+    try {
+        await navigator.clipboard.writeText(value.textContent);
+        feedback.textContent = value.id === 'clabe' ? 'CLABE copiada' : 'Dirección copiada';
+    } catch {
+        const range = document.createRange();
+        range.selectNodeContents(value);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        feedback.textContent = 'Copia el texto seleccionado.';
+    }
+}));
+
+function openWhatsApp(message) {
+    const url = new URL('https://wa.me/528712205013');
+    url.searchParams.set('text', message);
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+}
+
+document.querySelector('#support').addEventListener('click', () => openWhatsApp('Quiero el IX-Trezzor'));
+document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const email = document.querySelector('#email').value.trim();
+    const payment = bitcoin.hidden ? '$200 MXN por SPEI' : 'el equivalente a $200 MXN en Bitcoin';
+    let message = 'Quiero el IX-Trezzor\n\nAdjunto el comprobante de pago por ' + payment + '.';
+    if (email) message += '\nMi correo para recibir el plugin y la licencia es ' + email;
+    if (event.submitter?.value === 'wa') {
+        openWhatsApp(message);
+    } else {
+        const mail = 'mailto:' + document.querySelector('[value="mail"]').textContent.trim();
+        location.href = mail + '?subject=Comprobante%20de%20IX-Trezzor&body=' + encodeURIComponent(message);
+    }
+});
+</script>
+</body>
+</html>
