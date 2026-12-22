@@ -141,7 +141,7 @@
         try { sessionStorage.removeItem(sessionKey); } catch {}
         for (const part of document.cookie.split(';')) {
             const name = part.trim().split('=')[0];
-            if (/^edstudio_?[a-zA-Z0-9_]+$/.test(name)) {
+            if (/^edstudio_+ga(?:_[a-zA-Z0-9_-]+)?$/.test(name)) {
                 document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
             }
         }
@@ -158,11 +158,19 @@
             '*{box-sizing:border-box}[hidden]{display:none!important}section{background:#0e1c2b;border:1px solid #56728d;border-radius:14px;box-shadow:0 5px 32px #0005;padding:16px;width:min(365px,100%);max-height:55svh;overflow:auto}' +
             'p{margin:.45rem 0 1rem;color:#d1e1ef}strong{font-size:16px}.buttons{display:flex;gap:10px;flex-wrap:wrap}' +
             'button{border:1px solid #8db3ce;padding:8px 13px;cursor:pointer;border-radius:8px;color:#f8fbff;background:#13283d;font:600 14px/1.35 system-ui,sans-serif;flex:auto;min-height:40px}' +
-            'button:hover{background:#204667}button:focus-visible{outline:3px solid #7de6ff;outline-offset:3px}#change{padding:5px 10px;font-size:12px;min-height:32px}' +
+            'button:hover{background:#204667}:focus-visible{outline:3px solid #7de6ff;outline-offset:3px}#change{padding:5px 10px;font-size:12px;min-height:32px}' +
+            'details{margin-top:12px}summary{cursor:pointer;font-weight:600}summary,a{color:#9fe6ff}a{overflow-wrap:anywhere}details p{margin:.6rem 0}' +
             '</style><button id="change" type="button">Métricas</button>' +
             '<section role="region" aria-label="Preferencias de medición" hidden><strong>¿Permites medir esta visita?</strong>' +
-            '<p>Ed Studios usa Google Analytics y cookies opcionales para saber cómo llegas y qué consultas. Sin publicidad personalizada. Puedes cambiar tu decisión en «Métricas».</p>' +
-            '<div class="buttons"><button id="accept" type="button">Aceptar</button><button id="deny" type="button">Rechazar</button></div></section>';
+            '<p>Con tu permiso, Ed Studios usa Google Analytics y cookies para saber cómo llegas y qué consultas. Puedes cambiar tu decisión en «Métricas».</p>' +
+            '<div class="buttons"><button id="accept" type="button">Aceptar</button><button id="deny" type="button">Rechazar</button></div>' +
+            '<details><summary>Privacidad y uso de cookies</summary>' +
+            '<p>Si aceptas, Google recibe información técnica del navegador, identificadores de cookies, la página visitada, el origen conocido y acciones como escuchar una demo o abrir el contacto. Usamos los informes para mejorar los contenidos y los servicios. Desactivamos la personalización de anuncios en esta etiqueta.</p>' +
+            '<p>Los eventos que preparamos no incluyen el texto de correos, archivos ni comprobantes de pago. Los reproductores de terceros funcionan por separado.</p>' +
+            '<p>Tu elección se guarda en este navegador hasta que la cambies o borres los datos del sitio. Configuramos las cookies de medición por 90 días renovables y recordamos la fuente durante 30 minutos de inactividad en esta pestaña.</p>' +
+            '<p>Rechazar permite seguir usando la web. Retirar el permiso detiene la medición y elimina las cookies de esta etiqueta en este navegador. No borra datos ya enviados.</p>' +
+            '<p><a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Cómo usa Google los datos</a> · <a href="mailto:edstudioscontact@gmail.com?subject=Privacidad">Consultar a Ed Studios</a></p>' +
+            '</details></section>';
         document.body.append(host);
         const toggle = ui.querySelector('#change');
         const panel = ui.querySelector('section');
@@ -170,6 +178,8 @@
         const deny = ui.querySelector('#deny');
         render = (open = !choice) => {
             panel.hidden = !open;
+            if (!open) panel.querySelector('details').open = false;
+            if (open) panel.scrollTop = 0;
             toggle.hidden = open;
             deny.textContent = choice === 'si' ? 'Retirar permiso' : 'Rechazar';
             toggle.setAttribute('aria-label', choice === 'si' ? 'Métricas activadas. Cambiar preferencia' : 'Métricas desactivadas. Cambiar preferencia');
