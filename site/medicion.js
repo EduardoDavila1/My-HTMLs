@@ -1,7 +1,7 @@
 // Medición opcional de Ed Studios. Configuración desde .github/configure_seo.py.
 (() => {
     'use strict';
-    const measurementId = '';
+    const measurementId = 'G-PNH0MK14V0';
     const origin = 'https://edstudiosanimation.com';
     const section = document.currentScript.dataset.page;
     const canonical = document.querySelector('link[rel="canonical"]')?.href;
