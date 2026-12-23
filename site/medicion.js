@@ -82,9 +82,9 @@
     }
 
     const once = new Set();
-    function unique(name, data) {
-        if (active && !once.has(name)) {
-            once.add(name);
+    function unique(name, data, key = name) {
+        if (active && !once.has(key)) {
+            once.add(key);
             send(name, data);
         }
     }
@@ -111,7 +111,6 @@
             ad_user_data: 'denied', ad_personalization: 'denied',
         });
         gtag('consent', 'update', {analytics_storage: 'granted'});
-        gtag('js', new Date());
         const config = {
             send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
             cookie_prefix: 'edstudio', cookie_domain: 'none', cookie_expires: 60 * 60 * 24 * 90,
@@ -122,6 +121,10 @@
             config.campaign_medium = attribution.group;
             config.campaign_name = attribution.campaign;
         }
+        // La etiqueta puede inicializar el destino al recibir «js», antes de procesar «config».
+        // Desde el primer instante usa solo la URL limpia y espera nuestra única vista manual.
+        gtag('set', config);
+        gtag('js', new Date());
         gtag('config', measurementId, config);
         const script = document.createElement('script');
         script.async = true;
@@ -234,9 +237,10 @@
         const link = event.target.closest('a[href]');
         if (!link) return;
         if (link.protocol === 'mailto:') {
-            const interest = section === 'ix_trezzor' ? 'plugin' : section === 'perla_negra' ? 'sesion' :
+            const interest = section === 'ix_trezzor' ? 'plugin' :
+                section === 'perla_negra' && link.closest('#cotizar') ? 'sesion' :
                 section === 'estudio' ? 'estudio' : 'video';
-            unique('contact_click', {ed_interes: interest});
+            unique('contact_click', {ed_interes: interest}, 'contact_click:' + interest);
         } else if (link.origin === origin && link.pathname === '/tools/ix-trezzor/compra.html') {
             const item = offer();
             if (item) unique('begin_checkout', item);

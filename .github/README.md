@@ -37,19 +37,24 @@ Las páginas públicas requieren un enlace HTML desde el catálogo o desde otra 
 
 Si sustituyes las grabaciones, ejecuta `python .github/demo_wave.py` para generar las gráficas. Revisa la duración y los picos, mide otra vez la sonoridad integrada de cada archivo con `ffmpeg -i ARCHIVO.wav -af ebur128 -f null -` y actualiza la ficha y la guía antes de regenerar los índices.
 
-## Conectar Google Analytics 4
+## Google Analytics 4 de Ed Studios
 
-1. Abre [Analytics](https://analytics.google.com/) con la cuenta del estudio. Revisa en Administrar → Flujos de datos si ya existe un flujo web para `https://edstudiosanimation.com/`. Usa el identificador de medición que empieza por G-. Evita crear un duplicado. En un flujo nuevo dedicado a esta web, desactiva la [medición mejorada](https://support.google.com/analytics/answer/9216061?hl=es) para evitar parámetros automáticos de enlaces salientes, formularios, búsquedas y videos. Si el flujo se comparte, revisa antes a qué otros sitios afectaría el cambio.
-2. En la raíz del repositorio, consulta el estado local o escribe el identificador público. Sustituye el ejemplo entre comillas. Nunca guardes aquí claves de API, credenciales, códigos de acceso ni secretos del protocolo de medición.
+La versión de revisión ya incluye el ID público del flujo **Ed Studios · Web** para `https://edstudiosanimation.com/`. En [Analytics](https://analytics.google.com/) selecciona la propiedad **Ed Studios · edstudiosanimation.com**. Se configuró para la hora de Monterrey y pesos mexicanos. La recepción de visitas en el dominio se comprueba después de publicar.
 
-```powershell
-python .github/configure_seo.py
-python .github/configure_seo.py --ga4 "G-REEMPLAZAR_CON_EL_ID"
-```
+- En Administrar → Flujos de datos, la [medición mejorada](https://support.google.com/analytics/answer/9216061?hl=es) está desactivada. La web envía una vista manual con la URL canónica. Conserva la configuración global de `gtag('set', …)` antes de `gtag('js', …)`. En las pruebas, cambiar el orden produjo una segunda vista con la URL completa y las cookies predeterminadas.
+- En Administrar → Definiciones personalizadas ya existen cinco [dimensiones de evento](https://support.google.com/analytics/answer/14239696?hl=es). Sus parámetros son `ed_pagina`, `ed_canal`, `ed_fuente`, `ed_campana` y `ed_interes`. Para analizar qué trae clientes, cruza la fuente y la página con el nombre del evento en Explorar.
+- En Administrar → Eventos ya figuran `begin_checkout` y `contact_click` como eventos clave, cada uno una vez por sesión y sin importe predeterminado. El primero lleva el precio ofertado. El segundo distingue entre plugin, sesión musical, estudio y video. Compara la intención con los pagos y los mensajes que efectivamente llegaron.
+- La etiqueta solo se carga en el dominio HTTPS exacto con el permiso de la persona. El Index respeta una elección previa y conserva su presentación. Las instrucciones de pago, invitaciones, alias, Alpha Check y Specter quedan fuera. GPC y DNT deshabilitan la medición. Retirar el permiso detiene la etiqueta y elimina sus cookies en ese navegador.
 
-3. En Administrar → Definiciones personalizadas, crea cinco [dimensiones de evento](https://support.google.com/analytics/answer/14240153?hl=es). Usa como parámetros `ed_pagina`, `ed_canal`, `ed_fuente`, `ed_campana` y `ed_interes`. Las etiquetas visibles pueden ser Página, Canal, Fuente, Campaña e Interés de Ed Studios.
-4. El módulo solo carga Google en el dominio HTTPS exacto después de aceptar «Métricas». La portada respeta una elección previa sin mostrar avisos. El pago, las invitaciones, los alias, Alpha Check y Specter quedan fuera. Al rechazar o retirar se detiene la medición. GPC y DNT también la deshabilitan. Las referencias conocidas se limitan a dominios, y la ubicación de cada página a su URL canónica. Para apagar la integración desde el sitio, ejecuta `python .github/configure_seo.py --off` y publica la versión actualizada.
-5. Tras publicar, abre la ficha de IX-Trezzor en una sesión nueva, acepta y comprueba en **Tiempo real** una vista de página y `view_item`. Reproduce OFF y ON para ver `demo_start` y `demo_compare`. El clic de compra genera `begin_checkout`. El clic de correo genera `contact_click`. Considera ambos eventos de intención. Contrasta ventas con pagos confirmados y consultas con mensajes recibidos. Evita sumar precios de productos vistos como ingresos.
+### Comprobación al publicar
+
+1. Abre la ficha del plugin en una sesión nueva, acepta «Métricas» y revisa en **Tiempo real** una sola vista y `view_item`. Prueba OFF y ON con sonido para ver `demo_start` y `demo_compare`.
+2. Abre las instrucciones de compra y comprueba `begin_checkout` sin hacer un pago. En otra visita, elige un enlace de contacto para comprobar `contact_click`. Puedes cerrar el borrador sin enviarlo.
+3. En una sesión independiente rechaza la medición y comprueba que la web siga operativa y no solicite la etiqueta de Analytics. Repite al retirar el permiso en una sesión que ya lo hubiera concedido.
+
+### Mantenimiento opcional
+
+Para ver el estado local usa `python .github/configure_seo.py`. Solo si cambias de flujo, ejecuta `python .github/configure_seo.py --ga4 "G-REEMPLAZAR_CON_EL_ID"` con el ID de medición real. Para desactivar la integración usa `python .github/configure_seo.py --off`. Los cambios aplican al dominio en la siguiente publicación. Mantén cualquier clave, contraseña o secreto del protocolo de medición fuera del sitio.
 
 ## Verificación de buscadores y dominio
 

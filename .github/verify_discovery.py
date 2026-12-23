@@ -51,6 +51,21 @@ def check_video(name, data, page, errors):
         errors.append(f'{name}: duración de video no válida')
 
 
+def check_measurement(code, errors):
+    values = re.findall(SCRIPT, code)
+    if len(values) != 1 or (values[0] and not re.fullmatch(GA_ID, values[0])):
+        errors.append('Identificador de medición inválido')
+    if re.search(r"""['"](purchase|generate_lead)['"]""", code):
+        errors.append('Un clic no confirma un pago ni la recepción de un mensaje')
+    # La etiqueta puede abrir una vista con la URL original en cuanto procesa «js».
+    # Evita que un cambio de orden reactive esa vista y duplique la que emite el sitio.
+    commands = re.findall(r"""gtag\(\s*['"](set|js|config)['"]""", code)
+    views = re.findall(r"""send\(\s*['"]page_view['"]""", code)
+    if (commands != ['set', 'js', 'config'] or len(views) != 1
+            or not re.search(r'send_page_view\s*:\s*false\b', code)):
+        errors.append('Revisa el inicio de Analytics. Antes de js debe desactivarse la vista automática')
+
+
 def verify_discovery(root, base, pages, public_urls, errors):
     allowed = {file_name(url) for url in public_urls}
     distance = graph(pages, 'index.html', base)
@@ -113,12 +128,7 @@ def verify_discovery(root, base, pages, public_urls, errors):
             if kind == 'WebSite' and not (root / file_name(data['publisher']['logo'])).is_file():
                 errors.append('El logo del estudio no se encuentra en el paquete')
 
-    code = (root / 'site/medicion.js').read_text(encoding='utf-8')
-    values = re.findall(SCRIPT, code)
-    if len(values) != 1 or (values[0] and not re.fullmatch(GA_ID, values[0])):
-        errors.append('Identificador de medición inválido')
-    if re.search(r"""['"]purchase['"]""", code):
-        errors.append('Revisar la medición de ventas. La página no puede confirmar el pago')
+    check_measurement((root / 'site/medicion.js').read_text(encoding='utf-8'), errors)
     if any(key not in event_ids for key in ('ix_trezzor', 'estudio', 'perla_negra', 'guia_compresion')):
         errors.append('Falta la medición opcional en una página de conversión')
     print(f'Enlaces HTML · {len(allowed & distance.keys())}/{len(allowed)} destinos · '
