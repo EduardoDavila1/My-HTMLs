@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ed’s Hub | Ed Studios · Animación, videoclips y audio</title>
-    <meta name="description" content="Explora el portafolio de animación y producción audiovisual de Ed Studios, la música de IX Advenom y los plugins de Black Pearl.">
+    <title>Ed Studios | Videoclips, animación y producción audiovisual</title>
+    <meta name="description" content="Cotiza un videoclip animado, un video para tu empresa o una sesión en vivo con Ed Studios. Explora proyectos y prueba el compresor VST3 IX-Trezzor.">
     <link rel="canonical" href="https://edstudiosanimation.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_MX">
     <meta property="og:site_name" content="Ed Studios">
-    <meta property="og:title" content="Ed’s Hub | Ed Studios · Animación, videoclips y audio">
-    <meta property="og:description" content="Explora el portafolio de animación y producción audiovisual de Ed Studios, la música de IX Advenom y los plugins de Black Pearl.">
+    <meta property="og:title" content="Ed Studios | Videoclips, animación y producción audiovisual">
+    <meta property="og:description" content="Cotiza un videoclip animado, un video para tu empresa o una sesión en vivo con Ed Studios. Explora proyectos y prueba el compresor VST3 IX-Trezzor.">
     <meta property="og:url" content="https://edstudiosanimation.com/">
     <meta property="og:image" content="https://edstudiosanimation.com/site/share/studio.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Ed’s Hub | Ed Studios · Animación, videoclips y audio">
+    <meta property="og:image:alt" content="Ed Studios | Videoclips, animación y producción audiovisual">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
     {
@@ -96,13 +96,13 @@
             position: relative;
             flex:none;
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 32px;
             transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
         }
 
         h1#dynamic-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 6rem;
+            font-size: clamp(4rem,7vw,5.5rem);
             font-weight: 700;
             letter-spacing: 2px;
             margin-bottom: 10px;
@@ -133,13 +133,20 @@
         }
 
         p.subtitle {
-            color: #b0c4de;
-            font-size: 1.4rem;
-            letter-spacing: 4px;
-            opacity: 0.9;
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(77, 184, 255, 0.3);
+            color: #d6e8fc;
+            font-size: 1.32rem;
+            line-height: 1.25;
+            font-weight: 600;
         }
+        .hub-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px }
+        .hub-actions a {
+            display:grid; place-items:center; padding:10px 16px; min-height:44px;
+            color:#a5e1ff; background:#09182b; border:1px solid #4585b2;
+            border-radius:12px; font-size:1.08rem; font-weight:700; text-decoration:none;
+        }
+        .hub-actions a:first-child { color:#041627; background:#7dd8ff; border-color:#7dd8ff }
+        .hub-actions a:hover { filter:brightness(1.2) }
+        .hub-actions a:focus-visible { outline:2px solid white; outline-offset:4px }
 
         /* --- VISTA DE ICONOS --- */
         #icon-menu {
@@ -147,7 +154,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 25px;
-            max-width: 1100px;
+            max-width: 660px;
             transition: opacity var(--transition-speed) ease, transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
         }
@@ -273,7 +280,7 @@
 
         .grid-links {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
             gap: 15px;
             width: 100%;
         }
@@ -283,6 +290,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
+            overflow-wrap: anywhere;
             padding: 15px;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -378,7 +386,9 @@
             .hub-brands { margin-bottom:4px }
             .hub-brand { width:clamp(100px,16svh,146px); opacity:.4 }
             h1#dynamic-title { font-size:clamp(2.55rem,6.6svh,3.5rem); margin-bottom:5px }
-            p.subtitle { font-size:clamp(.8rem,3.5vw,1rem); letter-spacing:1.5px; text-wrap:balance }
+            p.subtitle { font-size:clamp(1rem,4.5vw,1.15rem); text-wrap:balance }
+            .hub-actions { gap:7px; margin-top:12px }
+            .hub-actions a { font-size:clamp(.9rem,4.1vw,1.05rem); padding:9px 10px }
             #icon-menu { width:100%; max-width:350px; gap:clamp(9px,1.6svh,14px) }
             .category-card { width:calc(50% - 8px); height:clamp(68px,11.6svh,108px); border-radius:16px }
             .category-card i { font-size:clamp(1.6rem,4.3svh,2.4rem); margin-bottom:6px }
@@ -388,9 +398,11 @@
             .hub-brands { --brand-gap:24px; display:contents }
             .hub-brand { position:absolute; width:100px }
             h1#dynamic-title { font-size:2.6rem; margin-bottom:3px }
-            p.subtitle { font-size:.8rem; letter-spacing:1px }
+            p.subtitle { font-size:1rem }
+            .hub-actions { margin-top:6px }
+            .hub-actions a { font-size:.92rem; padding:6px 9px }
             #icon-menu { max-width:760px; width:100%; gap:10px }
-            .category-card { width:calc(20% - 9px); height:clamp(74px,24svh,105px) }
+            .category-card { width:calc(25% - 9px); height:clamp(74px,24svh,105px) }
             .category-card i { font-size:1.8rem; margin-bottom:6px }
             .category-card span { font-size:.73rem; letter-spacing:.5px }
         }
@@ -451,53 +463,49 @@
     <div id="ui-container">
         <header id="main-header">
             <div class="hub-brands">
-                <a class="hub-brand" id="studio" tabindex="0" href="https://edstudioscontact.myportfolio.com/" aria-label="Ver portafolio de Ed Studios"></a>
+                <a class="hub-brand" id="studio" tabindex="0" href="estudio/index.html" aria-label="Ver servicios y proyectos de Ed Studios"></a>
                 <a class="hub-brand" id="pearl" tabindex="0" href="black-pearl/index.html" aria-label="Viajar a Black Pearl Plugins"></a>
             </div>
-            <h1 id="dynamic-title">Ed's Hub</h1>
-            <p class="subtitle">Módulos de Control de Proyectos</p>
+            <h1 id="dynamic-title">Ed Studios</h1>
+            <p class="subtitle">Videoclips, animación y sesiones en vivo<br>para artistas, bandas y empresas</p>
+            <nav class="hub-actions" aria-label="Servicios y audio">
+                <a href="estudio/index.html#contacto">Cotizar un proyecto</a>
+                <a href="tools/IX-Trezzor.html#prueba">Probar IX-Trezzor</a>
+            </nav>
         </header>
 
-        <div id="icon-menu">
+        <div id="icon-menu" role="group" aria-label="Ed’s Hub">
+            <a class="category-card" href="estudio/index.html">
+                <i aria-hidden="true" class="fas fa-clapperboard"></i>
+                <span>Estudio</span>
+            </a>
             <button type="button" class="category-card" data-category="Music Videos" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-video"></i>
-                <span>Music Videos</span>
+                <span>Videoclips</span>
             </button>
             <button type="button" class="category-card" data-category="IA" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-robot"></i>
-                <span>IA</span>
+                <span>Video con IA</span>
             </button>
             <button type="button" class="category-card" data-category="Motion Graphics" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-bezier-curve"></i>
-                <span>Motion</span>
+                <span>Animación</span>
             </button>
             <button type="button" class="category-card" data-category="Web" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-code"></i>
-                <span>Web</span>
+                <span>Specter</span>
             </button>
             <button type="button" class="category-card" data-category="My Music" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-music"></i>
-                <span>My Music</span>
-            </button>
-            <button type="button" class="category-card" data-category="Games" aria-controls="project-view">
-                <i aria-hidden="true" class="fas fa-gamepad"></i>
-                <span>Games</span>
+                <span>IX Advenom</span>
             </button>
             <button type="button" class="category-card" data-category="tools" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-tools"></i>
-                <span>Tools</span>
+                <span>Herramientas</span>
             </button>
             <button type="button" class="category-card" data-category="gaia" aria-controls="project-view">
                 <i aria-hidden="true" class="fas fa-globe"></i>
                 <span>Gaia</span>
-            </button>
-            <button type="button" class="category-card" data-category="Extras" aria-controls="project-view">
-                <i aria-hidden="true" class="fas fa-ellipsis-h"></i>
-                <span>Extras</span>
-            </button>
-            <button type="button" class="category-card" data-category="Agentic IA" aria-controls="project-view">
-                <i aria-hidden="true" class="fas fa-brain"></i>
-                <span>Agentic IA</span>
             </button>
         </div>
 
@@ -514,7 +522,7 @@
                     <a class="project-btn" href="Music%20Videos/YoungWonder.html">Young Wonder, de Space Facts Wax | Videoclip animado</a>
                     <a class="project-btn" href="Music%20Videos/the_gods_within_ourselves.html">Sireno · The Gods Within Ourselves | Visualizer musical</a>
                     <a class="project-btn" href="IA/Activo.html">ACTIVO SMMS | Video de software con motion graphics e IA</a>
-                    <a class="project-btn" href="Motion%20Graphics/en%20construccion.html">Videoclips animados y motion graphics para empresas</a>
+                    <a class="project-btn" href="Motion%20Graphics/animacion.html">Videoclips animados y motion graphics para empresas</a>
                     <a class="project-btn" href="Web/Insta.html">Comparar seguidores y seguidos de Instagram con JSON | Specter</a>
                     <a class="project-btn" href="My%20Music/IxAdvenom.html">IX Advenom | Banda de metal industrial de Torreón, México</a>
                     <a class="project-btn" href="tools/IX-Trezzor.html">IX-Trezzor | Compresor VST3 para Windows y Mac · $200 MXN</a>

@@ -95,7 +95,7 @@ def publish_directory(out, groups):
     sections = {
         'Estudio y contacto': ['index.html', 'estudio/index.html'],
         'Plugins y pruebas de mezcla': ['black-pearl/index.html', 'tools/IX-Trezzor.html'],
-        'Video, animación y sesiones en vivo': ['Motion Graphics/en construccion.html', 'tools/PerlaNegra.html'],
+        'Video, animación y sesiones en vivo': ['Motion Graphics/animacion.html', 'tools/PerlaNegra.html'],
         'Música y narrativa': ['My Music/IxAdvenom.html', 'gaia/Gaiaa.html'],
         'Herramientas y guías': [],
     }

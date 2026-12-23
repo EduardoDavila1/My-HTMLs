@@ -21,7 +21,7 @@ Abre [la vista previa](http://127.0.0.1:8765/). Para terminar, pulsa Ctrl+C en l
 ## Añadir páginas y actualizar contenido
 
 - Guarda la página directamente en la carpeta de la categoría. Respeta las mayúsculas y el nombre del archivo. El menú omite `index.html` y `404.html`. Extras utiliza la raíz. Tools mantiene IX-Trezzor en primer lugar.
-- Si una página debe aparecer en el mapa, añade una URL canónica HTTPS propia, título, descripción, etiquetas para redes e imagen. Para excluirla de buscadores usa `noindex`. El menú seguirá enlazando el archivo. Los archivos de un repositorio público son accesibles para cualquiera.
+- Si una página debe aparecer en el mapa, añade una URL canónica HTTPS propia, título, descripción, etiquetas para redes e imagen. Para excluirla de buscadores usa `noindex`. El menú se genera con las páginas del mapa y conserva los títulos de los proyectos. El paquete excluye Games, Agentic IA, Web salvo Insta.html y los archivos de LOCAL_ONLY en prepare_site.py. Revisa esa lista antes de publicar un proyecto nuevo en esas carpetas. Los archivos de un repositorio público son accesibles para cualquiera.
 - Edita los subtítulos de la historia en `gaia/historia.es.vtt` y los tiempos de sus capítulos en `gaia/Gaiaa.html`. La transcripción se obtiene de esa pista.
 - Al cambiar el precio, actualiza el precio visible y los datos de producto en `tools/IX-Trezzor.html`, además de la cantidad en `tools/ix-trezzor/compra.html`. La preparación extrae los dos FLAC de `tools/ix-trezzor/demo-audio.js`. Si sustituyes la demo, renueva también `original.wav` y `procesado.wav` con las mismas muestras, duración y nivel.
 
@@ -43,6 +43,7 @@ La versión de revisión ya incluye el ID público del flujo **Ed Studios · Web
 
 - En Administrar → Flujos de datos, la [medición mejorada](https://support.google.com/analytics/answer/9216061?hl=es) está desactivada. La web envía una vista manual con la URL canónica. Conserva la configuración global de `gtag('set', …)` antes de `gtag('js', …)`. En las pruebas, cambiar el orden produjo una segunda vista con la URL completa y las cookies predeterminadas.
 - En Administrar → Definiciones personalizadas ya existen cinco [dimensiones de evento](https://support.google.com/analytics/answer/14239696?hl=es). Sus parámetros son `ed_pagina`, `ed_canal`, `ed_fuente`, `ed_campana` y `ed_interes`. Para analizar qué trae clientes, cruza la fuente y la página con el nombre del evento en Explorar.
+- Desde la portada, `studio_click` registra el acceso a Estudio y `quote_click` el salto a la sección de cotización. Ambos requieren consentimiento.
 - En Administrar → Eventos ya figuran `begin_checkout` y `contact_click` como eventos clave, cada uno una vez por sesión y sin importe predeterminado. El primero lleva el precio ofertado. El segundo distingue entre plugin, sesión musical, estudio y video. Compara la intención con los pagos y los mensajes que efectivamente llegaron.
 - La etiqueta solo se carga en el dominio HTTPS exacto con el permiso de la persona. El Index respeta una elección previa y conserva su presentación. Las instrucciones de pago, invitaciones, alias, Alpha Check y Specter quedan fuera. GPC y DNT deshabilitan la medición. Retirar el permiso detiene la etiqueta y elimina sus cookies en ese navegador.
 

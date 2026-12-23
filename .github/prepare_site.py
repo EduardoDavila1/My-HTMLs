@@ -8,12 +8,13 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
-from discovery import publish_directory, publish_transcript
+from discovery import file_name, publish_directory, publish_transcript
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://' + (ROOT / 'CNAME').read_text().strip()
 TYPES = set('.html .css .js .mjs .svg .jpg .jpeg .png .gif .ico .webp .avif .woff .woff2 .ttf .otf .mp3 .mp4 .webm .ogg .wav .flac .vtt .srt .webmanifest'.split())
-SKIP = {'gaia/__manus__', 'gaia/assets'}
+SKIP = {'gaia/__manus__', 'gaia/assets', 'Games', 'Agentic IA'}
+LOCAL_ONLY = {'en construccion.html', 'gaia/INTEGRACION.html', 'tools/WM.html', 'tools/Ed.HTML'}
 
 
 def web_files():
@@ -24,6 +25,8 @@ def web_files():
     files = []
     for name in sorted(set(names)):
         path = Path(name)
+        if name in LOCAL_ONLY or (path.parts[0] == 'Web' and name != 'Web/Insta.html'):
+            continue
         if name == 'gaia/historia.local.js' or any(part.startswith('.') for part in path.parts):
             continue
         if any(folder.as_posix() in SKIP for folder in path.parents):
@@ -52,9 +55,8 @@ def projects(pages):
     return result
 
 
-def catalog_text(groups, published):
+def catalog_text(groups):
     return ('// Generado por .github/prepare_site.py a partir de las carpetas del hub.\n'
-            'window.edCatalogPublished = ' + json.dumps(published) + ';\n'
             'window.edProjects = ' + json.dumps(groups, ensure_ascii=False, indent=4) + ';\n')
 
 
@@ -104,7 +106,8 @@ def main():
     args = parser.parse_args()
     files = web_files()
     pages = [p for p in files if p.suffix.lower() == '.html']
-    groups = projects(pages)
+    xml = sitemap(pages)
+    groups = projects([Path(file_name(loc.text)) for loc in ET.fromstring(xml).findall('.//{*}loc')])
     out = ROOT
     if args.output:
         out = args.output.resolve()
@@ -124,8 +127,8 @@ def main():
             ');\n'
         )
         (out / 'gaia/historia.local.js').write_text(fallback, encoding='utf-8', newline='\n')
-    (out / 'site/catalog.js').write_text(catalog_text(groups, bool(args.output)), encoding='utf-8', newline='\n')
-    (out / 'sitemap.xml').write_text(sitemap(pages), encoding='utf-8', newline='\n')
+    (out / 'site/catalog.js').write_text(catalog_text(groups), encoding='utf-8', newline='\n')
+    (out / 'sitemap.xml').write_text(xml, encoding='utf-8', newline='\n')
     publish_directory(out, groups)
     publish_transcript(out)
     print(f'{len(pages)} páginas en {out}')

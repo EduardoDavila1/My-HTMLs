@@ -236,7 +236,10 @@
         if (!active || event.defaultPrevented || !event.isTrusted) return;
         const link = event.target.closest('a[href]');
         if (!link) return;
-        if (link.protocol === 'mailto:') {
+        if (section === 'inicio' && link.origin === origin && link.pathname === '/estudio/index.html') {
+            unique(link.hash === '#contacto' ? 'quote_click' : 'studio_click');
+        } else if (link.protocol === 'mailto:') {
+            if (new URL(link.href).searchParams.get('subject') === 'Privacidad') return;
             const interest = section === 'ix_trezzor' ? 'plugin' :
                 section === 'perla_negra' && link.closest('#cotizar') ? 'sesion' :
                 section === 'estudio' ? 'estudio' : 'video';

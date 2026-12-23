@@ -175,6 +175,11 @@ def verify(root):
             target = name if group == 'Extras' else f'{group}/{name}'
             if target not in pages:
                 errors.append(f'{group}: falta {target}')
+            elif pages[target].alias or pages[target].canonical not in expected:
+                errors.append(f'El catálogo debe enlazar una página pública directamente: {target}')
+    for link in ('estudio/index.html#contacto', 'tools/IX-Trezzor.html#prueba'):
+        if link not in pages['index.html'].anchors:
+            errors.append(f'Falta el acceso directo en la portada: {link}')
     if groups['tools'][0] != 'IX-Trezzor.html':
         errors.append('El acceso destacado de Tools debe ser IX-Trezzor')
     for path in ('tools/ix-trezzor/original.wav', 'tools/ix-trezzor/procesado.wav',
