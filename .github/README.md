@@ -86,4 +86,6 @@ Prueba el menú con teclado y con una pantalla estrecha. Comprueba la transició
 
 El flujo existente en `.github/workflows/static.yml` prepara y verifica el paquete al enviar cambios a `main` o al ejecutarlo manualmente. Comprueba en la configuración de GitHub Pages qué método de publicación está activo. La publicación directa desde una rama puede usar `_config.yml` y servir los archivos originales sin ejecutar la preparación. Revisa la redirección a HTTPS y la página 404 en el dominio tras publicar.
 
-Los archivos `subir.bat` y `subir_turbo.bat` preparan todos los archivos y envían `main`. No los ejecutes desde una rama de revisión esperando que publiquen esa rama. Revisa la rama y los cambios antes de decidir qué integrar en `main`.
+Los archivos `subir.bat` y `subir_turbo.bat` usan la misma comprobación de rama. Si estás fuera de `main`, avisan y dejan los cambios intactos. En `main` preparan todos los archivos del proyecto que Git no ignora. El modo normal pide un comentario si hay cambios y el modo turbo usa la fecha. Ambos se detienen ante errores y comparan la revisión local con la que devuelve GitHub. Si el envío falló después de guardar los cambios, puedes volver a intentarlo sin crear otro commit.
+
+El mensaje de confirmación indica que GitHub recibió la revisión. Revisa a continuación [el despliegue de Pages](https://github.com/EduardoDavila1/My-HTMLs/actions/workflows/static.yml) y ejecuta `python .github/check_public.py` cuando termine para confirmar qué versión está sirviendo el dominio.
