@@ -2,6 +2,8 @@
 
 El sitio se edita en HTML, CSS y JavaScript. Para recorrer el menú sin conexión, abre `index.html` desde la carpeta del proyecto. YouTube y los demás proveedores externos requieren internet. Para comprobar la versión que genera GitHub Actions, usa la vista previa descrita a continuación.
 
+En [Settings → Pages](https://github.com/EduardoDavila1/My-HTMLs/settings/pages) mantén **GitHub Actions** como fuente y **Enforce HTTPS** activado. Al enviar `main`, el flujo `static.yml` prepara una carpeta nueva y la valida antes de publicarla. La publicación directa desde la raíz de la rama puede sobrescribir el paquete, volver a exponer archivos locales y omitir las pistas FLAC. Si falla la validación, revisa el registro de Actions antes de cambiar la configuración.
+
 ## Preparar y comprobar una vista previa
 
 Ejecuta estos comandos en PowerShell en la raíz del repositorio con Git y Python 3.10 o superior. Cada prueba usa una carpeta nueva, fuera del proyecto. Ningún comando publica cambios.
@@ -39,7 +41,7 @@ Si sustituyes las grabaciones, ejecuta `python .github/demo_wave.py` para genera
 
 ## Google Analytics 4 de Ed Studios
 
-La versión de revisión ya incluye el ID público del flujo **Ed Studios · Web** para `https://edstudiosanimation.com/`. En [Analytics](https://analytics.google.com/) selecciona la propiedad **Ed Studios · edstudiosanimation.com**. Se configuró para la hora de Monterrey y pesos mexicanos. La recepción de visitas en el dominio se comprueba después de publicar.
+El sitio incluye el ID público del flujo **Ed Studios · Web** para `https://edstudiosanimation.com/`. En [Analytics](https://analytics.google.com/) selecciona la propiedad **Ed Studios · edstudiosanimation.com**. Se configuró para la hora de Monterrey y pesos mexicanos. Una visita de control con permiso a la ficha del producto registró una vista y un evento `view_item` en Tiempo real.
 
 - En Administrar → Flujos de datos, la [medición mejorada](https://support.google.com/analytics/answer/9216061?hl=es) está desactivada. La web envía una vista manual con la URL canónica. Conserva la configuración global de `gtag('set', …)` antes de `gtag('js', …)`. En las pruebas, cambiar el orden produjo una segunda vista con la URL completa y las cookies predeterminadas.
 - En Administrar → Definiciones personalizadas ya existen cinco [dimensiones de evento](https://support.google.com/analytics/answer/14239696?hl=es). Sus parámetros son `ed_pagina`, `ed_canal`, `ed_fuente`, `ed_campana` y `ed_interes`. Para analizar qué trae clientes, cruza la fuente y la página con el nombre del evento en Explorar.
@@ -59,14 +61,16 @@ Para ver el estado local usa `python .github/configure_seo.py`. Solo si cambias 
 
 ## Verificación de buscadores y dominio
 
-Usa la propiedad de [Search Console](https://search.google.com/search-console/) con prefijo `https://edstudiosanimation.com/` para el método de [etiqueta HTML](https://support.google.com/webmasters/answer/9008080?hl=es). Para una propiedad de dominio, usa la verificación por DNS. En [Bing Webmaster Tools](https://www.bing.com/webmasters/) puedes importar una propiedad ya verificada o usar su etiqueta. Solo si eliges las etiquetas, sustituye cada marcador por el valor público del atributo `content`.
+[Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fedstudiosanimation.com%2F) y [Bing Webmaster Tools](https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fedstudiosanimation.com%2F) verificaron `https://edstudiosanimation.com/` y procesaron el mapa de 18 páginas. Conserva ambas [etiquetas HTML](https://support.google.com/webmasters/answer/9008080?hl=es) en la portada. Solo si el propietario cambia de etiqueta, sustituye el marcador correspondiente por su valor público y vuelve a comprobar la propiedad después del despliegue.
 
 ```powershell
 python .github/configure_seo.py --google "VALOR-DE-GOOGLE"
 python .github/configure_seo.py --bing "VALOR-DE-BING"
 ```
 
-Después de publicar, ejecuta `python .github/check_public.py` para comparar los archivos del dominio con el proyecto local. Es una comprobación de lectura. Verifica la propiedad, envía `https://edstudiosanimation.com/sitemap.xml` e inspecciona el producto, la guía, el estudio y Perla Negra. Revisa después las consultas, los clics y las páginas indexadas. El archivo opcional `llms.txt` describe la oferta a lectores que lo consulten. Los permisos de rastreo se definen en `robots.txt`.
+Después de publicar, ejecuta `python .github/check_public.py`. Compara las páginas del mapa y cinco recursos con el proyecto local. También comprueba la redirección a HTTPS, dos cabeceras de audio FLAC y la ausencia de una página reservada al uso local. Si la caché aún devuelve la versión anterior, espera a que se actualice y repite la lectura. Si persiste, comprueba qué flujo terminó en último lugar.
+
+Revisa las páginas indexadas, las consultas y los clics. El [informe de Bing sobre IA](https://www.bing.com/webmasters/aiperformance?siteUrl=https%3A%2F%2Fedstudiosanimation.com%2F) muestra citas y páginas citadas. El archivo opcional `llms.txt` describe la oferta a lectores que lo consulten. Los permisos de rastreo se definen en `robots.txt`.
 
 ## Estilos y fondos
 

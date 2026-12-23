@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://edstudiosanimation.com/'
 MAX_BYTES = 2 * 1024 * 1024
 ASSETS = ('robots.txt', 'sitemap.xml', 'llms.txt', 'site/medicion.js', 'site/hub.js')
+AUDIO = ('ix-trezzor/original.flac', 'ix-trezzor/procesado.flac')
 
 
 class DirectOnly(HTTPRedirectHandler):
@@ -58,6 +59,8 @@ def compare_page(url, expected, live, headers):
         diff.append('enlaces del HTML')
     if local.metrics != remote.metrics:
         diff.append('medición')
+    if url == BASE + 'tools/IX-Trezzor.html' and not set(AUDIO) <= set(remote.links):
+        diff.append('faltan las pistas generadas por GitHub Actions')
     return ', '.join(diff)
 
 
@@ -91,16 +94,56 @@ def targets():
     return [BASE + name for name in ASSETS] + pages
 
 
+def deployment_checks():
+    """Distingue el paquete verificado del repositorio servido directamente por Pages."""
+    yield BASE.replace('https:', 'http:', 1), 'https'
+    yield BASE + 'tools/WM.html', 'local'
+    for track in AUDIO:
+        yield BASE + 'tools/' + track, 'flac'
+
+
+def check_delivery(target, opener=None):
+    url, kind = target
+    if target not in set(deployment_checks()):
+        return 'comprobación fuera del sitio'
+    headers = {'User-Agent': 'EdStudios-Revision/1.0', 'Accept-Encoding': 'identity'}
+    if kind == 'flac':
+        headers['Range'] = 'bytes=0-3'
+    request = Request(url, method='GET' if kind == 'flac' else 'HEAD', headers=headers)
+    try:
+        with (opener or build_opener(DirectOnly)).open(request, timeout=12) as response:
+            if kind == 'flac':
+                if response.status in (200, 206) and response.read(4) == b'fLaC':
+                    return ''
+                return 'la pista no es un archivo FLAC'
+            return 'debe redirigir a HTTPS' if kind == 'https' else 'archivo local expuesto'
+    except HTTPError as exc:
+        with exc:
+            if kind == 'https' and exc.code in (301, 308) and exc.headers.get('Location') == BASE:
+                return ''
+            if kind == 'local' and exc.code == 404:
+                return ''
+            return f'HTTP {exc.code} inesperado'
+    except (OSError, URLError, ValueError) as exc:
+        return str(exc)[:90]
+
+
 def main():
     urls = targets()
+    delivery = list(deployment_checks())
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(check, urls))
+        published = list(pool.map(check_delivery, delivery))
     for url, result in zip(urls, results):
         print(('REVISAR' if result else 'OK'), url, result, sep='  ')
     pending = sum(bool(result) for result in results)
     print(f'{len(urls) - pending}/{len(urls)} comprobaciones coinciden con la copia local.')
+    for (url, kind), result in zip(delivery, published):
+        print(('REVISAR' if result else 'OK'), kind, url, result, sep='  ')
+    errors = sum(bool(result) for result in published)
+    print(f'{len(delivery) - errors}/{len(delivery)} comprobaciones de publicación correctas.')
     print('Solo se comprueban archivos, enlaces y etiquetas. La indexación y la recepción de eventos se revisan en los paneles.')
-    return int(bool(pending))
+    return int(bool(pending or errors))
 
 
 if __name__ == '__main__':
